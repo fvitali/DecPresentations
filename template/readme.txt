@@ -4,7 +4,7 @@ Riferimenti: i due MHTML in materiale/ per font e struttura; TemplateUniBo.pptx 
 Loghi: image3.jpeg dal layout titolo, image2.png dal master; immagini originali non alterate. Banda esclusa.
 Palette: CC0000, 000000, FFFFFF, 5F5F5F e colori del tema 808080, BBE0E3, 333399, DAEDEF. Nessuna barra.
 Font da Google Fonts, fallback locali; nessuna libreria JS.
-Navigazione: frecce, spazio, PageUp/Down, Home/End, F; hash numerico; stampa browser; animazioni progressive .build e transizioni CSS.
+Navigazione: frecce, spazio, PageUp/Down, Home/End, F; hash numerico; stampa browser; animazioni progressive .reveal-step e transizioni CSS.
 Aprire First Event/index.html. Per nuovo evento copiare HTML, conservare ../template/ come riferimento. Rendering browser e pubblicazione Pages da verificare.
 
 8 dicembre 2026: nelle slide interne il template inserisce automaticamente logo e dicitura ALMA MATER STUDIORUM - UNIVERSITÀ DI BOLOGNA in basso a sinistra, a filo dei bordi della slide (left:0; bottom:0), senza margini o padding esterni. Frontespizio invariato; nessuna banda. Comandi in alto a destra per non coprire il marchio.
@@ -12,3 +12,35 @@ Aprire First Event/index.html. Per nuovo evento copiare HTML, conservare ../temp
 Titolo della presentazione, numero di pagina e dicitura istituzionale nelle slide interne condividono altezza di allineamento, font IBM Plex Sans 17px/500, interlinea e rosso UniBo CC0000.
 
 Footer delle slide interne: griglia a tre colonne, marchio a sinistra a filo del bordo, numero a 52 px dal bordo destro (simmetrico all'inizio della dicitura ALMA, dopo logo e gap), titolo centrato nello spazio effettivo fra marchio e numero. Allineamento verticale e tipografia comuni.
+
+CLASSI DEL TEMPLATE
+
+presentation-viewport — Area visibile della presentazione.
+presentation-frame — Contenitore dimensionato secondo la scala.
+slide-deck — Superficie 1600×900 ridimensionabile.
+slide — Diapositiva base.
+title-slide — Frontespizio con logo dedicato.
+is-active — Slide corrente, gestita da JS.
+section-label — Etichetta introduttiva della sezione.
+lead-paragraph — Paragrafo introduttivo grande.
+presentation-subtitle — Sottotitolo o informazioni secondarie.
+two-column-grid — Griglia a due colonne equivalenti.
+content-card — Riquadro di contenuto.
+accent-border — Bordo rosso UniBo per riquadri e nodi.
+explanatory-note — Nota esplicativa in corsivo.
+process-diagram — Sequenza orizzontale di nodi e frecce.
+diagram-node — Nodo del diagramma.
+diagram-arrow — Freccia fra nodi.
+navigation-controls — Pulsanti di navigazione e schermo intero.
+reveal-step — Elemento a comparsa progressiva.
+is-revealed — Stato visibile di reveal-step, gestito da JS.
+navigation-counter — Contatore nella barra comandi.
+display-quotation — Citazione o frase conclusiva grande.
+unibo-red — Classe di utilità per testo rosso.
+unibo-signature — Logo e dicitura istituzionale.
+slide-footer — Footer interno a tre colonne.
+footer-presentation-title — Titolo centrato nello spazio residuo del footer.
+footer-page-number — Numero della slide allineato a destra.
+
+Elementi HTML stilizzati direttamente: h1 (titolo frontespizio), h2 (titolo slide), h3 (titolo riquadro), p/li (testo), em (enfasi), pre (listato), footer (metadati), button (comandi).
+Regola: tutti i nuovi HTML, CSS e JavaScript devono essere indentati con due spazi, non minificati; usare classi descrittive e mantenere questo inventario aggiornato.
