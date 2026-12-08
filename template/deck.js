@@ -227,7 +227,7 @@
       if (entry.titlePage) item.classList.add('outline-title');
       const distance = i - current;
       item.style.setProperty('--outline-opacity', distance <= 0 ? 1 :
-        distance === 1 ? .7 : distance === 2 ? .5 : .3);
+        distance === 1 ? .7 : distance === 2 ? .5 : .08);
       if (distance === 0) item.setAttribute('aria-current', 'step');
       const link = document.createElement('a');
       link.href = '#' + (entry.primary + 1);
