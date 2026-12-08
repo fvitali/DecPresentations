@@ -195,7 +195,11 @@
 
   const outlineEntries = [];
   slides.forEach((slide, primary) => {
-    outlineEntries.push({ primary, title: outlineTitle(slide, 'Slide ' + (primary + 1)) });
+    // The opening cover never appears in the outline. Later title pages do, without a bullet.
+    if (primary !== 0 || !slide.classList.contains('title-slide')) {
+      outlineEntries.push({ primary, title: outlineTitle(slide, 'Slide ' + (primary + 1)),
+        titlePage: slide.classList.contains('title-slide') });
+    }
     const seen = new Set();
     slide.querySelectorAll('a.secondary').forEach(link => {
       const sequence = sequences.find(s => '#' + s.id === link.getAttribute('href'));
@@ -219,7 +223,8 @@
     const list = document.createElement('ol');
     outlineEntries.forEach((entry, i) => {
       const item = document.createElement('li');
-      if (entry.sequence) item.className = 'outline-secondary';
+      if (entry.sequence) item.classList.add('outline-secondary');
+      if (entry.titlePage) item.classList.add('outline-title');
       const distance = i - current;
       item.style.setProperty('--outline-opacity', distance <= 0 ? 1 :
         distance === 1 ? .7 : distance === 2 ? .5 : .3);
@@ -246,7 +251,9 @@
     outline.append(list);
     return outline;
   }
-  slides.forEach((slide, current) => slide.append(makeOutline(current)));
+  slides.forEach((slide, current) => {
+    if (!slide.classList.contains('title-slide')) slide.append(makeOutline(current));
+  });
   const deckLogo = document.querySelector('.deck-logo');
 
   function updateSecondaryOutline() {

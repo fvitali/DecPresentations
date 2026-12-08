@@ -689,7 +689,8 @@ p-diagram > p-row {
 .deck-logo.is-title .logo-large { opacity: 1; }
 .deck-logo.is-title .logo-small { opacity: 0; }
 .deck-logo.is-ready {
-  transition: top .65s cubic-bezier(.22,.75,.22,1),
+  transition: left .65s cubic-bezier(.22,.75,.22,1),
+    top .65s cubic-bezier(.22,.75,.22,1),
     width .65s cubic-bezier(.22,.75,.22,1),
     height .65s cubic-bezier(.22,.75,.22,1);
 }
@@ -748,8 +749,8 @@ p-diagram > p-row {
   content: '';
   position: absolute;
   top: 0;
-  left: 16px;
-  width: 4px;
+  left: 0;
+  width: 24px;
   height: 245px;
   background: var(--red);
 }
@@ -763,6 +764,7 @@ p-diagram > p-row {
   background: #000;
 }
 .deck-logo.is-title {
+  left: 24px;
   top: 27px;
   width: 170px;
   height: 218px;
@@ -771,8 +773,25 @@ p-diagram > p-row {
   .slide.title-slide::before {
     background: var(--red);
     top: 0;
-    left: 16px;
-    width: 4px;
+    left: 0;
+    width: 24px;
     height: 245px;
   }
+}
+
+/* Title pages omit the outline and use the full text width. */
+.slide.title-slide {
+  padding-right: 86px;
+}
+.slide.title-slide .slide-outline {
+  display: none;
+}
+.deck-logo .logo-small,
+.slide .unibo-signature img {
+  filter: url('white-seal.svg#white-seal');
+}
+
+/* Section titles and the final title page are unbulleted outline entries. */
+.slide-outline li.outline-title::before {
+  display: none;
 }
