@@ -53,8 +53,10 @@ secondary-sequence — contenitore indipendente con id univoco e attributo hidde
 secondary-slide — pagina secondaria (non aggiungere la classe slide), inizialmente hidden; pannello 1540×840, a partire immediatamente sopra e a destra del logo (sinistra 52 px, basso 52 px, alto/destra 8 px).
 secondary-background-ivory / secondary-background-rose — avorio caldo e rosa tenue; altre classi possono impostare --secondary-background. Azzurro escluso dagli sfondi e dai listati.
 secondary-close — pulsante × generato automaticamente.
-secondary-page-number — numero generato dalla pagina primaria e dalla lettera progressiva (3a, 3b, …).
+secondary-page-number — numero generato dalla pagina primaria e dalla lettera progressiva (03a, 03b, …).
 Le frecce e i pulsanti navigano soltanto la sottosequenza quando è aperta; non si passa automaticamente al flusso primario ai suoi estremi. X o il pulsante × chiudono il pannello e ripristinano esattamente la slide primaria; Escape è un ulteriore comando. Nessun logo o footer istituzionale nelle slide secondarie. Stampa ordinaria esclusivamente del flusso primario.
 Demo: First Event, slide 3, link "A closer look at the imaginary archive".
 
-Apertura e chiusura animate rispetto al rettangolo effettivo del link attivatore, con trasformazione geometrica reversibile; durata 420 ms. Preferenza di movimento ridotto rispettata.
+Apertura e chiusura animate rispetto al rettangolo effettivo del link attivatore, con trasformazione geometrica reversibile; durata 650 ms. Preferenza di movimento ridotto rispettata.
+
+La numerazione secondaria conserva esattamente il formato del numero della slide primaria (compresi gli zeri iniziali), aggiungendo il suffisso alfabetico.

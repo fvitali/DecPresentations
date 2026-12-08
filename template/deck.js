@@ -83,6 +83,13 @@
     return secondary ? [...secondary.querySelectorAll('.secondary-slide')] : [];
   }
 
+  function primaryPageLabel() {
+    const slide = slides[index];
+    const label = slide.querySelector('.footer-page-number') ||
+      slide.querySelector('footer span:last-child');
+    return label?.textContent.trim() || String(index + 1).padStart(2, '0');
+  }
+
   function showSecondary(destination) {
     const pages = secondaryPages();
     if (closingSecondary || destination < 0 || destination >= pages.length) return;
@@ -90,9 +97,9 @@
     pages.forEach((page, j) => {
       page.hidden = j !== secondaryIndex;
       page.querySelector('.secondary-page-number').textContent =
-        String(index + 1) + letterSuffix(j);
+        primaryPageLabel() + letterSuffix(j);
     });
-    count.textContent = String(index + 1) + letterSuffix(secondaryIndex);
+    count.textContent = primaryPageLabel() + letterSuffix(secondaryIndex);
     pages[secondaryIndex].querySelector('.secondary-close').focus({ preventScroll: true });
   }
 
@@ -132,7 +139,7 @@
 
     overlayAnimation = page.animate(
       reverse ? [expanded, collapsed] : [collapsed, expanded],
-      { duration: 420, easing: 'cubic-bezier(.22,.75,.22,1)', fill: 'both' }
+      { duration: 650, easing: 'cubic-bezier(.22,.75,.22,1)', fill: 'both' }
     );
     return overlayAnimation;
   }
