@@ -153,7 +153,7 @@ em {
   align-items:stretch;
 }
 
-.content-card {
+.card {
   padding:32px;
   border:1px solid var(--line);
   border-radius:16px;
@@ -162,7 +162,7 @@ em {
   gap:18px;
 }
 
-.content-card.accent-border {
+.card.accent {
   border:2px solid var(--red);
 }
 
@@ -186,7 +186,7 @@ em {
   text-align:center;
 }
 
-.diagram-node.accent-border {
+.diagram-node.accent {
   border-color:var(--red);
   color:var(--red);
 }
@@ -249,13 +249,13 @@ button:focus-visible {
   outline:2px solid white;
 }
 
-.reveal-step {
+.step {
   opacity:0;
   transform:translateY(14px);
   transition:opacity .45s,transform .45s;
 }
 
-.reveal-step.is-revealed {
+.step.is-revealed {
   opacity:1;
   transform:none;
 }
@@ -310,7 +310,7 @@ button:focus-visible {
     print-color-adjust:exact;
   }
 
-  .reveal-step {
+  .step {
     opacity:1;
     transform:none;
   }

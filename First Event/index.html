@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>First Event</title>
-    <link rel="stylesheet" href="../template/deck.css?v=20261208-20">
+    <link rel="stylesheet" href="../template/deck.css?v=20261208-21">
   </head>
   <body>
     <presentation-deck>
@@ -23,33 +23,33 @@
         <h1>One archive, <em>many descriptions</em></h1>
         <p class="lead">Imagine a digital archive of historical maps, described by different research teams.</p>
         <div class="two-column-grid">
-          <article class="content-card reveal-step">
+          <article class="card step">
             <h3>Shared objects</h3>
             <p>Each map has an identifier and a set of documented observations.</p>
           </article>
-          <article class="content-card reveal-step accent-border">
+          <article class="card step accent">
             <h3>Different interpretations</h3>
             <p>Teams may disagree on the meaning of a geographical symbol.</p>
           </article>
         </div>
-        <aside class="sticky-note reveal-step">Really?</aside>
+        <aside class="sticky-note step">Really?</aside>
       </content-page>
       <content-page page="03" presentation-title="First Event · Fictional example">
         <h2>02 · Comparison</h2>
         <h1>Two approaches to an imaginary dataset</h1>
         <div class="two-column-grid">
-          <article class="content-card">
+          <article class="card">
             <h3>Archive A</h3>
             <p>A single catalogue entry records one description per object.</p>
             <p class="explanatory-note">Illustrative approach.</p>
           </article>
-          <article class="content-card reveal-step accent-border">
+          <article class="card step accent">
             <h3>Archive B</h3>
             <p>Several descriptions can coexist with explicit sources.</p>
             <p class="explanatory-note">Illustrative alternative.</p>
           </article>
         </div>
-        <p class="explanatory-note reveal-step">The choice depends on what the archive is intended to preserve.</p>
+        <p class="explanatory-note step">The choice depends on what the archive is intended to preserve.</p>
         <p><a class="secondary-link" href="#archive-details">A closer look at the imaginary archive</a></p>
       </content-page>
       <content-page page="04" presentation-title="First Event · Fictional example">
@@ -60,18 +60,18 @@
             <h3>Object</h3>
             <p>Map 42</p>
           </div>
-          <span class="diagram-arrow reveal-step">→</span>
-          <div class="diagram-node reveal-step">
+          <span class="diagram-arrow step">→</span>
+          <div class="diagram-node step">
             <h3>Observation</h3>
             <p>Symbol X</p>
           </div>
-          <span class="diagram-arrow reveal-step">→</span>
-          <div class="diagram-node reveal-step accent-border">
+          <span class="diagram-arrow step">→</span>
+          <div class="diagram-node step accent">
             <h3>Description</h3>
             <p>Source A</p>
           </div>
         </div>
-        <p class="explanatory-note reveal-step">Every element of this diagram is invented for the demonstration.</p>
+        <p class="explanatory-note step">Every element of this diagram is invented for the demonstration.</p>
       </content-page>
       <content-page page="05" presentation-title="First Event · Fictional example">
         <h2>04 · Code</h2>
@@ -80,7 +80,7 @@
 
 ex:Map42 ex:hasObservation ex:SymbolX .
 ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
-        <p class="explanatory-note reveal-step">Sample RDF, not a DEC specification or an experimental result.</p>
+        <p class="explanatory-note step">Sample RDF, not a DEC specification or an experimental result.</p>
       </content-page>
       <content-page page="06" presentation-title="First Event · Mathematical notation demo">
         <h2>05 · Mathematical notation</h2>
@@ -113,11 +113,11 @@ ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
           <h2>Supplementary example</h2>
           <h1>Two catalogue descriptions</h1>
           <div class="two-column-grid">
-            <article class="content-card">
+            <article class="card">
               <h3>Description A</h3>
               <p>The symbol represents a historical settlement.</p>
             </article>
-            <article class="content-card">
+            <article class="card">
               <h3>Description B</h3>
               <p>The symbol identifies a former administrative boundary.</p>
             </article>
@@ -133,7 +133,7 @@ ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
         </embedded-page>
       </embedded-sequence>
     </presentation-deck>
-    <script src="../template/page-components.js?v=20261208-19"></script>
-    <script src="../template/deck.js?v=20261208-19"></script>
+    <script src="../template/page-components.js?v=20261208-21"></script>
+    <script src="../template/deck.js?v=20261208-21"></script>
   </body>
 </html>

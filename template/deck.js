@@ -168,7 +168,7 @@
       slide.setAttribute('aria-hidden', String(j !== index));
     });
 
-    const builds = [...slides[index].querySelectorAll('.reveal-step')];
+    const builds = [...slides[index].querySelectorAll('.step')];
     step = all ? builds.length : 0;
     builds.forEach((element, j) => element.classList.toggle('is-revealed', j < step && !element.classList.contains('sticky-note')));
 
@@ -178,7 +178,7 @@
 
   // A sticky note occupies one progressive step; the next step dismisses it.
   function primaryBuilds() {
-    return [...slides[index].querySelectorAll('.reveal-step')];
+    return [...slides[index].querySelectorAll('.step')];
   }
 
   function visibleNotes() {
