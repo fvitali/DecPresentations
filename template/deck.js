@@ -193,22 +193,45 @@
 
     const builds = [...slides[index].querySelectorAll('.reveal-step')];
     step = all ? builds.length : 0;
-    builds.forEach((element, j) => element.classList.toggle('is-revealed', j < step));
+    builds.forEach((element, j) => element.classList.toggle('is-revealed', j < step && !element.classList.contains('sticky-note')));
 
     count.textContent = (index + 1) + ' / ' + slides.length;
     history.replaceState(null, '', '#' + (index + 1));
   }
 
+  // A sticky note occupies one progressive step; the next step dismisses it.
+  function primaryBuilds() {
+    return [...slides[index].querySelectorAll('.reveal-step')];
+  }
+
+  function visibleNotes() {
+    return [...slides[index].querySelectorAll('.sticky-note.is-revealed')];
+  }
+
+  function dismissNotes() {
+    const notes = visibleNotes();
+    notes.forEach(note => note.classList.remove('is-revealed'));
+    return notes.length > 0;
+  }
+
+  document.querySelectorAll('.sticky-note').forEach(note => {
+    note.addEventListener('click', () => note.classList.remove('is-revealed'));
+  });
+
   function next() {
     if (secondary) { showSecondary(secondaryIndex + 1); return; }
-    const builds = slides[index].querySelectorAll('.reveal-step');
+    if (dismissNotes()) return;
+    const builds = primaryBuilds();
     if (step < builds.length) builds[step++].classList.add('is-revealed');
     else if (index < slides.length - 1) show(index + 1);
   }
 
   function prev() {
     if (secondary) { showSecondary(secondaryIndex - 1); return; }
-    if (step > 0) slides[index].querySelectorAll('.reveal-step')[--step].classList.remove('is-revealed');
+    if (step > 0) {
+      dismissNotes();
+      primaryBuilds()[--step].classList.remove('is-revealed');
+    }
     else if (index > 0) show(index - 1, true);
   }
 
@@ -274,6 +297,8 @@
       show(0);
     } else if (event.key === 'End') {
       show(slides.length - 1, true);
+    } else if (event.key.toLowerCase() === 'x') {
+      dismissNotes();
     } else if (event.key.toLowerCase() === 'f') {
       full();
     }

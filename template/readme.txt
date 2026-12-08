@@ -60,3 +60,8 @@ Demo: First Event, slide 3, link "A closer look at the imaginary archive".
 Apertura e chiusura animate rispetto al rettangolo effettivo del link attivatore, con trasformazione geometrica reversibile; durata 650 ms. Preferenza di movimento ridotto rispettata.
 
 La numerazione secondaria conserva esattamente il formato del numero della slide primaria (compresi gli zeri iniziali), aggiungendo il suffisso alfabetico.
+
+POST-IT ESTEMPORANEI
+sticky-note — annotazione assoluta, inclinata, giallo caldo, angolo ripiegato, Newsreader corsivo; larghezza max-content senza minimo, limite 36ch e righe bilanciate. Posizione configurabile con --note-right e --note-bottom.
+Combinare sticky-note e reveal-step per far comparire la nota con Spazio o pulsante successivo; il passo seguente la chiude senza cambiare slide. Chiudibile anche cliccando sulla nota o con X. Le frecce continuano a navigare slide intere; le note non compaiono automaticamente né in stampa.
+Demo: slide 02, Really?, dopo i due riquadri progressivi.

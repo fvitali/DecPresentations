@@ -466,3 +466,54 @@ body:has(.secondary-sequence:not([hidden])) .navigation-controls {
     display: none !important;
   }
 }
+
+/* Playful, content-sized annotations outside the ordinary layout. */
+.sticky-note {
+  position: absolute;
+  right: var(--note-right, 120px);
+  bottom: var(--note-bottom, 150px);
+  z-index: 4;
+  width: max-content;
+  max-width: min(36ch, 75%);
+  padding: 22px 30px 26px;
+  background: #fff0b8;
+  color: #332b19;
+  box-shadow: 5px 8px 14px #0003;
+  font: italic 400 40px/1.15 var(--serif);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  transform: rotate(-4deg) scale(.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .55s cubic-bezier(.2,1.65,.4,1);
+}
+
+.sticky-note::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, #ddc77f 50%, #fff 50%);
+}
+
+.sticky-note.is-revealed {
+  opacity: 1;
+  transform: rotate(-4deg) scale(1);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-note {
+    transition: none;
+  }
+}
+
+@media print {
+  .sticky-note {
+    display: none !important;
+  }
+}
