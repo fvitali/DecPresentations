@@ -65,3 +65,11 @@ POST-IT ESTEMPORANEI
 sticky-note — annotazione assoluta, inclinata, giallo caldo, angolo ripiegato, Newsreader corsivo; larghezza max-content senza minimo, limite 36ch e righe bilanciate. Posizione configurabile con --note-right e --note-bottom.
 Combinare sticky-note e reveal-step per far comparire la nota con Spazio o pulsante successivo; il passo seguente la chiude senza cambiare slide. Chiudibile anche cliccando sulla nota o con X. Le frecce continuano a navigare slide intere; le note non compaiono automaticamente né in stampa.
 Demo: slide 02, Really?, dopo i due riquadri progressivi.
+
+NOTAZIONE MATEMATICA
+MathJax 4, componente tex-mml-chtml, caricato dal template deck.js tramite jsDelivr. Supporta TeX matematico e MathML; non richiede immagini delle formule.
+math-inline — notazione in linea, delimitatori \( ... \).
+math-display — formula isolata, delimitatori \[ ... \], oppure MathML con display="block".
+MathML: inserire direttamente l'elemento math nel sorgente HTML.
+Per scrivere i simboli <, > e & in TeX dentro HTML usare le entità HTML appropriate.
+Demo: First Event, slide 06. Il renderer richiede accesso al CDN; nessuna compilazione LaTeX completa.

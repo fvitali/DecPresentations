@@ -517,3 +517,17 @@ body:has(.secondary-sequence:not([hidden])) .navigation-controls {
     display: none !important;
   }
 }
+
+/* Mathematical notation, rendered by MathJax. */
+.math-display {
+  font-size: 40px;
+  text-align: center;
+}
+
+.math-inline {
+  font-size: inherit;
+}
+
+.math-display mjx-container {
+  margin: .45em 0 !important;
+}

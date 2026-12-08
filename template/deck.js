@@ -4,6 +4,23 @@
   const templateURL = new URL('.', document.currentScript.src);
   const count = document.querySelector('#count');
 
+  // Load the combined TeX/MathML renderer for mathematical presentations.
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]']],
+      processEscapes: true
+    }
+  };
+
+  const mathRenderer = document.createElement('script');
+  mathRenderer.src = 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js';
+  mathRenderer.async = true;
+  mathRenderer.addEventListener('error', () => {
+    console.error('MathJax could not be loaded.');
+  });
+  document.head.append(mathRenderer);
+
   // Assemble the institutional footer for each content slide.
   for (const slide of slides) {
     if (slide.classList.contains('title-slide') || slide.querySelector('.unibo-signature')) continue;

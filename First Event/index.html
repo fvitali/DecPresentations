@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>First Event</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="../template/deck.css?v=20261208-13">
+    <link rel="stylesheet" href="../template/deck.css?v=20261208-14">
   </head>
   <body>
     <main class="presentation-viewport">
@@ -112,14 +112,37 @@ ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
             </footer>
           </section>
           <section class="slide">
+            <div class="section-label">05 · Mathematical notation</div>
+            <h2>Mathematical expressions</h2>
+            <p>Inline LaTeX: <span class="math-inline">\(p \lor \neg p\)</span>.</p>
+            <div class="math-display">
+              \[
+                \frac{a+b}{2} \geq \sqrt{ab}
+              \]
+            </div>
+            <p>Equivalent inline MathML notation:</p>
+            <p>
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <mi>p</mi>
+                <mo>∨</mo>
+                <mo>¬</mo>
+                <mi>p</mi>
+              </math>
+            </p>
+            <footer>
+              <span>First Event · Mathematical notation demo</span>
+              <span>06</span>
+            </footer>
+          </section>
+          <section class="slide">
             <div class="section-label">
-              05 · Closing
+              06 · Closing
             </div>
             <p class="display-quotation">A presentation can make a complex idea <em>visible, one step at a time.</em></p>
             <p class="presentation-subtitle">Thank you.</p>
             <footer>
               <span>First Event · Template demonstration</span>
-              <span>06</span>
+              <span>07</span>
             </footer>
           </section>
 
@@ -157,7 +180,7 @@ ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
       <button id="next" aria-label="Next">→</button>
       <button id="full">Fullscreen</button>
     </nav>
-    <script src="../template/deck.js?v=20261208-13">
+    <script src="../template/deck.js?v=20261208-14">
     </script>
   </body>
 </html>
