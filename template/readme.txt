@@ -22,7 +22,7 @@ slide — Diapositiva base.
 title-slide — Frontespizio con logo dedicato.
 is-active — Slide corrente, gestita da JS.
 h2 (figlio diretto della pagina) — Etichetta introduttiva della sezione.
-lead-paragraph — Paragrafo introduttivo grande.
+lead — Paragrafo introduttivo grande.
 presentation-subtitle — Sottotitolo o informazioni secondarie.
 two-column-grid — Griglia a due colonne equivalenti.
 content-card — Riquadro di contenuto.
@@ -42,7 +42,7 @@ slide-footer — Footer interno a tre colonne.
 footer-presentation-title — Titolo centrato nello spazio residuo del footer.
 footer-page-number — Numero della slide allineato a destra.
 
-Elementi HTML stilizzati direttamente: h1 (titolo frontespizio), h2 (etichetta di sezione), h3 (titolo riquadro), p/li (testo), em (enfasi), pre (listato), footer (metadati), button (comandi).
+Elementi HTML stilizzati direttamente: h1 (titolo della pagina), h2 (etichetta di sezione), h3 (titolo riquadro), p/li (testo), em (enfasi), pre (listato), footer (metadati), button (comandi).
 Regola: tutti i nuovi HTML, CSS e JavaScript devono essere indentati con due spazi, non minificati; usare classi descrittive e mantenere questo inventario aggiornato.
 
 Navigazione in ogni modalità (anche a schermo intero): freccia sinistra/su = slide precedente; destra/giù = slide successiva, senza passare per le comparizioni progressive (slide di destinazione interamente visibile). Spazio e pulsanti conservano la navigazione progressiva; il marchio UniBo nelle slide interne è un link all'indice generale, ricavato dalla posizione del template.
@@ -75,7 +75,7 @@ Per scrivere i simboli <, > e & in TeX dentro HTML usare le entità HTML appropr
 Demo: First Event, slide 06. Il renderer richiede accesso al CDN; nessuna compilazione LaTeX completa.
 
 WEB COMPONENTS
-I tre custom element sono definiti in page-components.js, da caricare prima di deck.js e dopo il markup. Usano Light DOM per mantenere CSS condiviso e MathJax; nessuna dipendenza da framework.
+I custom element sono definiti in page-components.js, da caricare prima di deck.js e dopo il markup. Usano Light DOM per mantenere CSS condiviso e MathJax; nessuna dipendenza da framework.
 title-page (classe JavaScript TitlePage): frontespizio; attributi page e institution facoltativi. Contenuto HTML libero.
 content-page (classe JavaScript ContentPage): slide primaria; attributi page (facoltativo, numerazione automatica a due cifre) e presentation-title (facoltativo, default document.title). Genera logo/link all'indice, dicitura istituzionale, titolo e numero.
 embedded-page (classe JavaScript EmbeddedPage): slide secondaria dentro secondary-sequence; attributo background facoltativo (colore CSS), oppure classe secondary-background-ivory/rose. Genera pulsante di chiusura e numero derivato dalla primaria; non entra nel flusso principale.
@@ -93,26 +93,24 @@ Esempio:
   </div>
 First Event convertito integralmente ai tre elementi. La navigazione, le animazioni, i post-it e MathJax restano gestiti dal template comune.
 
-MARKUP SEMANTICO
-presentation-deck (PresentationDeck): unico contenitore dichiarato nell'HTML. Genera viewport/frame/stage e barra di navigazione. Non scrivere manualmente i tre contenitori o i comandi.
-Elementi nominati: h2 (etichetta di sezione, senza classe), page-title (titolo con livello accessibile 1 nel frontespizio, 2 altrove), page-subtitle (sottotitolo), page-lead (introduzione), page-body (contenuto opzionale), page-note (nota esplicativa), page-quotation (citazione), column-grid (due colonne), page-card (riquadro), process-diagram (diagramma), diagram-node (nodo), diagram-arrow (freccia), sticky-note (post-it), math-inline e math-display (formule), embedded-sequence (contenitore delle pagine secondarie).
-Gli attributi booleani reveal e accent applicano rispettivamente comparsa progressiva e bordo di accento agli elementi nominati. Per contenuto ordinario si continuano a usare p, ul, li, h3, pre, code, math e altri elementi HTML appropriati.
-Le classi CSS restano dettagli del template; il sorgente delle presentazioni privilegia elementi semantici. Esempio:
-  <presentation-deck>
-    <title-page>
-      <h2>Conference</h2>
-      <page-title>Presentation title</page-title>
-      <page-subtitle>Author</page-subtitle>
-    </title-page>
-    <content-page>
-      <page-title>Slide title</page-title>
-      <p>Text.</p>
-      <sticky-note reveal>Really?</sticky-note>
-    </content-page>
-    <embedded-sequence id="details" hidden>
-      <embedded-page background="#f8ede5" hidden>
-        <page-title>Details</page-title>
-      </embedded-page>
-    </embedded-sequence>
-  </presentation-deck>
-Caricare page-components.js e deck.js nell'ordine indicato, dopo il markup. First Event convertito.
+MARKUP DELLE PRESENTAZIONI
+presentation-deck (PresentationDeck): unico contenitore dichiarato nell'HTML. Genera viewport/frame/stage e barra di navigazione.
+I componenti personalizzati sono riservati alla struttura e al comportamento: presentation-deck, title-page, content-page, embedded-sequence, embedded-page. Il contenuto usa HTML nativo con classi CSS descrittive, non custom element puramente grafici.
+h2: etichetta della sezione; h1: titolo della pagina (80px nel frontespizio, 58px nelle altre pagine); h3: titolo di riquadro.
+p.lead: paragrafo introduttivo; p.presentation-subtitle: sottotitolo; p.explanatory-note: nota; p.display-quotation: citazione.
+div.two-column-grid: griglia; article.content-card: riquadro; div.process-diagram e div.diagram-node: diagramma; span.diagram-arrow: freccia; aside.sticky-note: post-it; span.math-inline e div.math-display: formule.
+reveal-step e accent-border sono classi CSS, come nel modello indicato dall'autore.
+Esempio:
+  <content-page page="02" presentation-title="First Event · Fictional example">
+    <h2>01 · Context</h2>
+    <h1>One archive, <em>many descriptions</em></h1>
+    <p class="lead">Introductory paragraph.</p>
+    <div class="two-column-grid">
+      <article class="content-card reveal-step">
+        <h3>Shared objects</h3>
+        <p>Description.</p>
+      </article>
+    </div>
+    <aside class="sticky-note reveal-step">Really?</aside>
+  </content-page>
+First Event convertito integralmente a questa convenzione. Caricare page-components.js prima di deck.js, dopo il markup.

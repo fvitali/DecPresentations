@@ -4,89 +4,89 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>First Event</title>
-    <link rel="stylesheet" href="../template/deck.css?v=20261208-18">
+    <link rel="stylesheet" href="../template/deck.css?v=20261208-19">
   </head>
   <body>
     <presentation-deck>
       <title-page page="01">
         <h2>DEC · Demonstration</h2>
-        <page-title>First Event</page-title>
-        <page-lead>A fictional research presentation</page-lead>
-        <page-subtitle>Sample author · Sample venue · 2026</page-subtitle>
+        <h1>First Event</h1>
+        <p class="lead">A fictional research presentation</p>
+        <p class="presentation-subtitle">Sample author · Sample venue · 2026</p>
       </title-page>
       <content-page page="02" presentation-title="First Event · Fictional example">
         <h2>01 · Context</h2>
-        <page-title>One archive, <em>many descriptions</em></page-title>
-        <page-lead>Imagine a digital archive of historical maps, described by different research teams.</page-lead>
-        <column-grid>
-          <page-card reveal>
+        <h1>One archive, <em>many descriptions</em></h1>
+        <p class="lead">Imagine a digital archive of historical maps, described by different research teams.</p>
+        <div class="two-column-grid">
+          <article class="content-card reveal-step">
             <h3>Shared objects</h3>
             <p>Each map has an identifier and a set of documented observations.</p>
-          </page-card>
-          <page-card accent reveal>
+          </article>
+          <article class="content-card reveal-step accent-border">
             <h3>Different interpretations</h3>
             <p>Teams may disagree on the meaning of a geographical symbol.</p>
-          </page-card>
-        </column-grid>
-        <sticky-note reveal>Really?</sticky-note>
+          </article>
+        </div>
+        <aside class="sticky-note reveal-step">Really?</aside>
       </content-page>
       <content-page page="03" presentation-title="First Event · Fictional example">
         <h2>02 · Comparison</h2>
-        <page-title>Two approaches to an imaginary dataset</page-title>
-        <column-grid>
-          <page-card>
+        <h1>Two approaches to an imaginary dataset</h1>
+        <div class="two-column-grid">
+          <article class="content-card">
             <h3>Archive A</h3>
             <p>A single catalogue entry records one description per object.</p>
-            <page-note>Illustrative approach.</page-note>
-          </page-card>
-          <page-card accent reveal>
+            <p class="explanatory-note">Illustrative approach.</p>
+          </article>
+          <article class="content-card reveal-step accent-border">
             <h3>Archive B</h3>
             <p>Several descriptions can coexist with explicit sources.</p>
-            <page-note>Illustrative alternative.</page-note>
-          </page-card>
-        </column-grid>
-        <page-note reveal>The choice depends on what the archive is intended to preserve.</page-note>
+            <p class="explanatory-note">Illustrative alternative.</p>
+          </article>
+        </div>
+        <p class="explanatory-note reveal-step">The choice depends on what the archive is intended to preserve.</p>
         <p><a class="secondary-link" href="#archive-details">A closer look at the imaginary archive</a></p>
       </content-page>
       <content-page page="04" presentation-title="First Event · Fictional example">
         <h2>03 · Diagram</h2>
-        <page-title>From observation to description</page-title>
-        <process-diagram>
-          <diagram-node>
+        <h1>From observation to description</h1>
+        <div class="process-diagram">
+          <div class="diagram-node">
             <h3>Object</h3>
             <p>Map 42</p>
-          </diagram-node>
-          <diagram-arrow reveal>→</diagram-arrow>
-          <diagram-node reveal>
+          </div>
+          <span class="diagram-arrow reveal-step">→</span>
+          <div class="diagram-node reveal-step">
             <h3>Observation</h3>
             <p>Symbol X</p>
-          </diagram-node>
-          <diagram-arrow reveal>→</diagram-arrow>
-          <diagram-node accent reveal>
+          </div>
+          <span class="diagram-arrow reveal-step">→</span>
+          <div class="diagram-node reveal-step accent-border">
             <h3>Description</h3>
             <p>Source A</p>
-          </diagram-node>
-        </process-diagram>
-        <page-note reveal>Every element of this diagram is invented for the demonstration.</page-note>
+          </div>
+        </div>
+        <p class="explanatory-note reveal-step">Every element of this diagram is invented for the demonstration.</p>
       </content-page>
       <content-page page="05" presentation-title="First Event · Fictional example">
         <h2>04 · Code</h2>
-        <page-title>A small illustrative record</page-title>
+        <h1>A small illustrative record</h1>
         <pre><code>@prefix ex: &lt;https://example.org/&gt; .
 
 ex:Map42 ex:hasObservation ex:SymbolX .
 ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
-        <page-note reveal>Sample RDF, not a DEC specification or an experimental result.</page-note>
+        <p class="explanatory-note reveal-step">Sample RDF, not a DEC specification or an experimental result.</p>
       </content-page>
       <content-page page="06" presentation-title="First Event · Mathematical notation demo">
         <h2>05 · Mathematical notation</h2>
-        <page-title>Mathematical expressions</page-title>
-        <p>Inline LaTeX: <math-inline>\(p \lor \neg p\)</math-inline>.</p>
-        <math-display>
+        <h1>Mathematical expressions</h1>
+        <p>Inline LaTeX: <span class="math-inline">\(p \lor \neg p\)</span>.</p>
+        <div class="math-display">
           \[
           \frac{a+b}{2} \geq \sqrt{ab}
           \]
-        </math-display>
+        </div>
         <p>Equivalent inline MathML notation:</p>
         <p>
           <math xmlns="http://www.w3.org/1998/Math/MathML">
@@ -99,37 +99,37 @@ ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
       </content-page>
       <content-page page="07" presentation-title="First Event · Template demonstration">
         <h2>06 · Closing</h2>
-        <page-quotation>A presentation can make a complex idea <em>visible, one step at a time.</em></page-quotation>
-        <page-subtitle>Thank you.</page-subtitle>
+        <p class="display-quotation">A presentation can make a complex idea <em>visible, one step at a time.</em></p>
+        <p class="presentation-subtitle">Thank you.</p>
       </content-page>
 
       <!-- Supplementary sequences are excluded from the primary slide flow. -->
       <embedded-sequence id="archive-details" hidden>
         <embedded-page class="secondary-background-ivory" hidden>
           <h2>Supplementary example</h2>
-          <page-title>Two catalogue descriptions</page-title>
-          <column-grid>
-            <page-card>
+          <h1>Two catalogue descriptions</h1>
+          <div class="two-column-grid">
+            <article class="content-card">
               <h3>Description A</h3>
               <p>The symbol represents a historical settlement.</p>
-            </page-card>
-            <page-card>
+            </article>
+            <article class="content-card">
               <h3>Description B</h3>
               <p>The symbol identifies a former administrative boundary.</p>
-            </page-card>
-          </column-grid>
-          <page-note>Both descriptions are fictional.</page-note>
+            </article>
+          </div>
+          <p class="explanatory-note">Both descriptions are fictional.</p>
         </embedded-page>
 
         <embedded-page class="secondary-background-rose" hidden>
           <h2>Supplementary example</h2>
-          <page-title>What could be recorded?</page-title>
-          <page-lead>A catalogue can preserve the source of each interpretation.</page-lead>
-          <page-note>This example illustrates a layout, not a scientific result.</page-note>
+          <h1>What could be recorded?</h1>
+          <p class="lead">A catalogue can preserve the source of each interpretation.</p>
+          <p class="explanatory-note">This example illustrates a layout, not a scientific result.</p>
         </embedded-page>
       </embedded-sequence>
     </presentation-deck>
-    <script src="../template/page-components.js?v=20261208-18"></script>
-    <script src="../template/deck.js?v=20261208-18"></script>
+    <script src="../template/page-components.js?v=20261208-19"></script>
+    <script src="../template/deck.js?v=20261208-19"></script>
   </body>
 </html>

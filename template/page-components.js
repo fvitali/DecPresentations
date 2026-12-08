@@ -1,33 +1,14 @@
 (() => {
   const templateURL = new URL('.', document.currentScript.src);
 
-  // Named elements preserve readable source markup and native HTML semantics.
-  function definePart(name, className, role) {
-    customElements.define(name, class extends HTMLElement {
-      connectedCallback() {
-        if (className) this.classList.add(className);
-        if (role) this.setAttribute('role', role);
-        if (this.hasAttribute('reveal')) this.classList.add('reveal-step');
-        if (this.hasAttribute('accent')) this.classList.add('accent-border');
-      }
-    });
+  // Only structural and behavioral elements need custom registration.
+  class EmbeddedSequence extends HTMLElement {
+    connectedCallback() {
+      this.classList.add('secondary-sequence');
+    }
   }
 
-  definePart('page-title', null, 'heading');
-  definePart('page-subtitle', 'presentation-subtitle');
-  definePart('page-lead', 'lead-paragraph');
-  definePart('page-body', null);
-  definePart('page-note', 'explanatory-note');
-  definePart('page-quotation', 'display-quotation');
-  definePart('column-grid', 'two-column-grid');
-  definePart('page-card', 'content-card', 'article');
-  definePart('process-diagram', 'process-diagram');
-  definePart('diagram-node', 'diagram-node');
-  definePart('diagram-arrow', 'diagram-arrow');
-  definePart('sticky-note', 'sticky-note');
-  definePart('math-display', 'math-display');
-  definePart('math-inline', 'math-inline');
-  definePart('embedded-sequence', 'secondary-sequence');
+  customElements.define('embedded-sequence', EmbeddedSequence);
 
   class PresentationDeck extends HTMLElement {
     connectedCallback() {
@@ -79,7 +60,6 @@
     connectedCallback() {
       this.classList.add('slide', 'title-slide');
       this.setAttribute('role', 'region');
-      this.querySelector('page-title')?.setAttribute('aria-level', '1');
       if (this.querySelector(':scope > footer')) return;
 
       const footer = document.createElement('footer');
@@ -96,7 +76,6 @@
     connectedCallback() {
       this.classList.add('slide');
       this.setAttribute('role', 'region');
-      this.querySelector('page-title')?.setAttribute('aria-level', '2');
       if (this.querySelector(':scope > .slide-footer')) return;
 
       const brand = document.createElement('a');
@@ -134,7 +113,6 @@
   class EmbeddedPage extends HTMLElement {
     connectedCallback() {
       this.classList.add('secondary-slide');
-      this.querySelector('page-title')?.setAttribute('aria-level', '2');
       if (this.querySelector(':scope > .secondary-close')) return;
       this.hidden = true;
 
