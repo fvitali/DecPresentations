@@ -128,3 +128,6 @@ p-diagram contiene p-row, ciascuna con p-cell. columns (facoltativo) specifica i
 
 NAVIGAZIONE
 Le frecce cambiano slide; entrando in avanti i passi ripartono nascosti, tornando indietro sono visibili (esclusi i post-it). Spazio, PageDown, pulsante successivo o click sulla superficie della slide avanzano i passi. I link e i controlli interattivi non attivano il click della slide. Il titolo del footer si dichiara con l'attributo title del content-page.
+
+POWERPOINT — PROTOTIPO
+DEC.potx: master 16:9 con tre layout (frontespizio, contenuto, supplemento), palette e font del template HTML, loghi originali incorporati. First Event/First Event.pptx: sette slide principali e due supplementi nascosti, forme e testo modificabili, animazioni native di comparsa e scomparsa (fade), transizione fade, collegamenti interni per aprire/chiudere i supplementi. Non usa macro. Le formule sono rese come testo e forme editabili, non come equazioni OMML; Morph/Zoom ed elasticità non replicati esattamente. Prima versione sperimentale: apertura e animazioni in PowerPoint non ancora verificate. Font richiesti: Space Grotesk, IBM Plex Sans, IBM Plex Mono, Newsreader; non incorporati.
