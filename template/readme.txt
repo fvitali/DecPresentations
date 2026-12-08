@@ -114,3 +114,6 @@ Esempio:
     <aside class="sticky-note reveal-step">Really?</aside>
   </content-page>
 First Event convertito integralmente a questa convenzione. Caricare page-components.js prima di deck.js, dopo il markup.
+
+FRONTESPIZIO
+Il frontespizio usa h2 per l'etichetta, h1 per il titolo, p.lead per la descrizione e p.details per i metadati, separati da punti medi. I singoli metadati sono span.author (autore), span.venue (evento o sede), span.date (data). Il template mantiene lo stile tipografico del precedente sottotitolo; i tre campi sono identificabili e stilizzabili separatamente.

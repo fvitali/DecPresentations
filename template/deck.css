@@ -134,7 +134,8 @@ p,li {
   max-width:1100px;
 }
 
-.presentation-subtitle {
+.presentation-subtitle,
+title-page > .details {
   font-size:34px;
   color:var(--muted);
 }
