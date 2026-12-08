@@ -151,3 +151,6 @@ Correzioni: prime due voci future 30%, successive 8%. Logo e linee del frontespi
 
 LOGHI PNG
 Il PNG originale del sigillo (slide-logo.png, 660×848, estratto da TemplateUniBo.pptx) riproduce lo stesso disegno del precedente JPG. title-logo.png è una copia binaria del PNG originale, usata a dimensione grande. slide-logo-inverted.png è derivato dalla stessa immagine senza ridimensionamento: palette non bianca → bianco; bianco pieno o trasparente → rosso UniBo #CC0000, opaco. Il browser ridimensiona e anima il PNG a 40×51 px per le pagine contenuto. Nessun filtro CSS. JPG e PNG originali conservati come materiali, non usati nella presentazione. PowerPoint ancora da allineare.
+
+TRANSIZIONE DEL CONTENUTO
+Il wrapper interno .slide-motion è generato automaticamente dopo l'indice e contiene solo il contenuto della slide. La transizione orizzontale di 24 px e la dissolvenza (420 ms, easing invariato) agiscono su tale wrapper, non su footer, indice, sfondo, logo o linee istituzionali. Le animazioni autonome del logo e delle linee nelle transizioni title/content sono conservate. Nessun cambiamento nel markup autoriale.

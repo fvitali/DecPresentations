@@ -254,6 +254,17 @@
   slides.forEach((slide, current) => {
     if (!slide.classList.contains('title-slide')) slide.append(makeOutline(current));
   });
+  // Wrap only authored content, after collecting the outline titles.
+  // Leave the generated footer and outline outside the animated layer.
+  slides.forEach(slide => {
+    const body = document.createElement('div');
+    body.className = 'slide-motion';
+    const authored = [...slide.childNodes].filter(node =>
+      node.nodeType !== 1 || !node.matches('.slide-footer, .slide-outline'));
+    body.append(...authored);
+    slide.prepend(body);
+  });
+
   const deckLogo = document.querySelector('.deck-logo');
   const deckRules = document.querySelector('.deck-rules');
 

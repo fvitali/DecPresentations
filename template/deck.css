@@ -58,17 +58,12 @@ body {
   display:flex;
   flex-direction:column;
   gap:26px;
-  opacity:0;
   visibility:hidden;
-  transform:translateX(24px);
-  transition:opacity .42s ease,transform .42s ease,visibility .42s;
   pointer-events:none;
 }
 
 .slide.is-active {
-  opacity:1;
   visibility:visible;
-  transform:none;
   pointer-events:auto;
   z-index:2;
 }
@@ -78,8 +73,8 @@ body {
   justify-content:center;
 }
 
-title-page > h2,
-content-page > h2,
+title-page > .slide-motion > h2,
+content-page > .slide-motion > h2,
 embedded-page > h2 {
   font-family: var(--body);
   line-height: normal;
@@ -121,7 +116,7 @@ p,li {
 }
 
 .presentation-subtitle,
-title-page > .details {
+title-page > .slide-motion > .details {
   font-size:34px;
   color:var(--muted);
 }
@@ -549,7 +544,7 @@ presentation-deck:not(:defined) {
 }
 
 /* Native HTML content elements, scoped to each page type. */
-content-page > h1,
+content-page > .slide-motion > h1,
 embedded-page > h1 {
   font: 600 58px/1.08 var(--display);
   letter-spacing: -.035em;
@@ -840,4 +835,30 @@ p-diagram > p-row {
 @media (prefers-reduced-motion: reduce) {
   .deck-rules.is-ready::before,
   .deck-rules.is-ready::after { transition: none; }
+}
+
+/* Only authored slide content moves. The footer, outline, background,
+   shared logo and title rules stay in their own stationary layers. */
+.slide > .slide-motion {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: inherit;
+  gap: inherit;
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity .42s ease, transform .42s ease;
+}
+.slide.is-active > .slide-motion {
+  opacity: 1;
+  transform: none;
+}
+@media print {
+  .slide > .slide-motion {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
