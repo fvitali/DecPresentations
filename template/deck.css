@@ -342,6 +342,9 @@ button:focus-visible {
 }
 
 .unibo-signature {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
   height:var(--brand-height);
   margin:0;
   padding:0;
@@ -377,4 +380,9 @@ button:focus-visible {
   left:auto;
   top:12px;
   bottom:auto;
+}
+
+.unibo-signature:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
 }

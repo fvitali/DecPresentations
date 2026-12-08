@@ -44,3 +44,5 @@ footer-page-number — Numero della slide allineato a destra.
 
 Elementi HTML stilizzati direttamente: h1 (titolo frontespizio), h2 (titolo slide), h3 (titolo riquadro), p/li (testo), em (enfasi), pre (listato), footer (metadati), button (comandi).
 Regola: tutti i nuovi HTML, CSS e JavaScript devono essere indentati con due spazi, non minificati; usare classi descrittive e mantenere questo inventario aggiornato.
+
+Navigazione in ogni modalità (anche a schermo intero): freccia sinistra/su = slide precedente; destra/giù = slide successiva, senza passare per le comparizioni progressive (slide di destinazione interamente visibile). Spazio e pulsanti conservano la navigazione progressiva; il marchio UniBo nelle slide interne è un link all'indice generale, ricavato dalla posizione del template.

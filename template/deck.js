@@ -8,7 +8,9 @@
   for (const slide of slides) {
     if (slide.classList.contains('title-slide') || slide.querySelector('.unibo-signature')) continue;
 
-    const brand = document.createElement('div');
+    const brand = document.createElement('a');
+    brand.href = new URL('../', templateURL).href;
+    brand.setAttribute('aria-label', 'Return to the presentation archive');
     brand.className = 'unibo-signature';
 
     const logo = document.createElement('img');
@@ -83,11 +85,21 @@
   document.querySelector('#full').onclick = full;
 
   addEventListener('keydown', event => {
+    // Arrow keys always navigate whole slides, even after clicking a control.
+    if (!event.target.closest('input,textarea,select,[contenteditable=true]')) {
+      if (['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault();
+        const direction = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1;
+        const destination = index + direction;
+        if (destination >= 0 && destination < slides.length) show(destination, true);
+        return;
+      }
+    }
     if (event.target.closest('button,input,textarea,a')) return;
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) {
+    if (['PageDown', ' '].includes(event.key)) {
       event.preventDefault();
       next();
-    } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) {
+    } else if (event.key === 'PageUp') {
       event.preventDefault();
       prev();
     } else if (event.key === 'Home') {
