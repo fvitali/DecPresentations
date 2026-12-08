@@ -730,7 +730,7 @@ p-diagram > p-row {
     left: 0;
     width: 260px;
     height: 334px;
-    background: url('title-logo.jpg') left top/contain no-repeat;
+    background: url('title-logo.png') left top/contain no-repeat;
   }
 }
 

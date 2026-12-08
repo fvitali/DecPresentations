@@ -90,7 +90,7 @@
       movingLogo.className = 'deck-logo';
       movingLogo.href = new URL('../', templateURL).href;
       movingLogo.setAttribute('aria-label', 'Return to the presentation archive');
-      for (const [file, cls] of [['slide-logo.png', 'logo-small'], ['title-logo.jpg', 'logo-large']]) {
+      for (const [file, cls] of [['slide-logo-inverted.png', 'logo-small'], ['title-logo.png', 'logo-large']]) {
         const image = document.createElement('img');
         image.src = new URL(file, templateURL).href;
         image.className = cls;
@@ -138,7 +138,7 @@
     brand.setAttribute('aria-label', 'Return to the presentation archive');
     brand.className = 'unibo-signature';
     const logo = document.createElement('img');
-    logo.src = new URL('slide-logo.png', templateURL).href;
+    logo.src = new URL('slide-logo-inverted.png', templateURL).href;
     logo.alt = '';
     const label = document.createElement('span');
     label.textContent = 'ALMA MATER STUDIORUM - UNIVERSITÀ DI BOLOGNA';

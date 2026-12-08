@@ -148,3 +148,6 @@ Indice: il frontespizio iniziale è sempre escluso dall'elenco; le title-page su
 Le voci lontane (dalla terza successiva in poi) sono quasi impercettibili: opacità 8%, sufficiente a suggerire la presenza di altre slide senza leggerne facilmente i titoli.
 
 Correzioni: prime due voci future 30%, successive 8%. Logo e linee del frontespizio condividono una transizione di 1,4 secondi; le linee si ritirano verso sinistra fino a larghezza zero passando al contenuto e si estendono nuovamente entrando in una title-page. Le linee sono generate una sola volta nel deck e non sfumano con la slide. Il logo originale non viene più filtrato. PowerPoint ancora da allineare.
+
+LOGHI PNG
+Il PNG originale del sigillo (slide-logo.png, 660×848, estratto da TemplateUniBo.pptx) riproduce lo stesso disegno del precedente JPG. title-logo.png è una copia binaria del PNG originale, usata a dimensione grande. slide-logo-inverted.png è derivato dalla stessa immagine senza ridimensionamento: palette non bianca → bianco; bianco pieno o trasparente → rosso UniBo #CC0000, opaco. Il browser ridimensiona e anima il PNG a 40×51 px per le pagine contenuto. Nessun filtro CSS. JPG e PNG originali conservati come materiali, non usati nella presentazione. PowerPoint ancora da allineare.
