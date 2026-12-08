@@ -6,3 +6,5 @@ Palette: CC0000, 000000, FFFFFF, 5F5F5F e colori del tema 808080, BBE0E3, 333399
 Font da Google Fonts, fallback locali; nessuna libreria JS.
 Navigazione: frecce, spazio, PageUp/Down, Home/End, F; hash numerico; stampa browser; animazioni progressive .build e transizioni CSS.
 Aprire First Event/index.html. Per nuovo evento copiare HTML, conservare ../template/ come riferimento. Rendering browser e pubblicazione Pages da verificare.
+
+8 dicembre 2026: nelle slide interne il template inserisce automaticamente logo e dicitura ALMA MATER STUDIORUM - UNIVERSITA' DI BOLOGNA in basso a destra. Frontespizio invariato; nessuna banda. Comandi in basso a sinistra per non coprire il marchio.
