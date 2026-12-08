@@ -1,7 +1,6 @@
 (() => {
   const slides = [...document.querySelectorAll('.slide')];
   const root = document.documentElement;
-  const templateURL = new URL('.', document.currentScript.src);
   const count = document.querySelector('#count');
 
   // Load the combined TeX/MathML renderer for mathematical presentations.
@@ -21,41 +20,12 @@
   });
   document.head.append(mathRenderer);
 
-  // Assemble the institutional footer for each content slide.
-  for (const slide of slides) {
-    if (slide.classList.contains('title-slide') || slide.querySelector('.unibo-signature')) continue;
-
-    const brand = document.createElement('a');
-    brand.href = new URL('../', templateURL).href;
-    brand.setAttribute('aria-label', 'Return to the presentation archive');
-    brand.className = 'unibo-signature';
-
-    const logo = document.createElement('img');
-    logo.src = new URL('slide-logo.png', templateURL).href;
-    logo.alt = '';
-
-    const label = document.createElement('span');
-    label.textContent = 'ALMA MATER STUDIORUM - UNIVERSITÀ DI BOLOGNA';
-    brand.append(logo, label);
-
-    const footer = slide.querySelector('footer');
-    const title = footer?.firstElementChild || document.createElement('span');
-    const page = footer?.lastElementChild || document.createElement('span');
-
-    if (!footer) {
-      title.textContent = document.title;
-      page.textContent = String(slides.indexOf(slide) + 1).padStart(2, '0');
+  // Number primary components that do not supply an explicit page label.
+  slides.forEach((slide, position) => {
+    if (slide.localName === 'content-page' && !slide.hasAttribute('page')) {
+      slide.pageNumber = String(position + 1).padStart(2, '0');
     }
-
-    title.classList.add('footer-presentation-title');
-    page.classList.add('footer-page-number');
-
-    const row = document.createElement('div');
-    row.className = 'slide-footer';
-    row.append(brand, title, page);
-    if (footer) footer.remove();
-    slide.append(row);
-  }
+  });
 
   let index = 0;
   let step = 0;
@@ -81,19 +51,10 @@
     sequence.setAttribute('role', 'dialog');
     sequence.setAttribute('aria-modal', 'true');
     sequence.setAttribute('aria-label', 'Supplementary slides');
-    const pages = [...sequence.querySelectorAll('.secondary-slide')];
-    pages.forEach(page => {
+    sequence.querySelectorAll('embedded-page').forEach(page => {
       page.hidden = true;
-      const close = document.createElement('button');
-      close.type = 'button';
-      close.className = 'secondary-close';
-      close.textContent = '×';
-      close.setAttribute('aria-label', 'Close supplementary slides');
-      close.addEventListener('click', closeSecondary);
-      const number = document.createElement('span');
-      number.className = 'secondary-page-number';
-      page.append(close, number);
     });
+    sequence.addEventListener('embedded-close', closeSecondary);
   }
 
   function secondaryPages() {
@@ -113,8 +74,7 @@
     secondaryIndex = destination;
     pages.forEach((page, j) => {
       page.hidden = j !== secondaryIndex;
-      page.querySelector('.secondary-page-number').textContent =
-        primaryPageLabel() + letterSuffix(j);
+      page.pageNumber = primaryPageLabel() + letterSuffix(j);
     });
     count.textContent = primaryPageLabel() + letterSuffix(secondaryIndex);
     pages[secondaryIndex].querySelector('.secondary-close').focus({ preventScroll: true });

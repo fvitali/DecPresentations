@@ -5,25 +5,21 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>First Event</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="../template/deck.css?v=20261208-14">
+    <link rel="stylesheet" href="../template/deck.css?v=20261208-15">
   </head>
   <body>
     <main class="presentation-viewport">
       <div class="presentation-frame">
         <div class="slide-deck">
-          <section class="slide title-slide">
+          <title-page page="01">
             <div class="section-label">
               DEC · Demonstration
             </div>
             <h1>First Event</h1>
             <p class="lead-paragraph">A fictional research presentation</p>
             <p class="presentation-subtitle">Sample author · Sample venue · 2026</p>
-            <footer>
-              <span>University of Bologna</span>
-              <span>01</span>
-            </footer>
-          </section>
-          <section class="slide">
+          </title-page>
+          <content-page page="02" presentation-title="First Event · Fictional example">
             <div class="section-label">
               01 · Context
             </div>
@@ -40,12 +36,8 @@
               </article>
             </div>
             <aside class="sticky-note reveal-step">Really?</aside>
-            <footer>
-              <span>First Event · Fictional example</span>
-              <span>02</span>
-            </footer>
-          </section>
-          <section class="slide">
+          </content-page>
+          <content-page page="03" presentation-title="First Event · Fictional example">
             <div class="section-label">
               02 · Comparison
             </div>
@@ -64,12 +56,8 @@
             </div>
             <p class="reveal-step explanatory-note">The choice depends on what the archive is intended to preserve.</p>
             <p><a class="secondary-link" href="#archive-details">A closer look at the imaginary archive</a></p>
-            <footer>
-              <span>First Event · Fictional example</span>
-              <span>03</span>
-            </footer>
-          </section>
-          <section class="slide">
+          </content-page>
+          <content-page page="04" presentation-title="First Event · Fictional example">
             <div class="section-label">
               03 · Diagram
             </div>
@@ -91,12 +79,8 @@
               </div>
             </div>
             <p class="explanatory-note reveal-step">Every element of this diagram is invented for the demonstration.</p>
-            <footer>
-              <span>First Event · Fictional example</span>
-              <span>04</span>
-            </footer>
-          </section>
-          <section class="slide">
+          </content-page>
+          <content-page page="05" presentation-title="First Event · Fictional example">
             <div class="section-label">
               04 · Code
             </div>
@@ -106,12 +90,8 @@
 ex:Map42 ex:hasObservation ex:SymbolX .
 ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
             <p class="explanatory-note reveal-step">Sample RDF, not a DEC specification or an experimental result.</p>
-            <footer>
-              <span>First Event · Fictional example</span>
-              <span>05</span>
-            </footer>
-          </section>
-          <section class="slide">
+          </content-page>
+          <content-page page="06" presentation-title="First Event · Mathematical notation demo">
             <div class="section-label">05 · Mathematical notation</div>
             <h2>Mathematical expressions</h2>
             <p>Inline LaTeX: <span class="math-inline">\(p \lor \neg p\)</span>.</p>
@@ -129,26 +109,18 @@ ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
                 <mi>p</mi>
               </math>
             </p>
-            <footer>
-              <span>First Event · Mathematical notation demo</span>
-              <span>06</span>
-            </footer>
-          </section>
-          <section class="slide">
+          </content-page>
+          <content-page page="07" presentation-title="First Event · Template demonstration">
             <div class="section-label">
               06 · Closing
             </div>
             <p class="display-quotation">A presentation can make a complex idea <em>visible, one step at a time.</em></p>
             <p class="presentation-subtitle">Thank you.</p>
-            <footer>
-              <span>First Event · Template demonstration</span>
-              <span>07</span>
-            </footer>
-          </section>
+          </content-page>
 
           <!-- Supplementary sequences are excluded from the primary slide flow. -->
           <div class="secondary-sequence" id="archive-details" hidden>
-            <section class="secondary-slide secondary-background-ivory" hidden>
+            <embedded-page class="secondary-background-ivory" hidden>
               <div class="section-label">Supplementary example</div>
               <h2>Two catalogue descriptions</h2>
               <div class="two-column-grid">
@@ -162,14 +134,14 @@ ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
                 </article>
               </div>
               <p class="explanatory-note">Both descriptions are fictional.</p>
-            </section>
+            </embedded-page>
 
-            <section class="secondary-slide secondary-background-rose" hidden>
+            <embedded-page class="secondary-background-rose" hidden>
               <div class="section-label">Supplementary example</div>
               <h2>What could be recorded?</h2>
               <p class="lead-paragraph">A catalogue can preserve the source of each interpretation.</p>
               <p class="explanatory-note">This example illustrates a layout, not a scientific result.</p>
-            </section>
+            </embedded-page>
           </div>
         </div>
       </div>
@@ -180,7 +152,7 @@ ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
       <button id="next" aria-label="Next">→</button>
       <button id="full">Fullscreen</button>
     </nav>
-    <script src="../template/deck.js?v=20261208-14">
-    </script>
+    <script src="../template/page-components.js?v=20261208-15"></script>
+    <script src="../template/deck.js?v=20261208-15"></script>
   </body>
 </html>

@@ -531,3 +531,10 @@ body:has(.secondary-sequence:not([hidden])) .navigation-controls {
 .math-display mjx-container {
   margin: .45em 0 !important;
 }
+
+/* Prevent an uninitialized custom element from flashing before registration. */
+title-page:not(:defined),
+content-page:not(:defined),
+embedded-page:not(:defined) {
+  display: none;
+}

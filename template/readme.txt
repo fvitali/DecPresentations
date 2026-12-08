@@ -73,3 +73,22 @@ math-display — formula isolata, delimitatori \[ ... \], oppure MathML con disp
 MathML: inserire direttamente l'elemento math nel sorgente HTML.
 Per scrivere i simboli <, > e & in TeX dentro HTML usare le entità HTML appropriate.
 Demo: First Event, slide 06. Il renderer richiede accesso al CDN; nessuna compilazione LaTeX completa.
+
+WEB COMPONENTS
+I tre custom element sono definiti in page-components.js, da caricare prima di deck.js e dopo il markup. Usano Light DOM per mantenere CSS condiviso e MathJax; nessuna dipendenza da framework.
+title-page (classe JavaScript TitlePage): frontespizio; attributi page e institution facoltativi. Contenuto HTML libero.
+content-page (classe JavaScript ContentPage): slide primaria; attributi page (facoltativo, numerazione automatica a due cifre) e presentation-title (facoltativo, default document.title). Genera logo/link all'indice, dicitura istituzionale, titolo e numero.
+embedded-page (classe JavaScript EmbeddedPage): slide secondaria dentro secondary-sequence; attributo background facoltativo (colore CSS), oppure classe secondary-background-ivory/rose. Genera pulsante di chiusura e numero derivato dalla primaria; non entra nel flusso principale.
+I tag HTML devono contenere un trattino e sono quindi title-page, content-page, embedded-page. Le classi strutturali slide, title-slide e secondary-slide sono applicate automaticamente.
+Esempio:
+  <content-page>
+    <h2>Example</h2>
+    <p>Text.</p>
+    <p><a class="secondary-link" href="#details">Details</a></p>
+  </content-page>
+  <div class="secondary-sequence" id="details" hidden>
+    <embedded-page background="#f8ede5" hidden>
+      <h2>Details</h2>
+    </embedded-page>
+  </div>
+First Event convertito integralmente ai tre elementi. La navigazione, le animazioni, i post-it e MathJax restano gestiti dal template comune.
