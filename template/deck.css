@@ -166,7 +166,7 @@ em {
   border:2px solid var(--red);
 }
 
-.explanatory-note {
+.expl {
   font:italic 30px/1.25 var(--serif);
   color:var(--muted);
 }
@@ -264,7 +264,7 @@ button:focus-visible {
   font-variant-numeric:tabular-nums;
 }
 
-.display-quotation {
+.quote {
   font:400 64px/1.15 var(--serif);
   max-width:1120px;
 }
@@ -432,7 +432,7 @@ button:focus-visible {
   --secondary-background: #f1dfdf;
 }
 
-.secondary-link {
+.secondary {
   color: var(--red);
   text-decoration: underline;
   text-underline-offset: .15em;
@@ -476,7 +476,7 @@ body:has(.secondary-sequence:not([hidden])) .navigation-controls {
 }
 
 /* Playful, content-sized annotations outside the ordinary layout. */
-.sticky-note {
+.sticky {
   position: absolute;
   right: var(--note-right, 120px);
   bottom: var(--note-bottom, 150px);
@@ -497,7 +497,7 @@ body:has(.secondary-sequence:not([hidden])) .navigation-controls {
   transition: opacity .25s, transform .55s cubic-bezier(.2,1.65,.4,1);
 }
 
-.sticky-note::after {
+.sticky::after {
   content: '';
   position: absolute;
   right: 0;
@@ -507,7 +507,7 @@ body:has(.secondary-sequence:not([hidden])) .navigation-controls {
   background: linear-gradient(135deg, #ddc77f 50%, #fff 50%);
 }
 
-.sticky-note.is-revealed {
+.sticky.is-revealed {
   opacity: 1;
   transform: rotate(-4deg) scale(1);
   pointer-events: auto;
@@ -515,28 +515,38 @@ body:has(.secondary-sequence:not([hidden])) .navigation-controls {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sticky-note {
+  .sticky {
     transition: none;
   }
 }
 
 @media print {
-  .sticky-note {
+  .sticky {
     display: none !important;
   }
 }
 
-/* Mathematical notation, rendered by MathJax. */
-.math-display {
-  font-size: 40px;
-  text-align: center;
-}
-
-.math-inline {
+/* Math mode follows the native element, not a second class name. */
+span.math {
   font-size: inherit;
 }
 
-.math-display mjx-container {
+p.math,
+div.math,
+pre.math {
+  font: 40px/1.35 var(--body);
+  text-align: center;
+}
+
+pre.math {
+  background: transparent;
+  white-space: normal;
+  padding: 0;
+}
+
+p.math mjx-container,
+div.math mjx-container,
+pre.math mjx-container {
   margin: .45em 0 !important;
 }
 

@@ -3,8 +3,32 @@
   const root = document.documentElement;
   const count = document.querySelector('#count');
 
+  // Determine math mode from the authored element. Accept bare TeX,
+  // optional existing delimiters, and native MathML.
+  for (const element of document.querySelectorAll('span.math, p.math, div.math, pre.math')) {
+    const inline = element.localName === 'span';
+    const nativeMath = element.querySelectorAll('math');
+    if (nativeMath.length) {
+      nativeMath.forEach(math => math.setAttribute('display', inline ? 'inline' : 'block'));
+      continue;
+    }
+
+    let tex = element.textContent.trim();
+    if ((tex.startsWith('\\(') && tex.endsWith('\\)')) ||
+        (tex.startsWith('\\[') && tex.endsWith('\\]'))) {
+      tex = tex.slice(2, -2).trim();
+    } else if (tex.startsWith('$$') && tex.endsWith('$$')) {
+      tex = tex.slice(2, -2).trim();
+    } else if (tex.startsWith('$') && tex.endsWith('$')) {
+      tex = tex.slice(1, -1).trim();
+    }
+    element.textContent = inline ? '\\(' + tex + '\\)' : '\\[' + tex + '\\]';
+    element.classList.add('mathjax-process');
+  }
+
   // Load the combined TeX/MathML renderer for mathematical presentations.
   window.MathJax = {
+    options: { processHtmlClass: 'mathjax-process' },
     tex: {
       inlineMath: [['\\(', '\\)']],
       displayMath: [['\\[', '\\]']],
@@ -146,7 +170,7 @@
     else finish();
   }
 
-  document.querySelectorAll('.secondary-link').forEach(link => {
+  document.querySelectorAll('.secondary').forEach(link => {
     link.addEventListener('click', event => {
       const sequence = sequences.find(item => '#' + item.id === link.getAttribute('href'));
       if (!sequence) return;
@@ -170,7 +194,7 @@
 
     const builds = [...slides[index].querySelectorAll('.step')];
     step = all ? builds.length : 0;
-    builds.forEach((element, j) => element.classList.toggle('is-revealed', j < step && !element.classList.contains('sticky-note')));
+    builds.forEach((element, j) => element.classList.toggle('is-revealed', j < step && !element.classList.contains('sticky')));
 
     count.textContent = (index + 1) + ' / ' + slides.length;
     history.replaceState(null, '', '#' + (index + 1));
@@ -182,7 +206,7 @@
   }
 
   function visibleNotes() {
-    return [...slides[index].querySelectorAll('.sticky-note.is-revealed')];
+    return [...slides[index].querySelectorAll('.sticky.is-revealed')];
   }
 
   function dismissNotes() {
@@ -191,7 +215,7 @@
     return notes.length > 0;
   }
 
-  document.querySelectorAll('.sticky-note').forEach(note => {
+  document.querySelectorAll('.sticky').forEach(note => {
     note.addEventListener('click', () => note.classList.remove('is-revealed'));
   });
 
