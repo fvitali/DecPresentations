@@ -10,3 +10,5 @@ Aprire First Event/index.html. Per nuovo evento copiare HTML, conservare ../temp
 8 dicembre 2026: nelle slide interne il template inserisce automaticamente logo e dicitura ALMA MATER STUDIORUM - UNIVERSITÀ DI BOLOGNA in basso a sinistra, a filo dei bordi della slide (left:0; bottom:0), senza margini o padding esterni. Frontespizio invariato; nessuna banda. Comandi in alto a destra per non coprire il marchio.
 
 Titolo della presentazione, numero di pagina e dicitura istituzionale nelle slide interne condividono altezza di allineamento, font IBM Plex Sans 17px/500, interlinea e rosso UniBo CC0000.
+
+Footer delle slide interne: griglia a tre colonne, marchio a sinistra a filo del bordo, numero a 52 px dal bordo destro (simmetrico all'inizio della dicitura ALMA, dopo logo e gap), titolo centrato nello spazio effettivo fra marchio e numero. Allineamento verticale e tipografia comuni.
