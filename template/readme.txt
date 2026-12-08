@@ -1,0 +1,8 @@
+Template HTML DEC — 8 dicembre 2026
+First Event: dimostrazione fittizia in inglese (scelta provvisoria, non relativa a eventi scientifici).
+Riferimenti: i due MHTML in materiale/ per font e struttura; TemplateUniBo.pptx per colori e immagini.
+Loghi: image3.jpeg dal layout titolo, image2.png dal master; immagini originali non alterate. Banda esclusa.
+Palette: CC0000, 000000, FFFFFF, 5F5F5F e colori del tema 808080, BBE0E3, 333399, DAEDEF. Nessuna barra.
+Font da Google Fonts, fallback locali; nessuna libreria JS.
+Navigazione: frecce, spazio, PageUp/Down, Home/End, F; hash numerico; stampa browser; animazioni progressive .build e transizioni CSS.
+Aprire First Event/index.html. Per nuovo evento copiare HTML, conservare ../template/ come riferimento. Rendering browser e pubblicazione Pages da verificare.
