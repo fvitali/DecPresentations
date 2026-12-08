@@ -386,3 +386,94 @@ button:focus-visible {
   outline: 2px solid var(--red);
   outline-offset: -2px;
 }
+
+/* Supplementary slides: separate sequences over a stationary primary slide. */
+.secondary-sequence[hidden],
+.secondary-slide[hidden] {
+  display: none;
+}
+
+.secondary-sequence {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.secondary-slide {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 1376px;
+  height: 774px;
+  padding: 60px 78px 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  background: var(--secondary-background, var(--soft));
+  border: 1px solid var(--line);
+  box-shadow: -12px 18px 40px #0005;
+  overflow: hidden;
+  animation: secondary-entrance .32s ease-out both;
+}
+
+.secondary-background-pale {
+  --secondary-background: var(--pale);
+}
+
+.secondary-background-soft {
+  --secondary-background: var(--soft);
+}
+
+.secondary-link {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.secondary-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font: 400 42px/1 var(--body);
+}
+
+.secondary-close:focus-visible {
+  outline: 2px solid var(--red);
+}
+
+.secondary-page-number {
+  position: absolute;
+  bottom: 14px;
+  right: 25px;
+  font: 500 17px/1.2 var(--body);
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+body:has(.secondary-sequence:not([hidden])) .navigation-controls {
+  top: auto;
+  bottom: 12px;
+}
+
+@keyframes secondary-entrance {
+  from { opacity: 0; transform: translate(-24px, 24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secondary-slide {
+    animation: none;
+  }
+}
+
+@media print {
+  .secondary-sequence {
+    display: none !important;
+  }
+}

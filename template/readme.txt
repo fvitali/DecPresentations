@@ -46,3 +46,13 @@ Elementi HTML stilizzati direttamente: h1 (titolo frontespizio), h2 (titolo slid
 Regola: tutti i nuovi HTML, CSS e JavaScript devono essere indentati con due spazi, non minificati; usare classi descrittive e mantenere questo inventario aggiornato.
 
 Navigazione in ogni modalità (anche a schermo intero): freccia sinistra/su = slide precedente; destra/giù = slide successiva, senza passare per le comparizioni progressive (slide di destinazione interamente visibile). Spazio e pulsanti conservano la navigazione progressiva; il marchio UniBo nelle slide interne è un link all'indice generale, ricavato dalla posizione del template.
+
+SOTTOSEQUENZE SECONDARIE
+secondary-link — link con href="#id-sequenza", apre la sequenza senza cambiare la slide primaria.
+secondary-sequence — contenitore indipendente con id univoco e attributo hidden; collocarlo dentro slide-deck, dopo le slide primarie.
+secondary-slide — pagina secondaria (non aggiungere la classe slide), inizialmente hidden; pannello 1376×774, spostato in alto a destra.
+secondary-background-soft / secondary-background-pale — due colori del tema UniBo; altre classi possono impostare --secondary-background.
+secondary-close — pulsante × generato automaticamente.
+secondary-page-number — numero generato dalla pagina primaria e dalla lettera progressiva (3a, 3b, …).
+Le frecce e i pulsanti navigano soltanto la sottosequenza quando è aperta; non si passa automaticamente al flusso primario ai suoi estremi. X o il pulsante × chiudono il pannello e ripristinano esattamente la slide primaria; Escape è un ulteriore comando. Nessun logo o footer istituzionale nelle slide secondarie. Stampa ordinaria esclusivamente del flusso primario.
+Demo: First Event, slide 3, link "A closer look at the imaginary archive".
