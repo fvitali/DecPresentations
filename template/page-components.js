@@ -1,11 +1,85 @@
 (() => {
   const templateURL = new URL('.', document.currentScript.src);
 
+  // Named elements preserve readable source markup and native HTML semantics.
+  function definePart(name, className, role) {
+    customElements.define(name, class extends HTMLElement {
+      connectedCallback() {
+        if (className) this.classList.add(className);
+        if (role) this.setAttribute('role', role);
+        if (this.hasAttribute('reveal')) this.classList.add('reveal-step');
+        if (this.hasAttribute('accent')) this.classList.add('accent-border');
+      }
+    });
+  }
+
+  definePart('page-title', null, 'heading');
+  definePart('page-subtitle', 'presentation-subtitle');
+  definePart('page-lead', 'lead-paragraph');
+  definePart('page-body', null);
+  definePart('page-note', 'explanatory-note');
+  definePart('page-quotation', 'display-quotation');
+  definePart('column-grid', 'two-column-grid');
+  definePart('page-card', 'content-card', 'article');
+  definePart('process-diagram', 'process-diagram');
+  definePart('diagram-node', 'diagram-node');
+  definePart('diagram-arrow', 'diagram-arrow');
+  definePart('sticky-note', 'sticky-note');
+  definePart('math-display', 'math-display');
+  definePart('math-inline', 'math-inline');
+  definePart('embedded-sequence', 'secondary-sequence');
+
+  class PresentationDeck extends HTMLElement {
+    connectedCallback() {
+      if (this.querySelector(':scope > .presentation-frame')) return;
+      this.classList.add('presentation-viewport');
+      this.setAttribute('role', 'main');
+
+      const frame = document.createElement('div');
+      frame.className = 'presentation-frame';
+      const deck = document.createElement('div');
+      deck.className = 'slide-deck';
+
+      // Move authored pages into the internal stage, preserving their order.
+      deck.append(...this.childNodes);
+      frame.append(deck);
+      this.append(frame);
+
+      const controls = document.createElement('nav');
+      controls.className = 'navigation-controls';
+      controls.setAttribute('aria-label', 'Presentation controls');
+
+      function button(id, text, label) {
+        const element = document.createElement('button');
+        element.type = 'button';
+        element.id = id;
+        element.textContent = text;
+        element.setAttribute('aria-label', label);
+        return element;
+      }
+
+      const count = document.createElement('span');
+      count.id = 'count';
+      count.className = 'navigation-counter';
+      count.setAttribute('aria-live', 'polite');
+
+      controls.append(
+        button('prev', '←', 'Previous'),
+        count,
+        button('next', '→', 'Next'),
+        button('full', 'Fullscreen', 'Fullscreen')
+      );
+
+      this.append(controls);
+    }
+  }
+
   // Light DOM preserves the shared styles and MathJax processing.
   class TitlePage extends HTMLElement {
     connectedCallback() {
       this.classList.add('slide', 'title-slide');
       this.setAttribute('role', 'region');
+      this.querySelector('page-title')?.setAttribute('aria-level', '1');
       if (this.querySelector(':scope > footer')) return;
 
       const footer = document.createElement('footer');
@@ -22,6 +96,7 @@
     connectedCallback() {
       this.classList.add('slide');
       this.setAttribute('role', 'region');
+      this.querySelector('page-title')?.setAttribute('aria-level', '2');
       if (this.querySelector(':scope > .slide-footer')) return;
 
       const brand = document.createElement('a');
@@ -59,6 +134,7 @@
   class EmbeddedPage extends HTMLElement {
     connectedCallback() {
       this.classList.add('secondary-slide');
+      this.querySelector('page-title')?.setAttribute('aria-level', '2');
       if (this.querySelector(':scope > .secondary-close')) return;
       this.hidden = true;
 
@@ -89,4 +165,5 @@
   customElements.define('title-page', TitlePage);
   customElements.define('content-page', ContentPage);
   customElements.define('embedded-page', EmbeddedPage);
+  customElements.define('presentation-deck', PresentationDeck);
 })();
