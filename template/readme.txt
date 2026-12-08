@@ -7,4 +7,4 @@ Font da Google Fonts, fallback locali; nessuna libreria JS.
 Navigazione: frecce, spazio, PageUp/Down, Home/End, F; hash numerico; stampa browser; animazioni progressive .build e transizioni CSS.
 Aprire First Event/index.html. Per nuovo evento copiare HTML, conservare ../template/ come riferimento. Rendering browser e pubblicazione Pages da verificare.
 
-8 dicembre 2026: nelle slide interne il template inserisce automaticamente logo e dicitura ALMA MATER STUDIORUM - UNIVERSITA' DI BOLOGNA in basso a destra. Frontespizio invariato; nessuna banda. Comandi in basso a sinistra per non coprire il marchio.
+8 dicembre 2026: nelle slide interne il template inserisce automaticamente logo e dicitura ALMA MATER STUDIORUM - UNIVERSITA' DI BOLOGNA in basso a sinistra, a filo dei bordi della slide (left:0; bottom:0), senza margini o padding esterni. Frontespizio invariato; nessuna banda. Comandi in alto a destra per non coprire il marchio.
