@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>First Event</title>
-    <link rel="stylesheet" href="../template/deck.css?v=20261208-23">
+    <link rel="stylesheet" href="../template/deck.css?v=20261208-25">
   </head>
   <body>
     <presentation-deck>
@@ -55,22 +55,20 @@
       <content-page page="04" presentation-title="First Event · Fictional example">
         <h2>03 · Diagram</h2>
         <h1>From observation to description</h1>
-        <div class="process-diagram">
-          <div class="diagram-node">
+        <p-diagram>
+          <p-node arrow="E">
             <h3>Object</h3>
             <p>Map 42</p>
-          </div>
-          <span class="diagram-arrow step">→</span>
-          <div class="diagram-node step">
+          </p-node>
+          <p-node arrow="E" class="step">
             <h3>Observation</h3>
             <p>Symbol X</p>
-          </div>
-          <span class="diagram-arrow step">→</span>
-          <div class="diagram-node step accent">
+          </p-node>
+          <p-node class="step accent">
             <h3>Description</h3>
             <p>Source A</p>
-          </div>
-        </div>
+          </p-node>
+        </p-diagram>
         <p class="expl step">Every element of this diagram is invented for the demonstration.</p>
       </content-page>
       <content-page page="05" presentation-title="First Event · Fictional example">
@@ -131,7 +129,7 @@ ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
         </embedded-page>
       </embedded-sequence>
     </presentation-deck>
-    <script src="../template/page-components.js?v=20261208-23"></script>
-    <script src="../template/deck.js?v=20261208-23"></script>
+    <script src="../template/page-components.js?v=20261208-25"></script>
+    <script src="../template/deck.js?v=20261208-25"></script>
   </body>
 </html>

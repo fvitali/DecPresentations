@@ -97,7 +97,7 @@ presentation-deck (PresentationDeck): unico contenitore dichiarato nell'HTML. Ge
 I componenti personalizzati sono riservati alla struttura e al comportamento: presentation-deck, title-page, content-page, embedded-sequence, embedded-page. Il contenuto usa HTML nativo con classi CSS descrittive, non custom element puramente grafici.
 h2: etichetta della sezione; h1: titolo della pagina (80px nel frontespizio, 58px nelle altre pagine); h3: titolo di riquadro.
 p.lead: paragrafo introduttivo; p.presentation-subtitle: sottotitolo; p.expl: nota; p.quote: citazione.
-div.two-column-grid: griglia; article.card: riquadro; div.process-diagram e div.diagram-node: diagramma; span.diagram-arrow: freccia; aside.sticky: post-it; span.math, p.math, div.math e pre.math: formule.
+div.two-column-grid: griglia; article.card: riquadro; p-diagram e p-node: diagramma con frecce automatiche; aside.sticky: post-it; span.math, p.math, div.math e pre.math: formule.
 step e accent sono classi CSS, come nel modello indicato dall'autore.
 Esempio:
   <content-page page="02" presentation-title="First Event · Fictional example">
@@ -122,3 +122,9 @@ Nomi di classe semplificati su indicazione dell'autore: card, step, accent. Usar
 Ulteriore semplificazione: expl (nota esplicativa), secondary (link alle pagine secondarie), quote (citazione), math (formula). sticky rimane distinto da expl. Esempi: <span class="math">p \lor \neg p</span>; <pre class="math">\frac{a}{b}</pre>. I delimitatori sono facoltativi. Le classi interne generate per le sottosequenze non cambiano.
  
 Classi definitive: sticky per post-it, expl per note esplicative. Nessun alias dei nomi precedenti.
+
+DIAGRAMMI DI PROCESSO
+p-diagram (ProcessDiagram) contiene p-node (ProcessNode). L'attributo arrow ammette N, NE, E, SE, S, SW, W, NW: genera una freccia uscente e colloca il nodo seguente nella direzione indicata. Senza arrow il nodo successivo viene collocato a est senza collegamento. I contenuti dei nodi sono HTML ordinario, con classi step e accent. Le frecce generate partecipano alla sequenza progressiva quando il nodo di origine o destinazione ha step. Il percorso usa una griglia; eventuali ritorni sulla stessa posizione producono una segnalazione in console e non sono automaticamente risolti.
+First Event, pagina 04, usa p-diagram e p-node.
+
+Un p-node senza testo né elementi figli (anche con soli spazi o a capo) è un segnaposto invisibile: conserva la cella della griglia, con altezza minima 120 px, senza bordo o sfondo. L'attributo arrow resta operativo anche su un nodo vuoto. Esempio: <p-node arrow="SW"></p-node>.

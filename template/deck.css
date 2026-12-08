@@ -575,3 +575,30 @@ embedded-page > h1 {
   flex-direction: column;
   gap: 26px;
 }
+
+/* Eight-direction process diagrams. Node content is ordinary HTML. */
+p-diagram.process-diagram {
+  display: grid;
+  align-items: center;
+  justify-items: stretch;
+  gap: 24px;
+}
+
+p-diagram > p-node {
+  display: block;
+  min-width: 0;
+}
+
+p-diagram > .diagram-arrow {
+  justify-self: center;
+  line-height: 1;
+}
+
+/* Empty process nodes reserve a cell without drawing a box. */
+p-diagram > p-node[data-empty] {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  min-height: 120px;
+  padding: 0;
+}

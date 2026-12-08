@@ -10,6 +10,92 @@
 
   customElements.define('embedded-sequence', EmbeddedSequence);
 
+  // A process follows an eight-direction path on a grid.
+  class ProcessNode extends HTMLElement {
+    connectedCallback() {
+      this.classList.add('diagram-node');
+      const empty = !this.textContent.trim() && !this.children.length;
+      this.toggleAttribute('data-empty', empty);
+      if (empty) {
+        this.setAttribute('aria-hidden', 'true');
+        this.removeAttribute('role');
+      } else {
+        this.removeAttribute('aria-hidden');
+        this.setAttribute('role', 'group');
+      }
+    }
+  }
+
+  class ProcessDiagram extends HTMLElement {
+    connectedCallback() {
+      this.classList.add('process-diagram');
+      if (this.hasAttribute('data-initialized')) return;
+      this.setAttribute('data-initialized', '');
+      const nodes = [...this.querySelectorAll(':scope > p-node')];
+      if (!nodes.length) return;
+
+      const directions = {
+        N:  [0, -1, '↑'],
+        NE: [1, -1, '↗'],
+        E:  [1, 0, '→'],
+        SE: [1, 1, '↘'],
+        S:  [0, 1, '↓'],
+        SW: [-1, 1, '↙'],
+        W:  [-1, 0, '←'],
+        NW: [-1, -1, '↖']
+      };
+
+      let x = 0;
+      let y = 0;
+      const placements = [];
+      const occupied = new Set();
+
+      nodes.forEach((node, i) => {
+        const key = x + ',' + y;
+        if (occupied.has(key)) {
+          console.warn('Process diagram revisits a grid position:', key);
+        }
+        occupied.add(key);
+        placements.push({ element: node, x, y });
+        const name = (node.getAttribute('arrow') || '').toUpperCase();
+        const direction = directions[name];
+        const [dx, dy] = direction || directions.E;
+
+        if (direction) {
+          const arrow = document.createElement('span');
+          arrow.className = 'diagram-arrow';
+          arrow.textContent = direction[2];
+          arrow.setAttribute('aria-label', name);
+          if (nodes[i + 1]?.classList.contains('step') || node.classList.contains('step')) {
+            arrow.classList.add('step');
+          }
+          node.after(arrow);
+          placements.push({ element: arrow, x: x + dx, y: y + dy });
+        }
+        x += 2 * dx;
+        y += 2 * dy;
+      });
+
+      const minX = Math.min(...placements.map(p => p.x));
+      const maxX = Math.max(...placements.map(p => p.x));
+      const minY = Math.min(...placements.map(p => p.y));
+      const maxY = Math.max(...placements.map(p => p.y));
+      const columns = [];
+      const rows = [];
+      for (let i = minX; i <= maxX; i++) columns.push(i % 2 === 0 ? 'minmax(0, 1fr)' : 'max-content');
+      for (let i = minY; i <= maxY; i++) rows.push(i % 2 === 0 ? 'auto' : 'max-content');
+      this.style.gridTemplateColumns = columns.join(' ');
+      this.style.gridTemplateRows = rows.join(' ');
+      for (const placement of placements) {
+        placement.element.style.gridColumn = String(placement.x - minX + 1);
+        placement.element.style.gridRow = String(placement.y - minY + 1);
+      }
+    }
+  }
+
+  customElements.define('p-node', ProcessNode);
+  customElements.define('p-diagram', ProcessDiagram);
+
   class PresentationDeck extends HTMLElement {
     connectedCallback() {
       if (this.querySelector(':scope > .presentation-frame')) return;
