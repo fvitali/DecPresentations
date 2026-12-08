@@ -79,6 +79,12 @@
 
       // Move authored pages into the internal stage, preserving their order.
       deck.append(...this.childNodes);
+      // Shared title rules remain outside slide fades, like the moving seal.
+      const rules = document.createElement('div');
+      rules.className = 'deck-rules';
+      rules.setAttribute('aria-hidden', 'true');
+      deck.append(rules);
+
       // One shared moving logo, independent of slide fades and translations.
       const movingLogo = document.createElement('a');
       movingLogo.className = 'deck-logo';

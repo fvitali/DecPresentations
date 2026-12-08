@@ -227,7 +227,7 @@
       if (entry.titlePage) item.classList.add('outline-title');
       const distance = i - current;
       item.style.setProperty('--outline-opacity', distance <= 0 ? 1 :
-        distance === 1 ? .7 : distance === 2 ? .5 : .08);
+        distance <= 2 ? .3 : .08);
       if (distance === 0) item.setAttribute('aria-current', 'step');
       const link = document.createElement('a');
       link.href = '#' + (entry.primary + 1);
@@ -255,6 +255,7 @@
     if (!slide.classList.contains('title-slide')) slide.append(makeOutline(current));
   });
   const deckLogo = document.querySelector('.deck-logo');
+  const deckRules = document.querySelector('.deck-rules');
 
   function updateSecondaryOutline() {
     if (!secondary) return;
@@ -264,7 +265,9 @@
 
   function show(i, all = false) {
     index = Math.max(0, Math.min(slides.length - 1, i));
-    deckLogo.classList.toggle('is-title', slides[index].classList.contains('title-slide'));
+    const isTitle = slides[index].classList.contains('title-slide');
+    deckLogo.classList.toggle('is-title', isTitle);
+    deckRules.classList.toggle('is-title', isTitle);
 
     slides.forEach((slide, j) => {
       slide.classList.toggle('is-active', j === index);
@@ -401,5 +404,8 @@
   addEventListener('resize', fit);
   fit();
   show(Number(location.hash.slice(1)) - 1 || 0);
-  requestAnimationFrame(() => requestAnimationFrame(() => deckLogo.classList.add('is-ready')));
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    deckLogo.classList.add('is-ready');
+    deckRules.classList.add('is-ready');
+  }));
 })();

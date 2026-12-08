@@ -689,12 +689,12 @@ p-diagram > p-row {
 .deck-logo.is-title .logo-large { opacity: 1; }
 .deck-logo.is-title .logo-small { opacity: 0; }
 .deck-logo.is-ready {
-  transition: left .65s cubic-bezier(.22,.75,.22,1),
-    top .65s cubic-bezier(.22,.75,.22,1),
-    width .65s cubic-bezier(.22,.75,.22,1),
-    height .65s cubic-bezier(.22,.75,.22,1);
+  transition: left 1.4s cubic-bezier(.22,.75,.22,1),
+    top 1.4s cubic-bezier(.22,.75,.22,1),
+    width 1.4s cubic-bezier(.22,.75,.22,1),
+    height 1.4s cubic-bezier(.22,.75,.22,1);
 }
-.deck-logo.is-ready img { transition: opacity .25s ease; }
+.deck-logo.is-ready img { transition: opacity .6s ease; }
 .slide .unibo-signature img { visibility: hidden; }
 .title-slide { padding-bottom: 108px; }
 
@@ -786,12 +786,58 @@ p-diagram > p-row {
 .slide.title-slide .slide-outline {
   display: none;
 }
-.deck-logo .logo-small,
-.slide .unibo-signature img {
-  filter: url('white-seal.svg#white-seal');
-}
 
 /* Section titles and the final title page are unbulleted outline entries. */
 .slide-outline li.outline-title::before {
   display: none;
+}
+
+/* The title rules retract together toward the left edge, independently
+   of the page transition, and extend on entry to any title page. */
+.deck-rules {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.deck-rules::before,
+.deck-rules::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.deck-rules::before {
+  top: 0;
+  width: 24px;
+  height: 245px;
+  background: var(--red);
+}
+.deck-rules::after {
+  top: 245px;
+  width: 1270px;
+  height: 2px;
+  background: #000;
+}
+.deck-rules.is-title::before,
+.deck-rules.is-title::after {
+  transform: scaleX(1);
+}
+.deck-rules.is-ready::before,
+.deck-rules.is-ready::after {
+  transition: transform 1.4s cubic-bezier(.22,.75,.22,1);
+}
+@media screen {
+  .slide.title-slide::before,
+  .slide.title-slide::after {
+    content: none;
+  }
+}
+@media print {
+  .deck-rules { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-rules.is-ready::before,
+  .deck-rules.is-ready::after { transition: none; }
 }
