@@ -79,6 +79,19 @@
 
       // Move authored pages into the internal stage, preserving their order.
       deck.append(...this.childNodes);
+      // One shared moving logo, independent of slide fades and translations.
+      const movingLogo = document.createElement('a');
+      movingLogo.className = 'deck-logo';
+      movingLogo.href = new URL('../', templateURL).href;
+      movingLogo.setAttribute('aria-label', 'Return to the presentation archive');
+      for (const [file, cls] of [['slide-logo.png', 'logo-small'], ['title-logo.jpg', 'logo-large']]) {
+        const image = document.createElement('img');
+        image.src = new URL(file, templateURL).href;
+        image.className = cls;
+        image.alt = '';
+        movingLogo.append(image);
+      }
+      deck.append(movingLogo);
       frame.append(deck);
       this.append(frame);
 
@@ -111,20 +124,39 @@
     }
   }
 
+  // Identical institutional signature on title and content pages.
+  function addFooter(slide, numbered) {
+    if (slide.querySelector(':scope > .slide-footer')) return;
+    const brand = document.createElement('a');
+    brand.href = new URL('../', templateURL).href;
+    brand.setAttribute('aria-label', 'Return to the presentation archive');
+    brand.className = 'unibo-signature';
+    const logo = document.createElement('img');
+    logo.src = new URL('slide-logo.png', templateURL).href;
+    logo.alt = '';
+    const label = document.createElement('span');
+    label.textContent = 'ALMA MATER STUDIORUM - UNIVERSITÀ DI BOLOGNA';
+    brand.append(logo, label);
+    const title = document.createElement('span');
+    title.className = 'footer-presentation-title';
+    const page = document.createElement('span');
+    page.className = 'footer-page-number';
+    if (numbered) {
+      title.textContent = slide.getAttribute('title') || document.title;
+      page.textContent = slide.getAttribute('page') || '';
+    }
+    const row = document.createElement('div');
+    row.className = 'slide-footer';
+    row.append(brand, title, page);
+    slide.append(row);
+  }
+
   // Light DOM preserves the shared styles and MathJax processing.
   class TitlePage extends HTMLElement {
     connectedCallback() {
       this.classList.add('slide', 'title-slide');
       this.setAttribute('role', 'region');
-      if (this.querySelector(':scope > footer')) return;
-
-      const footer = document.createElement('footer');
-      const institution = document.createElement('span');
-      institution.textContent = this.getAttribute('institution') || 'University of Bologna';
-      const number = document.createElement('span');
-      number.textContent = this.getAttribute('page') || '01';
-      footer.append(institution, number);
-      this.append(footer);
+      addFooter(this, false);
     }
   }
 
@@ -132,33 +164,7 @@
     connectedCallback() {
       this.classList.add('slide');
       this.setAttribute('role', 'region');
-      if (this.querySelector(':scope > .slide-footer')) return;
-
-      const brand = document.createElement('a');
-      brand.href = new URL('../', templateURL).href;
-      brand.setAttribute('aria-label', 'Return to the presentation archive');
-      brand.className = 'unibo-signature';
-
-      const logo = document.createElement('img');
-      logo.src = new URL('slide-logo.png', templateURL).href;
-      logo.alt = '';
-
-      const label = document.createElement('span');
-      label.textContent = 'ALMA MATER STUDIORUM - UNIVERSITÀ DI BOLOGNA';
-      brand.append(logo, label);
-
-      const title = document.createElement('span');
-      title.className = 'footer-presentation-title';
-      title.textContent = this.getAttribute('title') || document.title;
-
-      const page = document.createElement('span');
-      page.className = 'footer-page-number';
-      page.textContent = this.getAttribute('page') || '';
-
-      const row = document.createElement('div');
-      row.className = 'slide-footer';
-      row.append(brand, title, page);
-      this.append(row);
+      addFooter(this, true);
     }
 
     set pageNumber(value) {
