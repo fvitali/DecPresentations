@@ -39,7 +39,7 @@ quote — Citazione o frase conclusiva grande.
 unibo-red — Classe di utilità per testo rosso.
 unibo-signature — Logo e dicitura istituzionale.
 slide-footer — Footer interno a tre colonne.
-footer-presentation-title — Titolo centrato nello spazio residuo del footer.
+footer-title — Titolo centrato nello spazio residuo del footer.
 footer-page-number — Numero della slide allineato a destra.
 
 Elementi HTML stilizzati direttamente: h1 (titolo della pagina), h2 (etichetta di sezione), h3 (titolo riquadro), p/li (testo), em (enfasi), pre (listato), footer (metadati), button (comandi).
@@ -76,7 +76,7 @@ Demo: First Event, slide 06. Il renderer richiede accesso al CDN; nessuna compil
 WEB COMPONENTS
 I custom element sono definiti in page-components.js, da caricare prima di deck.js e dopo il markup. Usano Light DOM per mantenere CSS condiviso e MathJax; nessuna dipendenza da framework.
 title-page (classe JavaScript TitlePage): frontespizio; attributi page e institution facoltativi. Contenuto HTML libero.
-content-page (classe JavaScript ContentPage): slide primaria; attributi page (facoltativo, numerazione automatica a due cifre) e presentation-title (facoltativo, default document.title). Genera logo/link all'indice, dicitura istituzionale, titolo e numero.
+content-page (classe JavaScript ContentPage): slide primaria; attributi page (facoltativo, numerazione automatica a due cifre) e title (facoltativo, default document.title). Genera logo/link all'indice, dicitura istituzionale, titolo e numero.
 embedded-page (classe JavaScript EmbeddedPage): slide secondaria dentro secondary-sequence; attributo background facoltativo (colore CSS), oppure classe secondary-background-ivory/rose. Genera pulsante di chiusura e numero derivato dalla primaria; non entra nel flusso principale.
 I tag HTML devono contenere un trattino e sono quindi title-page, content-page, embedded-page. Le classi strutturali slide, title-slide e secondary-slide sono applicate automaticamente.
 Esempio:
@@ -100,7 +100,7 @@ p.lead: paragrafo introduttivo; p.presentation-subtitle: sottotitolo; p.expl: no
 div.two-column-grid: griglia; article.card: riquadro; p-diagram e p-node: diagramma con frecce automatiche; aside.sticky: post-it; span.math, p.math, div.math e pre.math: formule.
 step e accent sono classi CSS, come nel modello indicato dall'autore.
 Esempio:
-  <content-page page="02" presentation-title="First Event · Fictional example">
+  <content-page page="02" title="First Event · Fictional example">
     <h2>01 · Context</h2>
     <h1>One archive, <em>many descriptions</em></h1>
     <p class="lead">Introductory paragraph.</p>
@@ -124,7 +124,7 @@ Ulteriore semplificazione: expl (nota esplicativa), secondary (link alle pagine 
 Classi definitive: sticky per post-it, expl per note esplicative. Nessun alias dei nomi precedenti.
 
 DIAGRAMMI DI PROCESSO
-p-diagram (ProcessDiagram) contiene p-node (ProcessNode). L'attributo arrow ammette N, NE, E, SE, S, SW, W, NW: genera una freccia uscente e colloca il nodo seguente nella direzione indicata. Senza arrow il nodo successivo viene collocato a est senza collegamento. I contenuti dei nodi sono HTML ordinario, con classi step e accent. Le frecce generate partecipano alla sequenza progressiva quando il nodo di origine o destinazione ha step. Il percorso usa una griglia; eventuali ritorni sulla stessa posizione producono una segnalazione in console e non sono automaticamente risolti.
-First Event, pagina 04, usa p-diagram e p-node.
+p-diagram contiene p-row, ciascuna con p-cell. columns (facoltativo) specifica il numero di colonne, escluse le frecce; se omesso si usa la riga più lunga. Se insufficiente viene aumentato con un avviso in console. Celle vuote: segnaposto senza bordo né sfondo. arrow: N, NE, E, SE, S, SW, W, NW; indica una freccia uscente, senza modificare la disposizione esplicita delle celle. Classi step e accent conservate. Le frecce verso celle progressive sono anch'esse progressive. Le frecce sovrapposte non sono ancora risolte automaticamente.
 
-Un p-node senza testo né elementi figli (anche con soli spazi o a capo) è un segnaposto invisibile: conserva la cella della griglia, con altezza minima 120 px, senza bordo o sfondo. L'attributo arrow resta operativo anche su un nodo vuoto. Esempio: <p-node arrow="SW"></p-node>.
+NAVIGAZIONE
+Le frecce cambiano slide; entrando in avanti i passi ripartono nascosti, tornando indietro sono visibili (esclusi i post-it). Spazio, PageDown, pulsante successivo o click sulla superficie della slide avanzano i passi. I link e i controlli interattivi non attivano il click della slide. Il titolo del footer si dichiara con l'attributo title del content-page.

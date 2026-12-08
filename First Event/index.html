@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>First Event</title>
-    <link rel="stylesheet" href="../template/deck.css?v=20261208-25">
+    <link rel="stylesheet" href="../template/deck.css?v=20261208-27">
   </head>
   <body>
     <presentation-deck>
@@ -18,7 +18,7 @@
           <span class="date">2026</span>
         </p>
       </title-page>
-      <content-page page="02" presentation-title="First Event · Fictional example">
+      <content-page page="02" title="First Event · Fictional example">
         <h2>01 · Context</h2>
         <h1>One archive, <em>many descriptions</em></h1>
         <p class="lead">Imagine a digital archive of historical maps, described by different research teams.</p>
@@ -34,7 +34,7 @@
         </div>
         <aside class="sticky step">Really?</aside>
       </content-page>
-      <content-page page="03" presentation-title="First Event · Fictional example">
+      <content-page page="03" title="First Event · Fictional example">
         <h2>02 · Comparison</h2>
         <h1>Two approaches to an imaginary dataset</h1>
         <div class="two-column-grid">
@@ -52,26 +52,28 @@
         <p class="expl step">The choice depends on what the archive is intended to preserve.</p>
         <p><a class="secondary" href="#archive-details">A closer look at the imaginary archive</a></p>
       </content-page>
-      <content-page page="04" presentation-title="First Event · Fictional example">
+      <content-page page="04" title="First Event · Fictional example">
         <h2>03 · Diagram</h2>
         <h1>From observation to description</h1>
-        <p-diagram>
-          <p-node arrow="E">
-            <h3>Object</h3>
-            <p>Map 42</p>
-          </p-node>
-          <p-node arrow="E" class="step">
-            <h3>Observation</h3>
-            <p>Symbol X</p>
-          </p-node>
-          <p-node class="step accent">
-            <h3>Description</h3>
-            <p>Source A</p>
-          </p-node>
+        <p-diagram columns="3">
+          <p-row>
+            <p-cell arrow="E">
+              <h3>Object</h3>
+              <p>Map 42</p>
+            </p-cell>
+            <p-cell arrow="E" class="step">
+              <h3>Observation</h3>
+              <p>Symbol X</p>
+            </p-cell>
+            <p-cell class="step accent">
+              <h3>Description</h3>
+              <p>Source A</p>
+            </p-cell>
+          </p-row>
         </p-diagram>
         <p class="expl step">Every element of this diagram is invented for the demonstration.</p>
       </content-page>
-      <content-page page="05" presentation-title="First Event · Fictional example">
+      <content-page page="05" title="First Event · Fictional example">
         <h2>04 · Code</h2>
         <h1>A small illustrative record</h1>
         <pre><code>@prefix ex: &lt;https://example.org/&gt; .
@@ -80,7 +82,7 @@ ex:Map42 ex:hasObservation ex:SymbolX .
 ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
         <p class="expl step">Sample RDF, not a DEC specification or an experimental result.</p>
       </content-page>
-      <content-page page="06" presentation-title="First Event · Mathematical notation demo">
+      <content-page page="06" title="First Event · Mathematical notation demo">
         <h2>05 · Mathematical notation</h2>
         <h1>Mathematical expressions</h1>
         <p>Inline LaTeX: <span class="math">p \lor \neg p</span>.</p>
@@ -97,7 +99,7 @@ ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
           </math>
         </p>
       </content-page>
-      <content-page page="07" presentation-title="First Event · Template demonstration">
+      <content-page page="07" title="First Event · Template demonstration">
         <h2>06 · Closing</h2>
         <p class="quote">A presentation can make a complex idea <em>visible, one step at a time.</em></p>
         <p class="presentation-subtitle">Thank you.</p>
@@ -129,7 +131,7 @@ ex:SymbolX ex:describedBy ex:TeamA .</code></pre>
         </embedded-page>
       </embedded-sequence>
     </presentation-deck>
-    <script src="../template/page-components.js?v=20261208-25"></script>
-    <script src="../template/deck.js?v=20261208-25"></script>
+    <script src="../template/page-components.js?v=20261208-27"></script>
+    <script src="../template/deck.js?v=20261208-27"></script>
   </body>
 </html>

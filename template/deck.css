@@ -584,21 +584,26 @@ p-diagram.process-diagram {
   gap: 24px;
 }
 
-p-diagram > p-node {
+p-diagram p-cell {
   display: block;
   min-width: 0;
 }
 
-p-diagram > .diagram-arrow {
+p-diagram .diagram-arrow {
   justify-self: center;
   line-height: 1;
 }
 
 /* Empty process nodes reserve a cell without drawing a box. */
-p-diagram > p-node[data-empty] {
+p-diagram p-cell[data-empty] {
   border: 0;
   background: transparent;
   box-shadow: none;
   min-height: 120px;
   padding: 0;
+}
+
+/* Explicit process rows share the diagram grid. */
+p-diagram > p-row {
+  display: contents;
 }

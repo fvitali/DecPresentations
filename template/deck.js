@@ -245,6 +245,15 @@
   document.querySelector('#prev').onclick = prev;
   document.querySelector('#full').onclick = full;
 
+  // Clicking the slide surface advances the progressive sequence.
+  for (const slide of slides) {
+    slide.addEventListener('click', event => {
+      if (secondary || event.target.closest('a,button,input,textarea,select,.sticky,[contenteditable=true]')) return;
+      if (window.getSelection()?.toString()) return;
+      next();
+    });
+  }
+
   addEventListener('keydown', event => {
     if (secondary) {
       if (event.key.toLowerCase() === 'x' || event.key === 'Escape') {
@@ -283,11 +292,11 @@
         event.preventDefault();
         const direction = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1;
         const destination = index + direction;
-        if (destination >= 0 && destination < slides.length) show(destination, true);
+        if (destination >= 0 && destination < slides.length) show(destination, direction < 0);
         return;
       }
     }
-    if (event.target.closest('button,input,textarea,a')) return;
+    if (event.target.closest('input,textarea,select,[contenteditable=true]')) return;
     if (['PageDown', ' '].includes(event.key)) {
       event.preventDefault();
       next();

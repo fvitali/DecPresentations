@@ -10,90 +10,60 @@
 
   customElements.define('embedded-sequence', EmbeddedSequence);
 
-  // A process follows an eight-direction path on a grid.
-  class ProcessNode extends HTMLElement {
+  // Explicit rows and cells determine the grid; arrows are independent of layout.
+  class ProcessCell extends HTMLElement {
     connectedCallback() {
       this.classList.add('diagram-node');
       const empty = !this.textContent.trim() && !this.children.length;
       this.toggleAttribute('data-empty', empty);
-      if (empty) {
-        this.setAttribute('aria-hidden', 'true');
-        this.removeAttribute('role');
-      } else {
-        this.removeAttribute('aria-hidden');
-        this.setAttribute('role', 'group');
-      }
+      if (empty) this.setAttribute('aria-hidden', 'true');
+      else this.setAttribute('role', 'group');
     }
   }
+
+  class ProcessRow extends HTMLElement {}
 
   class ProcessDiagram extends HTMLElement {
     connectedCallback() {
       this.classList.add('process-diagram');
       if (this.hasAttribute('data-initialized')) return;
       this.setAttribute('data-initialized', '');
-      const nodes = [...this.querySelectorAll(':scope > p-node')];
-      if (!nodes.length) return;
-
+      const rows = [...this.querySelectorAll(':scope > p-row')];
+      const cells = rows.map(row => [...row.querySelectorAll(':scope > p-cell')]);
+      const minimum = Math.max(1, ...cells.map(row => row.length));
+      const requested = Number(this.getAttribute('columns'));
+      const columns = Number.isSafeInteger(requested) && requested > 0
+        ? Math.max(requested, minimum) : minimum;
+      if (requested > 0 && requested < minimum) console.warn('p-diagram: columns increased to fit the longest row.');
       const directions = {
-        N:  [0, -1, '↑'],
-        NE: [1, -1, '↗'],
-        E:  [1, 0, '→'],
-        SE: [1, 1, '↘'],
-        S:  [0, 1, '↓'],
-        SW: [-1, 1, '↙'],
-        W:  [-1, 0, '←'],
-        NW: [-1, -1, '↖']
+        N: [0,-1,'↑'], NE: [1,-1,'↗'], E: [1,0,'→'], SE: [1,1,'↘'],
+        S: [0,1,'↓'], SW: [-1,1,'↙'], W: [-1,0,'←'], NW: [-1,-1,'↖']
       };
-
-      let x = 0;
-      let y = 0;
-      const placements = [];
-      const occupied = new Set();
-
-      nodes.forEach((node, i) => {
-        const key = x + ',' + y;
-        if (occupied.has(key)) {
-          console.warn('Process diagram revisits a grid position:', key);
-        }
-        occupied.add(key);
-        placements.push({ element: node, x, y });
-        const name = (node.getAttribute('arrow') || '').toUpperCase();
-        const direction = directions[name];
-        const [dx, dy] = direction || directions.E;
-
-        if (direction) {
-          const arrow = document.createElement('span');
-          arrow.className = 'diagram-arrow';
-          arrow.textContent = direction[2];
-          arrow.setAttribute('aria-label', name);
-          if (nodes[i + 1]?.classList.contains('step') || node.classList.contains('step')) {
-            arrow.classList.add('step');
-          }
-          node.after(arrow);
-          placements.push({ element: arrow, x: x + dx, y: y + dy });
-        }
-        x += 2 * dx;
-        y += 2 * dy;
-      });
-
-      const minX = Math.min(...placements.map(p => p.x));
-      const maxX = Math.max(...placements.map(p => p.x));
-      const minY = Math.min(...placements.map(p => p.y));
-      const maxY = Math.max(...placements.map(p => p.y));
-      const columns = [];
-      const rows = [];
-      for (let i = minX; i <= maxX; i++) columns.push(i % 2 === 0 ? 'minmax(0, 1fr)' : 'max-content');
-      for (let i = minY; i <= maxY; i++) rows.push(i % 2 === 0 ? 'auto' : 'max-content');
-      this.style.gridTemplateColumns = columns.join(' ');
-      this.style.gridTemplateRows = rows.join(' ');
-      for (const placement of placements) {
-        placement.element.style.gridColumn = String(placement.x - minX + 1);
-        placement.element.style.gridRow = String(placement.y - minY + 1);
-      }
+      this.style.gridTemplateColumns = Array.from({length: 2 * columns + 1}, (_, i) =>
+        i % 2 ? 'minmax(0,1fr)' : 'max-content').join(' ');
+      this.style.gridTemplateRows = Array.from({length: 2 * rows.length + 1}, (_, i) =>
+        i % 2 ? 'auto' : 'max-content').join(' ');
+      cells.forEach((row, y) => row.forEach((cell, x) => {
+        cell.style.gridColumn = String(2 * x + 2);
+        cell.style.gridRow = String(2 * y + 2);
+        const direction = directions[(cell.getAttribute('arrow') || '').toUpperCase()];
+        if (!direction) return;
+        const [dx,dy,glyph] = direction;
+        const arrow = document.createElement('span');
+        arrow.className = 'diagram-arrow';
+        arrow.textContent = glyph;
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.style.gridColumn = String(2 * x + 2 + dx);
+        arrow.style.gridRow = String(2 * y + 2 + dy);
+        const target = cells[y + dy]?.[x + dx];
+        if (target?.classList.contains('step') || cell.classList.contains('step')) arrow.classList.add('step');
+        cell.after(arrow);
+      }));
     }
   }
 
-  customElements.define('p-node', ProcessNode);
+  customElements.define('p-cell', ProcessCell);
+  customElements.define('p-row', ProcessRow);
   customElements.define('p-diagram', ProcessDiagram);
 
   class PresentationDeck extends HTMLElement {
@@ -179,7 +149,7 @@
 
       const title = document.createElement('span');
       title.className = 'footer-presentation-title';
-      title.textContent = this.getAttribute('presentation-title') || document.title;
+      title.textContent = this.getAttribute('title') || document.title;
 
       const page = document.createElement('span');
       page.className = 'footer-page-number';
