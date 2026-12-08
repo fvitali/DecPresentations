@@ -48,6 +48,8 @@
   let secondary = null;
   let secondaryIndex = 0;
   let opener = null;
+  let overlayAnimation = null;
+  let closingSecondary = false;
 
   function letterSuffix(number) {
     let result = '';
@@ -83,7 +85,7 @@
 
   function showSecondary(destination) {
     const pages = secondaryPages();
-    if (destination < 0 || destination >= pages.length) return;
+    if (closingSecondary || destination < 0 || destination >= pages.length) return;
     secondaryIndex = destination;
     pages.forEach((page, j) => {
       page.hidden = j !== secondaryIndex;
@@ -96,25 +98,68 @@
 
   function openSecondary(sequence, link) {
     if (!sequence || !sequence.querySelector('.secondary-slide')) return;
-    if (secondary) closeSecondary();
+    if (secondary) return;
     opener = link;
     secondary = sequence;
     secondary.hidden = false;
     slides[index].inert = true;
     slides[index].setAttribute('aria-hidden', 'true');
     showSecondary(0);
+    animateSecondary(secondaryPages()[0], false);
   }
 
-  function closeSecondary() {
-    if (!secondary) return;
-    secondary.hidden = true;
-    secondaryPages().forEach(page => { page.hidden = true; });
-    secondary = null;
-    slides[index].inert = false;
-    slides[index].setAttribute('aria-hidden', 'false');
-    count.textContent = (index + 1) + ' / ' + slides.length;
-    opener?.focus({ preventScroll: true });
-    opener = null;
+  // Morph the panel from the actual activating object's rectangle and back.
+  // Rectangles are measured in screen coordinates, then converted to deck units.
+  function animateSecondary(page, reverse) {
+    if (!page || !opener || !page.animate ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return null;
+    }
+    overlayAnimation?.cancel();
+    const source = opener.getBoundingClientRect();
+    const target = page.getBoundingClientRect();
+    const scale = target.width / page.offsetWidth;
+    if (!scale || !target.height) return null;
+
+    const collapsed = {
+      transform: 'translate(' + (source.left - target.left) / scale + 'px, ' +
+        (source.top - target.top) / scale + 'px) scale(' +
+        Math.max(source.width / target.width, .01) + ', ' +
+        Math.max(source.height / target.height, .01) + ')',
+      opacity: .25
+    };
+    const expanded = { transform: 'none', opacity: 1 };
+
+    overlayAnimation = page.animate(
+      reverse ? [expanded, collapsed] : [collapsed, expanded],
+      { duration: 420, easing: 'cubic-bezier(.22,.75,.22,1)', fill: 'both' }
+    );
+    return overlayAnimation;
+  }
+
+  function closeSecondary(event, immediate = false) {
+    if (!secondary || (closingSecondary && !immediate)) return;
+    closingSecondary = true;
+
+    function finish() {
+      if (!secondary) return;
+      overlayAnimation?.cancel();
+      overlayAnimation = null;
+      secondary.hidden = true;
+      secondaryPages().forEach(page => { page.hidden = true; });
+      secondary = null;
+      closingSecondary = false;
+      slides[index].inert = false;
+      slides[index].setAttribute('aria-hidden', 'false');
+      count.textContent = (index + 1) + ' / ' + slides.length;
+      opener?.focus({ preventScroll: true });
+      opener = null;
+    }
+
+    if (immediate) { finish(); return; }
+    const animation = animateSecondary(secondaryPages()[secondaryIndex], true);
+    if (animation) animation.finished.then(finish, () => {});
+    else finish();
   }
 
   document.querySelectorAll('.secondary-link').forEach(link => {
@@ -228,7 +273,7 @@
   });
 
   addEventListener('hashchange', () => {
-    closeSecondary();
+    closeSecondary(null, true);
     show(Number(location.hash.slice(1)) - 1 || 0);
   });
   addEventListener('resize', fit);
