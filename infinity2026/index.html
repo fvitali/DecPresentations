@@ -17,73 +17,70 @@
         font-size: 24px;
         line-height: 1.28;
       }
-      .vermeer .slide-motion > h1 {
-        font-size: 50px;
-      }
-      .vermeer-layout {
+      .example-slide .slide-motion > h1 { font-size: 46px; }
+      .example-layout {
         display: grid;
-        grid-template-columns: 415px minmax(0, 1fr);
-        gap: 36px;
-        align-items: center;
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1.22fr);
+        gap: 24px;
+        align-items: stretch;
+        height: 525px;
+        width: 100%;
+        box-sizing: border-box;
       }
-      .vermeer-image {
+      .example-column {
+        min-width: 0;
+        height: 100%;
         position: relative;
-        display: block;
-        width: 415px;
-        height: 540px;
-        border: 0;
-        border-radius: 0;
-        padding: 0;
-        overflow: hidden;
-        cursor: pointer;
-        background: #f3efeb;
-        color: var(--muted);
+        box-sizing: border-box;
       }
-      .vermeer-view {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        background: #f3efeb;
-      }
-      .vermeer-view.step {
-        transform: none;
-        transition: opacity .35s ease;
-      }
-      .vermeer-view img {
+      .example-image { background: #f3efeb; overflow: hidden; }
+      .example-image img {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
-        object-fit: fill;
+        object-fit: contain;
+        transition: opacity .4s ease;
       }
-      .vermeer-view img[hidden] {
-        display: none;
-      }
-      .vermeer-placeholder {
-        font: 24px/1.3 var(--body);
-      }
-      .vermeer-code pre {
-        position: relative;
-        font-size: 25px;
-        overflow: visible;
-      }
-      .vermeer-subject {
-        display: block;
-        position: relative;
-        margin-top: .75em;
-      }
-      .vermeer-subject .sticky {
-        right: 0;
-        bottom: -16px;
-        font-size: 32px;
-        padding: 12px 20px;
+      .example-image .restored { opacity: 0; }
+      .example-description ul { margin: 0; padding-left: 25px; font-size: 25px; line-height: 1.3; }
+      .example-description li { margin: 0 0 17px; }
+      .example-code { background: #f4f0ed; padding: 18px 14px; }
+      .example-code pre { margin: 0; font-size: 22px; line-height: 1.48; white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+      .example-code code { font: inherit; }
+      .example-builds { display: none; }
+      .example-layout [data-reveal] { opacity: 0; visibility: hidden; transition: opacity .35s ease; }
+      .example-slide:has(.build-1.is-revealed) [data-reveal="1"],
+      .example-slide:has(.build-2.is-revealed) [data-reveal="2"],
+      .example-slide:has(.build-3.is-revealed) [data-reveal="3"],
+      .example-slide:has(.build-4.is-revealed) [data-reveal="4"] { opacity: 1; visibility: visible; }
+      .example-slide:has(.build-3.is-revealed) .example-image .restored { opacity: 1; }
+      .example-slide:has(.build-3.is-revealed) .example-image .original { opacity: 0; }
+      .example-code .punct-cont { display: none; }
+      .example-slide:has(.build-1.is-revealed) .punct-0,
+      .example-slide:has(.build-3.is-revealed) .punct-1 { display: none; }
+      .example-slide:has(.build-1.is-revealed) .cont-0,
+      .example-slide:has(.build-3.is-revealed) .cont-1 { display: inline; }
+      .example-note {
+        position: absolute;
+        z-index: 3;
+        background: #fff1a6;
+        color: #24211d;
+        padding: 16px 21px;
+        box-shadow: 3px 6px 12px #0003;
+        font: 700 31px/1.2 var(--body);
+        transform: rotate(-4deg);
+        opacity: 0;
+        visibility: hidden;
         pointer-events: none;
+        transition: opacity .25s ease, visibility .25s;
       }
-      .vermeer-subject.is-revealed .sticky {
-        opacity: 1;
-        transform: rotate(-4deg) scale(1);
+      .example-question { right: 12px; top: 44%; }
+      .example-slide:has(.build-1.is-revealed):not(:has(.build-3.is-revealed)) .example-question {
+        opacity: 1; visibility: visible; transition-delay: 1s;
       }
+      .example-final-note { right: 12px; bottom: 20px; max-width: 90%; }
+      .example-slide:has(.build-4.is-revealed) .example-final-note { opacity: 1; visibility: visible; }
     </style>
   </head>
   <body>
@@ -109,27 +106,44 @@
       <content-page>
         <h1>The problem (Salvator Mundi)</h1>
       </content-page>
-      <content-page class="vermeer">
+      <content-page class="vermeer example-slide example-navigation">
         <h1>The problem (Girl Reading a Letter at an Open Window)</h1>
-        <div class="vermeer-layout">
-          <button type="button" class="vermeer-image" aria-label="Reveal the restored version" onclick="if (!this.querySelector('.step').classList.contains('is-revealed')) document.getElementById('next').click(); else if (!this.closest('content-page').querySelector('.vermeer-subject').classList.contains('is-revealed')) document.getElementById('next').click();">
-            <span class="vermeer-view">
-              <span class="vermeer-placeholder">Before restoration</span>
-              <img src="images/vermeer-before.jpg" alt="Girl Reading a Letter at an Open Window, before restoration" onerror="this.hidden = true">
-            </span>
-            <span class="vermeer-view step">
-              <span class="vermeer-placeholder">After restoration</span>
-              <img src="images/vermeer-after.jpg" alt="Girl Reading a Letter at an Open Window, after restoration" onerror="this.hidden = true">
-            </span>
-          </button>
-          <div class="vermeer-code">
-            <pre><code>:girlReading a :picture;
-Dc:creator :Vermeer ;
-Dc:date 1657;</code><span class="vermeer-subject step"><code>Dc:subject :love</code><aside class="sticky">???</aside></span></pre>
+        <div class="example-builds" aria-hidden="true">
+          <span class="step build-1"></span><span class="step build-2"></span><span class="step build-3"></span><span class="step build-4"></span>
+        </div>
+        <div class="example-layout">
+          <div class="example-column example-image">
+            <img class="original" src="images/vermeer-before.jpg" alt="Girl Reading a Letter at an Open Window, before restoration">
+            <img class="restored" src="images/vermeer-after.jpg" alt="Girl Reading a Letter at an Open Window, after restoration">
+          </div>
+          <div class="example-column example-description">
+            <ul>
+              <li><i>Girl Reading a Letter at an Open Window</i> is a painting by Jan Vermeer dated ca. 1657.</li>
+              <li>Currently on display at the Gemäldegalerie Alte Meister in Dresden.</li>
+              <li data-reveal="1">Traditionally associated with love, specifically unhappy love.</li>
+              <li data-reveal="2">In 2019, restorers presented new findings about the grey area behind the girl, first examined by X-ray in 1979.</li>
+              <li data-reveal="3">In 2021, the restored painting revealed Cupid (symbol of love) trampling on theatre masks (symbols of treachery and deception).</li>
+            </ul>
+          </div>
+          <div class="example-column example-code">
+            <pre><code>:girlReading a :picture ;
+    foaf:depiction
+        &lt;images/vermeer-before.jpg&gt; ;
+    dc:creator :vermeer ;
+    dc:date "1657"^^xsd:gYear<span class="punct-0"> .</span><span class="punct-cont cont-0"> ;</span><span data-reveal="1">
+    dc:subject :girl, :window,
+        :letter, :unhappyLove<span class="punct-1"> .</span><span class="punct-cont cont-1"> ;</span></span><span data-reveal="3">
+    foaf:depiction
+        &lt;images/vermeer-after.jpg&gt; ;
+    dc:date "2017"^^xsd:gYear ;
+    dc:subject :cupid, :masks,
+        :loveWinningOverTreachery .</span></code></pre>
+            <aside class="example-note example-question">???</aside>
+            <aside class="example-note example-final-note">Two dates, two links, too many subjects.</aside>
           </div>
         </div>
       </content-page>
-      <content-page>
+      <content-page class="example-navigation">
         <h1>The problem (I cigni di Balaka)</h1>
         <div class="music-excerpts" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start;">
           <div class="card" style="min-width:0;">
@@ -152,7 +166,7 @@ Dc:date 1657;</code><span class="vermeer-subject step"><code>Dc:subject :love</c
           </div>
         </div>
       </content-page>
-      <content-page>
+      <content-page class="example-navigation">
         <h1>Summary</h1>
       </content-page>
       <title-page>
@@ -192,5 +206,23 @@ Dc:date 1657;</code><span class="vermeer-subject step"><code>Dc:subject :love</c
     </presentation-deck>
     <script src="../template/page-components.js?v=20261209-03"></script>
     <script src="../template/deck.js?v=20261209-03"></script>
+    <script>
+      // In the three example slides, arrows and right-click navigate build steps.
+      (() => {
+        const activeExample = () => document.querySelector('.example-navigation.is-active');
+        window.addEventListener('keydown', event => {
+          if (!activeExample() || !['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(event.key)) return;
+          if (event.target.closest?.('input,textarea,select,[contenteditable=true]')) return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          document.getElementById(['ArrowLeft','ArrowUp'].includes(event.key) ? 'prev' : 'next').click();
+        }, true);
+        document.addEventListener('contextmenu', event => {
+          if (!activeExample()?.contains(event.target)) return;
+          event.preventDefault();
+          document.getElementById('prev').click();
+        });
+      })();
+    </script>
   </body>
 </html>
