@@ -862,3 +862,18 @@ p-diagram > p-row {
     transition: none;
   }
 }
+
+/* A secondary sequence may be opened by a regular link or a full card. */
+.card.secondary {
+  width: fit-content;
+  max-width: 100%;
+  text-decoration: none;
+  border-color: var(--red);
+  color: var(--red);
+  cursor: pointer;
+  transition: background-color .18s ease;
+}
+.card.secondary:hover,
+.card.secondary:focus-visible {
+  background-color: #fff3f3;
+}

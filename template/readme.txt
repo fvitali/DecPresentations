@@ -157,3 +157,6 @@ Il wrapper interno .slide-motion è generato automaticamente dopo l'indice e con
 
 PAGINA FINALE OBBLIGATORIA
 Ogni presentazione basata sul template DEC termina con una <title-page closing> contenente <h1>Thank you. Questions?</h1> e <p class="lead"> con eventuale testo libero. Se manca, il controller la aggiunge automaticamente. La slide finale, come il frontespizio iniziale, non compare nell'indice laterale. Le pagine titolo intermedie restano nell'indice senza pallino. Gli HTML originali di Valentina in ISWC26 non vengono modificati.
+
+SOTTOFLUSSI E INDICE
+Le voci secondarie sono espanse soltanto nell'indice della rispettiva slide madre e mentre il suo sottoflusso è aperto; sulle altre slide l'indice contiene solo le voci primarie. La distanza e l'opacità sono calcolate sulle voci effettivamente visibili. Per aprire una sequenza si può usare anche una card-link <a class="card secondary" href="#id-sequenza"><h3>Titolo</h3></a>, interamente cliccabile e compatibile con l'animazione di apertura/chiusura.

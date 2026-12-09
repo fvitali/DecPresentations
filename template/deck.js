@@ -232,7 +232,9 @@
   });
 
   function makeOutline(primary, sequence = null, sub = null) {
-    const current = outlineEntries.findIndex(entry =>
+    // Expand supplementary entries only for their own parent slide.
+    const visibleEntries = outlineEntries.filter(entry => !entry.sequence || entry.primary === primary);
+    const current = visibleEntries.findIndex(entry =>
       entry.primary === primary && (sequence
         ? entry.sequence === sequence && entry.sub === sub
         : !entry.sequence));
@@ -240,7 +242,7 @@
     outline.className = 'slide-outline';
     outline.setAttribute('aria-label', 'Presentation outline');
     const list = document.createElement('ol');
-    outlineEntries.forEach((entry, i) => {
+    visibleEntries.forEach((entry, i) => {
       const item = document.createElement('li');
       if (entry.sequence) item.classList.add('outline-secondary');
       if (entry.titlePage) item.classList.add('outline-title');
