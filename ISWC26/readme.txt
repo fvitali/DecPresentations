@@ -7,3 +7,5 @@ DEC_MKG_2026.pdf — copia binaria del PDF nei materiali, SHA a77e6f19a8e98d3857
 Nessun adattamento al template DEC. Originali conservati. Nei materiali non è presente un PDF separato dell'appendice.
 
 Original source: https://github.com/valentinapasqual/presentations (link nell'indice generale e nella pagina dell'evento).
+
+Autrice: Valentina Pasqual, indicata dopo il titolo nell'indice generale e nella pagina dell'evento.
