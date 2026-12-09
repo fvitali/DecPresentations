@@ -1,0 +1,25 @@
+name: Fetch Vermeer assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fetch-vermeer-assets.yml'
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and validate public-domain reproductions
+        run: |
+          set -euo pipefail
+          mkdir -p infinity2026/images
+          curl --fail --location --retry 3 --user-agent 'DEC-Presentations/1.0 (academic presentation; github.com/fvitali/DecPresentations)' 'https://upload.wikimedia.org/wikipedia/commons/e/ef/Johannes_Vermeer_-_Girl_Reading_a_Letter_by_an_Open_Window_-_Google_Art_Project.jpg' -o infinity2026/images/vermeer-before.jpg
+          curl --fail --location --retry 3 --user-agent 'DEC-Presentations/1.0 (academic presentation; github.com/fvitali/DecPresentations)' 'https://upload.wikimedia.org/wikipedia/commons/c/c6/Jan_Vermeer_van_Delft_-_Brieflezend_meisje_bij_het_venster_(ca._1657-59).jpg' -o infinity2026/images/vermeer-after.jpg
+          file infinity2026/images/vermeer-*.jpg
+          python -c "from pathlib import Path; assert all(Path(p).read_bytes()[:3] == bytes([255,216,255]) for p in ['infinity2026/images/vermeer-before.jpg','infinity2026/images/vermeer-after.jpg'])"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add infinity2026/images/vermeer-before.jpg infinity2026/images/vermeer-after.jpg
+          if ! git diff --cached --quiet; then git commit -m 'Add local Vermeer reproductions'; git push; fi
