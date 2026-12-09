@@ -143,7 +143,7 @@ Fascia orizzontale inferiore rossa (#CC0000), testi bianchi, su tutte le pagine 
 
 Correzioni frontespizio: nessun indice laterale visibile nelle title-page, che mantengono i propri titoli nell'indice delle altre slide, eccetto il frontespizio iniziale. Barra verticale rossa da x=0 a x=24; il logo grande è immediatamente a destra, a x=24. Il logo piccolo delle pagine contenuto usa direttamente slide-logo.png, estratto dal template UniBo originale, senza filtro o ricolorazione. Anche la posizione orizzontale del logo viene animata. PowerPoint ancora da allineare.
 
-Indice: il frontespizio iniziale è sempre escluso dall'elenco; le title-page successive (intermedie e finale) sono presenti senza pallino. Le pagine contenuto e secondarie mantengono i rispettivi pallini e rientri. Nessun indice nelle title-page.
+Indice: il frontespizio iniziale è sempre escluso dall'elenco; le title-page intermedie sono presenti senza pallino, mentre quella finale è esclusa. Le pagine contenuto e secondarie mantengono i rispettivi pallini e rientri. Nessun indice nelle title-page.
 
 Le voci lontane (dalla terza successiva in poi) sono quasi impercettibili: opacità 8%, sufficiente a suggerire la presenza di altre slide senza leggerne facilmente i titoli.
 
@@ -154,3 +154,6 @@ Il PNG originale del sigillo (slide-logo.png, 660×848, estratto da TemplateUniB
 
 TRANSIZIONE DEL CONTENUTO
 Il wrapper interno .slide-motion è generato automaticamente dopo l'indice e contiene solo il contenuto della slide. La transizione orizzontale di 24 px e la dissolvenza (420 ms, easing invariato) agiscono su tale wrapper, non su footer, indice, sfondo, logo o linee istituzionali. Le animazioni autonome del logo e delle linee nelle transizioni title/content sono conservate. Nessun cambiamento nel markup autoriale.
+
+PAGINA FINALE OBBLIGATORIA
+Ogni presentazione basata sul template DEC termina con una <title-page closing> contenente <h1>Thank you. Questions?</h1> e <p class="lead"> con eventuale testo libero. Se manca, il controller la aggiunge automaticamente. La slide finale, come il frontespizio iniziale, non compare nell'indice laterale. Le pagine titolo intermedie restano nell'indice senza pallino. Gli HTML originali di Valentina in ISWC26 non vengono modificati.

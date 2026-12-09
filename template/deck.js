@@ -1,5 +1,23 @@
 (() => {
-  const slides = [...document.querySelectorAll('.slide')];
+  // Every deck has a closing title page, even if the author omits it.
+  const stage = document.querySelector('.slide-deck');
+  const authoredSlides = [...stage.querySelectorAll(':scope > .slide')];
+  let closing = authoredSlides[authoredSlides.length - 1];
+  if (!closing?.matches('title-page') ||
+      (!closing.hasAttribute('closing') &&
+       closing.querySelector('h1')?.textContent.trim() !== 'Thank you. Questions?')) {
+    closing = document.createElement('title-page');
+    const heading = document.createElement('h1');
+    heading.textContent = 'Thank you. Questions?';
+    const lead = document.createElement('p');
+    lead.className = 'lead';
+    closing.append(heading, lead);
+    const last = authoredSlides[authoredSlides.length - 1];
+    if (last) last.after(closing);
+    else stage.prepend(closing);
+  }
+  closing.setAttribute('closing', '');
+  const slides = [...stage.querySelectorAll(':scope > .slide')];
   const root = document.documentElement;
   const count = document.querySelector('#count');
 
@@ -195,8 +213,9 @@
 
   const outlineEntries = [];
   slides.forEach((slide, primary) => {
-    // The opening cover never appears in the outline. Later title pages do, without a bullet.
-    if (primary !== 0 || !slide.classList.contains('title-slide')) {
+    // Opening and closing title pages are omitted; intermediate title pages have no bullet.
+    if (!slide.hasAttribute('closing') &&
+        (primary !== 0 || !slide.classList.contains('title-slide'))) {
       outlineEntries.push({ primary, title: outlineTitle(slide, 'Slide ' + (primary + 1)),
         titlePage: slide.classList.contains('title-slide') });
     }
