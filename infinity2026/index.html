@@ -177,8 +177,9 @@
       </content-page>
       <content-page class="swans example-slide example-navigation">
         <h1>The problem (I cigni di Balaka)</h1>
+        <!-- Historical sources: https://blogs.law.gwu.edu/mcir/case/albano-carrisi-v-michael-jackson/ ; https://abcnews.com/Entertainment/story?id=108219&page=1 ; https://catalog.afi.com/Film/59531-FREE-WILLY -->
         <div class="example-builds" aria-hidden="true">
-          <span class="step build-1"></span><span class="step build-2"></span>
+          <span class="step build-1"></span><span class="step build-2"></span><span class="step build-3"></span><span class="step build-4"></span>
         </div>
         <div class="example-layout">
           <div class="example-column example-image music-excerpts">
@@ -190,13 +191,49 @@
               <a href="https://www.youtube.com/watch?v=_l9hk3m_CFc&amp;t=41s" target="_blank" rel="noopener noreferrer">Al Bano &amp; Romina Power — I cigni di Balakà · 0:41–1:01</a>
               <iframe title="Al Bano &amp; Romina Power — I cigni di Balakà" src="https://www.youtube.com/embed/_l9hk3m_CFc?start=41&amp;end=61&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
-            <div class="music-excerpt" data-reveal="2">
+            <div class="music-excerpt" data-reveal="3">
               <a href="https://www.youtube.com/watch?v=J506sb5KP0M&amp;t=7s" target="_blank" rel="noopener noreferrer">The Ink Spots — Bless You (for Being an Angel) · 0:07–0:27</a>
               <iframe title="The Ink Spots — Bless You (for Being an Angel)" src="https://www.youtube.com/embed/J506sb5KP0M?start=7&amp;end=27&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
           </div>
-          <div class="example-column example-description"></div>
-          <div class="example-column example-code"><div class="example-code-scroll"></div></div>
+          <div class="example-column example-description">
+            <ul>
+              <li>In 1991, Michael Jackson releases <i>Will You Be There</i>.</li>
+              <li>It is included in the soundtrack of the 1993 movie <i>Free Willy</i>.</li>
+              <li>It becomes a worldwide success.</li>
+              <li data-reveal="1">In 1987, Al Bano and Romina Power released <i>I cigni di Balakà</i>.</li>
+              <li data-reveal="1">When Jackson's song came out, Al Bano sued him for plagiarism in Rome.</li>
+              <li data-reveal="1">A musical expert identified 37 identical notes out of 40.</li>
+              <li data-reveal="1">In 1994, a Rome court ordered a sales ban; in 1999, a criminal court found Jackson guilty and imposed a suspended fine.</li>
+              <li data-reveal="2">Jackson's lawyers disputed the verdict and appealed.</li>
+              <li data-reveal="3">The defence pointed to <i>Bless You (for Being an Angel)</i>, a 1939 song recorded by the Ink Spots.</li>
+              <li data-reveal="3">Both melodies could derive from the same earlier work, independently of one another.</li>
+              <li data-reveal="3">The defence argued that Jackson had not plagiarized Al Bano's song.</li>
+              <li data-reveal="4">In 1999, the Milan civil appeal court rejected Al Bano's claim; in 2001, the Rome criminal appeal court overturned Jackson's conviction.</li>
+            </ul>
+          </div>
+          <div class="example-column example-code">
+            <div class="example-code-scroll"><pre><code>:willyoubethere a :song ;
+    dc:creator :michaeljackson ;
+    dc:date "1991"^^xsd:gYear ;
+    dcterms:isPartOf :FreeWillySoundtrack .<span data-reveal="1">
+
+:cigniBalaka a :song ;
+    dc:creator :albanocarrisi ;
+    dc:date "1987"^^xsd:gYear .
+
+:albanocarrisi :claims
+    &lt;&lt; :willyoubethere :plagiarizes :cigniBalaka &gt;&gt; .</span><span data-reveal="3">
+
+:blessYou a :song ;
+    :performer :theInkSpots ;
+    dc:date "1939"^^xsd:gYear .
+
+:michaeljackson :claims
+    &lt;&lt; :willyoubethere :imitates :blessYou &gt;&gt; .</span><span data-reveal="4">
+
+:appealJudge :agrees :michaeljackson .</span></code></pre></div>
+          </div>
         </div>
       </content-page>
       <content-page class="example-navigation">
@@ -333,6 +370,29 @@
         }
         Promise.all([before.decode(),after.decode()]).then(register).catch(console.warn);
         new ResizeObserver(apply).observe(panel);
+      })();
+    </script>
+    <script>
+      // Start each newly revealed excerpt and stop it when its step is reversed.
+      (() => {
+        const slide = document.querySelector('.swans');
+        const excerpts = [...slide.querySelectorAll('.music-excerpt')];
+        const shown = new Map();
+        const base = new Map(excerpts.map(el => [el, el.querySelector('iframe').getAttribute('src')]));
+        const sync = () => {
+          const active = slide.classList.contains('is-active');
+          for (const el of excerpts) {
+            const step = el.dataset.reveal;
+            const visible = active && (!step || slide.querySelector('.build-' + step)?.classList.contains('is-revealed'));
+            const was = shown.get(el) || false;
+            const frame = el.querySelector('iframe');
+            if (visible && !was && step) frame.src = base.get(el) + '&autoplay=1';
+            if (!visible && was) frame.src = base.get(el);
+            shown.set(el, visible);
+          }
+        };
+        new MutationObserver(sync).observe(slide, {attributes:true, attributeFilter:['class'], subtree:true});
+        sync();
       })();
     </script>
   </body>
