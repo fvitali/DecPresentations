@@ -224,5 +224,83 @@
         });
       })();
     </script>
+    <script>
+      // Align the earlier reproduction to the restored one using the unchanged
+      // central/lower area of the painting. Only the earlier image is transformed.
+      (() => {
+        const panel = document.querySelector('.vermeer .example-image');
+        const before = panel.querySelector('.original');
+        const after = panel.querySelector('.restored');
+        const W = 220, H = 280;
+        function gradients(img) {
+          const canvas = document.createElement('canvas');
+          canvas.width = W; canvas.height = H;
+          const ctx = canvas.getContext('2d', {willReadFrequently:true});
+          ctx.drawImage(img, 0, 0, W, H);
+          const pixels = ctx.getImageData(0,0,W,H).data;
+          const lum = new Float32Array(W*H);
+          for (let i=0;i<lum.length;i++) lum[i]=.299*pixels[4*i]+.587*pixels[4*i+1]+.114*pixels[4*i+2];
+          const gx = new Float32Array(W*H), gy = new Float32Array(W*H);
+          for(let y=2;y<H-2;y++) for(let x=2;x<W-2;x++){
+            const p=y*W+x;
+            const dx=lum[p+2]-lum[p-2], dy=lum[p+2*W]-lum[p-2*W];
+            const norm=Math.sqrt(64+dx*dx+dy*dy);
+            gx[p]=dx/norm; gy[p]=dy/norm;
+          }
+          return {gx,gy};
+        }
+        let alignment;
+        function apply() {
+          if (!alignment || !panel.clientWidth || !panel.clientHeight) return;
+          const [sx,sy,tx,ty]=alignment;
+          const pw=panel.clientWidth, ph=panel.clientHeight;
+          const k=Math.min(pw/after.naturalWidth,ph/after.naturalHeight);
+          const aw=after.naturalWidth*k, ah=after.naturalHeight*k;
+          const bw=aw/sx, bh=ah/sy;
+          Object.assign(before.style,{
+            inset:'auto', objectFit:'fill',
+            width:(100*bw/pw)+'%', height:(100*bh/ph)+'%',
+            left:(100*((pw-aw)/2-tx*bw)/pw)+'%',
+            top:(100*((ph-ah)/2-ty*bh)/ph)+'%'
+          });
+        }
+        function register(){
+          const a=gradients(after), b=gradients(before), points=[];
+          // Exclude the changed upper-right background and the outer borders.
+          for(let y=92;y<238;y+=4) for(let x=33;x<148;x+=4) {
+            const p=y*W+x;
+            if(a.gx[p]**2+a.gy[p]**2>.30) points.push([x/W,y/H,a.gx[p],a.gy[p]]);
+          }
+          if(points.length<100) return;
+          function score(sx,sy,tx,ty) {
+            let dot=0,aa=0,bb=0,n=0;
+            for(const [x,y,gx,gy] of points){
+              const ix=Math.round((sx*x+tx)*W), iy=Math.round((sy*y+ty)*H);
+              if(ix<2||ix>=W-2||iy<2||iy>=H-2) continue;
+              const p=iy*W+ix, u=b.gx[p], v=b.gy[p];
+              dot+=gx*u+gy*v; aa+=gx*gx+gy*gy; bb+=u*u+v*v; n++;
+            }
+            return n<points.length*.90 ? -1 : dot/Math.sqrt(aa*bb+1e-9);
+          }
+          let best=[1,1,0,0], value=score(...best);
+          function consider(p){const v=score(...p);if(v>value){best=p;value=v;}}
+          for(let s=.65;s<=1.21;s+=.04)
+            for(let tx=-.17;tx<=.30;tx+=.035)
+              for(let ty=-.17;ty<=.30;ty+=.035) consider([s,s,tx,ty]);
+          // Refine scale and translation jointly around the strongest match.
+          for(const d of [.02,.01,.005,.0025,.00125]){
+            const c=best.slice();
+            for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++)
+              for(let u=-2;u<=2;u++) for(let v=-2;v<=2;v++)
+                consider([c[0]+i*d,c[1]+j*d,c[2]+u*d,c[3]+v*d]);
+          }
+          if(value>.20){alignment=best;apply();}
+          panel.dataset.registrationScore=value.toFixed(3);
+          if(alignment) panel.dataset.registrationTransform=alignment.map(x=>x.toFixed(5)).join(',');
+        }
+        Promise.all([before.decode(),after.decode()]).then(register).catch(console.warn);
+        new ResizeObserver(apply).observe(panel);
+      })();
+    </script>
   </body>
 </html>
