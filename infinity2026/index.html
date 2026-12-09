@@ -17,6 +17,73 @@
         font-size: 24px;
         line-height: 1.28;
       }
+      .vermeer .slide-motion > h1 {
+        font-size: 50px;
+      }
+      .vermeer-layout {
+        display: grid;
+        grid-template-columns: 415px minmax(0, 1fr);
+        gap: 36px;
+        align-items: center;
+      }
+      .vermeer-image {
+        position: relative;
+        display: block;
+        width: 415px;
+        height: 540px;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        overflow: hidden;
+        cursor: pointer;
+        background: #f3efeb;
+        color: var(--muted);
+      }
+      .vermeer-view {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #f3efeb;
+      }
+      .vermeer-view.step {
+        transform: none;
+        transition: opacity .35s ease;
+      }
+      .vermeer-view img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+      }
+      .vermeer-view img[hidden] {
+        display: none;
+      }
+      .vermeer-placeholder {
+        font: 24px/1.3 var(--body);
+      }
+      .vermeer-code pre {
+        position: relative;
+        font-size: 25px;
+        overflow: visible;
+      }
+      .vermeer-subject {
+        display: block;
+        position: relative;
+        margin-top: .75em;
+      }
+      .vermeer-subject .sticky {
+        right: 0;
+        bottom: -16px;
+        font-size: 32px;
+        padding: 12px 20px;
+        pointer-events: none;
+      }
+      .vermeer-subject.is-revealed .sticky {
+        opacity: 1;
+        transform: rotate(-4deg) scale(1);
+      }
     </style>
   </head>
   <body>
@@ -42,8 +109,25 @@
       <content-page>
         <h1>The problem (Salvator Mundi)</h1>
       </content-page>
-      <content-page>
+      <content-page class="vermeer">
         <h1>The problem (Girl Reading a Letter at an Open Window)</h1>
+        <div class="vermeer-layout">
+          <button type="button" class="vermeer-image" aria-label="Reveal the restored version" onclick="if (!this.querySelector('.step').classList.contains('is-revealed')) document.getElementById('next').click(); else if (!this.closest('content-page').querySelector('.vermeer-subject').classList.contains('is-revealed')) document.getElementById('next').click();">
+            <span class="vermeer-view">
+              <span class="vermeer-placeholder">Before restoration</span>
+              <img src="images/vermeer-before.jpg" alt="Girl Reading a Letter at an Open Window, before restoration" onerror="this.hidden = true">
+            </span>
+            <span class="vermeer-view step">
+              <span class="vermeer-placeholder">After restoration</span>
+              <img src="images/vermeer-after.jpg" alt="Girl Reading a Letter at an Open Window, after restoration" onerror="this.hidden = true">
+            </span>
+          </button>
+          <div class="vermeer-code">
+            <pre><code>:girlReading a :picture;
+Dc:creator :Vermeer ;
+Dc:date 1657;</code><span class="vermeer-subject step"><code>Dc:subject :love</code><aside class="sticky">???</aside></span></pre>
+          </div>
+        </div>
       </content-page>
       <content-page>
         <h1>The problem (I cigni di Balaka)</h1>
