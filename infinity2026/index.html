@@ -112,7 +112,12 @@
         overflow: hidden;
       }
       .music-excerpt a { font: 600 15px/1.2 var(--body); text-align: center; }
-      .music-excerpt iframe { display: block; flex: 1 1 0; width: 100%; min-height: 0; border: 0; }
+      .music-excerpt iframe { display: block; flex: 1 1 0; width: 100%; min-height: 0; border: 0; pointer-events: none; }
+      .swans .example-layout { position: absolute; top: 125px; bottom: calc(var(--brand-height) + 5px); left: 20px; right: 308px; width: auto; margin: 0; height: auto; }
+      .swans .example-description li { margin-bottom: 8px; line-height: 1.25; }
+      .music-controls { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+      .music-controls a { flex: 1; min-width: 0; }
+      .music-controls button { border: 1px solid #bbb; border-radius: 4px; background: white; color: #24211d; font: 600 14px/1.1 var(--body); padding: 3px 8px; cursor: pointer; }
     </style>
   </head>
   <body>
@@ -184,16 +189,16 @@
         <div class="example-layout">
           <div class="example-column example-image music-excerpts">
             <div class="music-excerpt">
-              <a href="https://www.youtube.com/watch?v=jQY_QL_wvQU&amp;t=69s" target="_blank" rel="noopener noreferrer">Michael Jackson — Will You Be There · 1:09–1:29</a>
-              <iframe title="Michael Jackson — Will You Be There" src="https://www.youtube.com/embed/jQY_QL_wvQU?start=69&amp;end=89&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <div class="music-controls"><button type="button" class="music-toggle">Play</button><a href="https://www.youtube.com/watch?v=jQY_QL_wvQU&amp;t=69s" target="_blank" rel="noopener noreferrer">Michael Jackson — Will You Be There · 1:09–1:29</a></div>
+              <iframe title="Michael Jackson — Will You Be There" src="https://www.youtube.com/embed/jQY_QL_wvQU?start=69&amp;end=89&amp;playsinline=1&amp;enablejsapi=1&amp;disablekb=1" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             <div class="music-excerpt" data-reveal="1">
-              <a href="https://www.youtube.com/watch?v=_l9hk3m_CFc&amp;t=41s" target="_blank" rel="noopener noreferrer">Al Bano &amp; Romina Power — I cigni di Balakà · 0:41–1:01</a>
-              <iframe title="Al Bano &amp; Romina Power — I cigni di Balakà" src="https://www.youtube.com/embed/_l9hk3m_CFc?start=41&amp;end=61&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <div class="music-controls"><button type="button" class="music-toggle">Play</button><a href="https://www.youtube.com/watch?v=_l9hk3m_CFc&amp;t=41s" target="_blank" rel="noopener noreferrer">Al Bano &amp; Romina Power — I cigni di Balakà · 0:41–1:01</a></div>
+              <iframe title="Al Bano &amp; Romina Power — I cigni di Balakà" src="https://www.youtube.com/embed/_l9hk3m_CFc?start=41&amp;end=61&amp;playsinline=1&amp;enablejsapi=1&amp;disablekb=1" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             <div class="music-excerpt" data-reveal="3">
-              <a href="https://www.youtube.com/watch?v=J506sb5KP0M&amp;t=7s" target="_blank" rel="noopener noreferrer">The Ink Spots — Bless You (for Being an Angel) · 0:07–0:27</a>
-              <iframe title="The Ink Spots — Bless You (for Being an Angel)" src="https://www.youtube.com/embed/J506sb5KP0M?start=7&amp;end=27&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <div class="music-controls"><button type="button" class="music-toggle">Play</button><a href="https://www.youtube.com/watch?v=J506sb5KP0M&amp;t=7s" target="_blank" rel="noopener noreferrer">The Ink Spots — Bless You (for Being an Angel) · 0:07–0:27</a></div>
+              <iframe title="The Ink Spots — Bless You (for Being an Angel)" src="https://www.youtube.com/embed/J506sb5KP0M?start=7&amp;end=27&amp;playsinline=1&amp;enablejsapi=1&amp;disablekb=1" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
           </div>
           <div class="example-column example-description">
@@ -203,13 +208,21 @@
               <li>It becomes a worldwide success.</li>
               <li data-reveal="1">In 1987, Al Bano and Romina Power released <i>I cigni di Balakà</i>.</li>
               <li data-reveal="1">When Jackson's song came out, Al Bano sued him for plagiarism in Rome.</li>
+              <li data-reveal="1">The rule of thumb cited in this account is six to eight similar note transitions (not a fixed legal threshold).</li>
               <li data-reveal="1">A musical expert identified 37 identical notes out of 40.</li>
               <li data-reveal="1">In 1994, a Rome court ordered a sales ban; in 1999, a criminal court found Jackson guilty and imposed a suspended fine.</li>
-              <li data-reveal="2">Jackson's lawyers disputed the verdict and appealed.</li>
+              <!-- Author's account: compensation and absence of counsel not independently confirmed. -->
+              <li data-reveal="1">According to this account, Al Bano was also granted substantial compensation.</li>
+              <li data-reveal="2">Jackson's lawyers did not show up for the first trial, according to this account.</li>
+              <li data-reveal="2">Al Bano initially won in the absence of the opposing party.</li>
+              <li data-reveal="2">After the first judgment, Jackson's lawyers appealed.</li>
               <li data-reveal="3">The defence pointed to <i>Bless You (for Being an Angel)</i>, a 1939 song recorded by the Ink Spots.</li>
-              <li data-reveal="3">Both melodies could derive from the same earlier work, independently of one another.</li>
+              <!-- Public-domain status not independently confirmed. -->
+              <li data-reveal="3">In this account, the earlier song was treated as being out of copyright.</li>
+              <li data-reveal="3">Jackson's lawyers argued that both songs had imitated the same earlier melody without realizing it.</li>
               <li data-reveal="3">The defence argued that Jackson had not plagiarized Al Bano's song.</li>
-              <li data-reveal="4">In 1999, the Milan civil appeal court rejected Al Bano's claim; in 2001, the Rome criminal appeal court overturned Jackson's conviction.</li>
+              <li data-reveal="4">The appeal court agreed with Jackson's lawyers and overturned the ruling against him.</li>
+              <li data-reveal="4">According to this account, the ban and the compensation were lifted.</li>
             </ul>
           </div>
           <div class="example-column example-code">
@@ -373,26 +386,66 @@
       })();
     </script>
     <script>
-      // Start each newly revealed excerpt and stop it when its step is reversed.
+      // The embedded players cannot capture the presentation's keyboard.
       (() => {
         const slide = document.querySelector('.swans');
-        const excerpts = [...slide.querySelectorAll('.music-excerpt')];
-        const shown = new Map();
-        const base = new Map(excerpts.map(el => [el, el.querySelector('iframe').getAttribute('src')]));
-        const sync = () => {
-          const active = slide.classList.contains('is-active');
-          for (const el of excerpts) {
-            const step = el.dataset.reveal;
-            const visible = active && (!step || slide.querySelector('.build-' + step)?.classList.contains('is-revealed'));
-            const was = shown.get(el) || false;
-            const frame = el.querySelector('iframe');
-            if (visible && !was && step) frame.src = base.get(el) + '&autoplay=1';
-            if (!visible && was) frame.src = base.get(el);
-            shown.set(el, visible);
+        const entries = [...slide.querySelectorAll('.music-excerpt')].map(el => {
+          const frame = el.querySelector('iframe');
+          return {el, frame, base:frame.getAttribute('src'), visible:false,
+            button:el.querySelector('.music-toggle'), player:null, ready:false, pending:false};
+        });
+        function label(e, text) { e.button.textContent=text; }
+        function stop(e) {
+          e.pending=false;
+          if(e.ready) e.player.stopVideo();
+          else if(e.frame.getAttribute('src')!==e.base) e.frame.src=e.base;
+          label(e,'Play');
+        }
+        function start(e) {
+          for(const other of entries) if(other!==e) stop(other);
+          e.pending=true;
+          if(e.ready) {
+            e.pending=false;
+            const url=new URL(e.base);
+            e.player.loadVideoById({videoId:url.pathname.split('/').pop(),
+              startSeconds:Number(url.searchParams.get('start')),
+              endSeconds:Number(url.searchParams.get('end'))});
           }
-        };
-        new MutationObserver(sync).observe(slide, {attributes:true, attributeFilter:['class'], subtree:true});
+          label(e,'Stop');
+        }
+        for(const e of entries) e.button.addEventListener('click', () => {
+          e.button.focus({preventScroll:true});
+          if(e.button.textContent==='Stop') stop(e);
+          else start(e);
+        });
+        function sync() {
+          const active=slide.classList.contains('is-active');
+          for(const e of entries) {
+            const step=e.el.dataset.reveal;
+            const visible=active && (!step || slide.querySelector('.build-'+step)?.classList.contains('is-revealed'));
+            if(!visible && e.visible) stop(e);
+            if(visible && !e.visible && step) start(e);
+            e.visible=visible;
+          }
+        }
+        new MutationObserver(sync).observe(slide,{attributes:true,attributeFilter:['class'],subtree:true});
         sync();
+        function init() {
+          for(const e of entries) e.player=new YT.Player(e.frame,{events:{
+            onReady:()=>{e.ready=true;if(e.pending && e.visible)start(e);},
+            onStateChange:ev=>{if(ev.data===1||ev.data===3)label(e,'Stop');else if(ev.data===0||ev.data===2||ev.data===5)label(e,'Play');},
+            onAutoplayBlocked:()=>label(e,'Play'),
+            onError:()=>label(e,'Play')
+          }});
+        }
+        if(window.YT?.Player) init();
+        else {
+          const previous=window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady=()=>{if(typeof previous==='function')previous();init();};
+          const api=document.createElement('script');
+          api.src='https://www.youtube.com/iframe_api';
+          document.head.append(api);
+        }
       })();
     </script>
   </body>
