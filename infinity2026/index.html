@@ -95,6 +95,24 @@
       }
       .example-final-note { right: 12px; bottom: 20px; max-width: 90%; }
       .example-slide:has(.build-4.is-revealed) .example-final-note { opacity: 1; visibility: visible; }
+      .music-excerpts {
+        display: grid;
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 8px;
+        overflow: hidden;
+      }
+      .music-excerpt {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        min-height: 0;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .music-excerpt a { font: 600 15px/1.2 var(--body); text-align: center; }
+      .music-excerpt iframe { display: block; flex: 1 1 0; width: 100%; min-height: 0; border: 0; }
     </style>
   </head>
   <body>
@@ -157,27 +175,28 @@
           </div>
         </div>
       </content-page>
-      <content-page class="example-navigation">
+      <content-page class="swans example-slide example-navigation">
         <h1>The problem (I cigni di Balaka)</h1>
-        <div class="music-excerpts" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start;">
-          <div class="card" style="min-width:0;">
-            <h3>Michael Jackson</h3>
-            <p>Will You Be There</p>
-            <iframe title="Will You Be There — Michael Jackson" src="https://www.youtube-nocookie.com/embed/jQY_QL_wvQU?start=130&amp;end=150&amp;playsinline=1" style="width:100%;aspect-ratio:16/9;min-height:200px;border:0;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            <p><a href="https://www.youtube.com/watch?v=jQY_QL_wvQU&amp;t=130s" target="_blank" rel="noopener noreferrer">YouTube · 2:10–2:30</a></p>
+        <div class="example-builds" aria-hidden="true">
+          <span class="step build-1"></span><span class="step build-2"></span>
+        </div>
+        <div class="example-layout">
+          <div class="example-column example-image music-excerpts">
+            <div class="music-excerpt">
+              <a href="https://www.youtube.com/watch?v=jQY_QL_wvQU&amp;t=70s" target="_blank" rel="noopener noreferrer">Michael Jackson — Will You Be There · 1:10–1:30</a>
+              <iframe title="Michael Jackson — Will You Be There" src="https://www.youtube-nocookie.com/embed/jQY_QL_wvQU?start=70&amp;end=90&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <div class="music-excerpt" data-reveal="1">
+              <a href="https://www.youtube.com/watch?v=_l9hk3m_CFc&amp;t=42s" target="_blank" rel="noopener noreferrer">Al Bano &amp; Romina Power — I cigni di Balakà · 0:42–1:02</a>
+              <iframe title="Al Bano &amp; Romina Power — I cigni di Balakà" src="https://www.youtube-nocookie.com/embed/_l9hk3m_CFc?start=42&amp;end=62&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <div class="music-excerpt" data-reveal="2">
+              <a href="https://www.youtube.com/watch?v=J506sb5KP0M&amp;t=10s" target="_blank" rel="noopener noreferrer">The Ink Spots — Bless You (for Being an Angel) · 0:10–0:30</a>
+              <iframe title="The Ink Spots — Bless You (for Being an Angel)" src="https://www.youtube-nocookie.com/embed/J506sb5KP0M?start=10&amp;end=30&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
           </div>
-          <div class="card" style="min-width:0;">
-            <h3>Al Bano &amp; Romina Power</h3>
-            <p>I cigni di Balakà</p>
-            <iframe title="I cigni di Balakà — Al Bano &amp; Romina Power" src="https://www.youtube-nocookie.com/embed/_l9hk3m_CFc?start=40&amp;end=60&amp;playsinline=1" style="width:100%;aspect-ratio:16/9;min-height:200px;border:0;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            <p><a href="https://www.youtube.com/watch?v=_l9hk3m_CFc&amp;t=40s" target="_blank" rel="noopener noreferrer">YouTube · 0:40–1:00</a></p>
-          </div>
-          <div class="card" style="min-width:0;">
-            <h3>The Ink Spots</h3>
-            <p>Bless You (for Being an Angel)</p>
-            <iframe title="Bless You (for Being an Angel) — The Ink Spots" src="https://www.youtube-nocookie.com/embed/J506sb5KP0M?start=8&amp;end=28&amp;playsinline=1" style="width:100%;aspect-ratio:16/9;min-height:200px;border:0;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            <p><a href="https://www.youtube.com/watch?v=J506sb5KP0M&amp;t=8s" target="_blank" rel="noopener noreferrer">YouTube · 0:08–0:28</a></p>
-          </div>
+          <div class="example-column example-description"></div>
+          <div class="example-column example-code"><div class="example-code-scroll"></div></div>
         </div>
       </content-page>
       <content-page class="example-navigation">
