@@ -160,3 +160,6 @@ Ogni presentazione basata sul template DEC termina con una <title-page closing> 
 
 SOTTOFLUSSI E INDICE
 Le voci secondarie sono espanse soltanto nell'indice della rispettiva slide madre e mentre il suo sottoflusso è aperto; sulle altre slide l'indice contiene solo le voci primarie. La distanza e l'opacità sono calcolate sulle voci effettivamente visibili. Per aprire una sequenza si può usare anche una card-link <a class="card secondary" href="#id-sequenza"><h3>Titolo</h3></a>, interamente cliccabile e compatibile con l'animazione di apertura/chiusura.
+
+TRANSIZIONE CROMATICA DEL LOGO
+Durante la discesa, il logo su fondo bianco mantiene il suo aspetto per i primi 1050 ms (75% dei 1400 ms); la dissolvenza verso il logo invertito avviene negli ultimi 350 ms. In senso inverso, la dissolvenza avviene nei primi 350 ms senza ritardo, per simmetria. Durata e traiettoria del movimento immutate.
