@@ -114,7 +114,7 @@
       .music-excerpt a { font: 600 15px/1.2 var(--body); text-align: center; }
       .music-excerpt iframe { display: block; flex: 1 1 0; width: 100%; min-height: 0; border: 0; pointer-events: none; }
       .swans .example-layout { position: absolute; top: 125px; bottom: calc(var(--brand-height) + 5px); left: 20px; right: 308px; width: auto; margin: 0; height: auto; }
-      .swans .example-description li { margin-bottom: 8px; line-height: 1.25; }
+      .swans .example-description li { margin-bottom: 3px; line-height: 1.25; }
       .music-controls { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
       .music-controls a { flex: 1; min-width: 0; }
       .music-controls button { border: 1px solid #bbb; border-radius: 4px; background: white; color: #24211d; font: 600 14px/1.1 var(--body); padding: 3px 8px; cursor: pointer; }
@@ -184,7 +184,7 @@
         <h1>The problem (I cigni di Balaka)</h1>
         <!-- Historical sources: https://blogs.law.gwu.edu/mcir/case/albano-carrisi-v-michael-jackson/ ; https://abcnews.com/Entertainment/story?id=108219&page=1 ; https://catalog.afi.com/Film/59531-FREE-WILLY -->
         <div class="example-builds" aria-hidden="true">
-          <span class="step build-1"></span><span class="step build-2"></span><span class="step build-3"></span><span class="step build-4"></span>
+          <span class="step build-1"></span><span class="step build-2"></span><span class="step build-3"></span><span class="step build-4"></span><span class="step build-5"></span>
         </div>
         <div class="example-layout">
           <div class="example-column example-image music-excerpts">
@@ -193,12 +193,12 @@
               <iframe title="Michael Jackson — Will You Be There" src="https://www.youtube.com/embed/jQY_QL_wvQU?start=69&amp;end=89&amp;playsinline=1&amp;enablejsapi=1&amp;disablekb=1" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             <div class="music-excerpt" data-reveal="1">
-              <div class="music-controls"><button type="button" class="music-toggle">Play</button><a href="https://www.youtube.com/watch?v=_l9hk3m_CFc&amp;t=41s" target="_blank" rel="noopener noreferrer">Al Bano &amp; Romina Power — I cigni di Balakà · 0:41–1:01</a></div>
-              <iframe title="Al Bano &amp; Romina Power — I cigni di Balakà" src="https://www.youtube.com/embed/_l9hk3m_CFc?start=41&amp;end=61&amp;playsinline=1&amp;enablejsapi=1&amp;disablekb=1" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <div class="music-controls"><button type="button" class="music-toggle">Play</button><a href="https://www.youtube.com/watch?v=_l9hk3m_CFc&amp;t=41s" target="_blank" rel="noopener noreferrer">Al Bano &amp; Romina Power — I cigni di Balakà · 0:41.5–1:01.5</a></div>
+              <iframe title="Al Bano &amp; Romina Power — I cigni di Balakà" src="https://www.youtube.com/embed/_l9hk3m_CFc?start=41.5&amp;end=61.5&amp;playsinline=1&amp;enablejsapi=1&amp;disablekb=1" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             <div class="music-excerpt" data-reveal="3">
-              <div class="music-controls"><button type="button" class="music-toggle">Play</button><a href="https://www.youtube.com/watch?v=J506sb5KP0M&amp;t=7s" target="_blank" rel="noopener noreferrer">The Ink Spots — Bless You (for Being an Angel) · 0:07–0:27</a></div>
-              <iframe title="The Ink Spots — Bless You (for Being an Angel)" src="https://www.youtube.com/embed/J506sb5KP0M?start=7&amp;end=27&amp;playsinline=1&amp;enablejsapi=1&amp;disablekb=1" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <div class="music-controls"><button type="button" class="music-toggle">Play</button><a href="https://www.youtube.com/watch?v=J506sb5KP0M&amp;t=8s" target="_blank" rel="noopener noreferrer">The Ink Spots — Bless You (for Being an Angel) · 0:08–0:28</a></div>
+              <iframe title="The Ink Spots — Bless You (for Being an Angel)" src="https://www.youtube.com/embed/J506sb5KP0M?start=8&amp;end=28&amp;playsinline=1&amp;enablejsapi=1&amp;disablekb=1" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
           </div>
           <div class="example-column example-description">
@@ -418,15 +418,19 @@
           if(e.button.textContent==='Stop') stop(e);
           else start(e);
         });
+        let finalStop = false;
         function sync() {
           const active=slide.classList.contains('is-active');
+          const atFinalStop=active && slide.querySelector('.build-5').classList.contains('is-revealed');
           for(const e of entries) {
             const step=e.el.dataset.reveal;
             const visible=active && (!step || slide.querySelector('.build-'+step)?.classList.contains('is-revealed'));
             if(!visible && e.visible) stop(e);
-            if(visible && !e.visible && step) start(e);
+            if(visible && !e.visible && step && !atFinalStop) start(e);
             e.visible=visible;
           }
+          if(atFinalStop && !finalStop) for(const e of entries) stop(e);
+          finalStop=atFinalStop;
         }
         new MutationObserver(sync).observe(slide,{attributes:true,attributeFilter:['class'],subtree:true});
         sync();
