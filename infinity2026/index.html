@@ -118,6 +118,47 @@
       .music-controls { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
       .music-controls a { flex: 1; min-width: 0; }
       .music-controls button { border: 1px solid #bbb; border-radius: 4px; background: white; color: #24211d; font: 600 14px/1.1 var(--body); padding: 3px 8px; cursor: pointer; }
+
+      /* Slide 4: same-size paintings, fixed foreground and staggered scatter. */
+      .salvator-mundi .sm-stage > img {
+        inset: auto;
+        left: 50%;
+        top: 50%;
+        width: 64%;
+        height: auto;
+        aspect-ratio: 454 / 656;
+        object-fit: cover;
+        object-position: center;
+        transform: translate(-50%, -50%);
+        transition: none;
+      }
+      .salvator-mundi .sm-outline { z-index: 1; }
+      .salvator-mundi .sm-stage > .sm-card {
+        left: var(--x);
+        top: var(--y);
+        z-index: var(--layer);
+        opacity: 0;
+        transform: translate(-50%, -50%) translate(var(--throw-x), -100px) rotate(calc(var(--angle) + 22deg)) scale(1.12);
+        box-shadow: 2px 5px 12px #0005;
+      }
+      .salvator-mundi.is-active:has(.sm-build-a.is-revealed) .sm-stage > .sm-card {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(var(--angle));
+        transition: opacity .24s ease-out, transform .38s cubic-bezier(.18,.75,.32,1);
+        transition-delay: var(--delay);
+      }
+      .salvator-mundi:has(.sm-build-b.is-revealed) .sm-stage > .sm-card {
+        transition-delay: 0s;
+      }
+      .salvator-mundi:has(.sm-build-b.is-revealed) .sm-outline { z-index: 10; }
+      .salvator-mundi .sm-cleaned, .salvator-mundi .sm-final {
+        opacity: 0;
+        transition: opacity .4s ease;
+      }
+      .salvator-mundi .sm-cleaned { z-index: 11; }
+      .salvator-mundi .sm-final { z-index: 12; }
+      .salvator-mundi:has(.sm-build-c.is-revealed) .sm-cleaned,
+      .salvator-mundi:has(.sm-build-d.is-revealed) .sm-final { opacity: 1; }
     </style>
   </head>
   <body>
@@ -140,8 +181,31 @@
       <content-page>
         <h1>where do we come from?</h1>
       </content-page>
-      <content-page>
+      <content-page class="salvator-mundi example-slide example-navigation">
         <h1>The problem (Salvator Mundi)</h1>
+        <div class="example-builds" aria-hidden="true">
+          <!-- PASSO A: scatter; B: outline; C: after cleaning; D: final painting. -->
+          <span class="step sm-build-a"></span><span class="step sm-build-b"></span><span class="step sm-build-c"></span><span class="step sm-build-d"></span>
+        </div>
+        <div class="example-layout">
+          <div class="example-column example-image">
+            <div class="example-image-stage sm-stage">
+              <img class="sm-outline" src="images/outline.png" alt="Unidentified Salvator Mundi">
+              <img class="sm-card" src="images/1280px-Andrea_Previtali%2C_Salvator_Mundi_(1519)%2C_oil_on_poplar%2C_61.6_x_53_cm%2C_National_Gallery.jpg" alt="Andrea Previtali" style="--x:38%;--y:39%;--angle:-14deg;--throw-x:-65px;--delay:0.0s;--layer:2">
+              <img class="sm-card" src="images/1280px-Follower_of_Leonardo_da_Vinci%2C_Salvator_Mundi_(1508-13)%2C_Museum_of_San_Domenico_Maggiore%2C_Naples.jpg" alt="Follower of Leonardo, Naples" style="--x:62%;--y:45%;--angle:11deg;--throw-x:80px;--delay:0.4s;--layer:3">
+              <img class="sm-card" src="images/1280px-Giampietrino%2C_Salvator_Mundi%2C_16th_century%2C_paint_on_wood_panel%2C_65.4_x_48.3_cm%2C_Detroit_Institute_of_Arts.jpg" alt="Giampietrino" style="--x:40%;--y:62%;--angle:-8deg;--throw-x:-75px;--delay:0.8s;--layer:4">
+              <img class="sm-card" src="images/1280px-Vittore_Carpaccio_075.jpg" alt="Vittore Carpaccio" style="--x:63%;--y:60%;--angle:15deg;--throw-x:85px;--delay:1.2s;--layer:5">
+              <img class="sm-card" src="images/Ambrosiana-Gian-Giacomo-Caprotti-detto-Andrea-Salai-Testa-Cristo-Redentore-696x1024.jpg" alt="Andrea Salaì" style="--x:45%;--y:34%;--angle:8deg;--throw-x:-55px;--delay:1.6s;--layer:6">
+              <img class="sm-card" src="images/Leonardo_da_Vinci%2C_Salvator_Mundi%2C_c.1500%2C_oil_on_walnut%2C_45.4_%C3%97_65.6_cm.jpg" alt="Salvator Mundi, Leonardo attribution" style="--x:57%;--y:55%;--angle:-12deg;--throw-x:65px;--delay:2.0s;--layer:7">
+              <img class="sm-card" src="images/School_of_Leonardo_da_Vinci%2C_Salvator_Mundi%2C_Museo_Diocesano%2C_Napoli.jpg" alt="School of Leonardo, Naples" style="--x:39%;--y:49%;--angle:10deg;--throw-x:-70px;--delay:2.4s;--layer:8">
+              <img class="sm-card" src="images/Sesto_Salvator_Mundi.jpg" alt="Sesto Salvator Mundi" style="--x:58%;--y:40%;--angle:-9deg;--throw-x:80px;--delay:2.8s;--layer:9">
+              <img class="sm-cleaned" src="images/1280px-Salvator_Mundi%2C_2006-07_photograph%2C_after_cleaning.jpg" alt="Salvator Mundi after cleaning, 2006–07">
+              <img class="sm-final" src="images/1280px-Leonardo_da_Vinci%2C_Salvator_Mundi%2C_c.1500%2C_oil_on_walnut%2C_45.4_%C3%97_65.6_cm.jpg" alt="Salvator Mundi, final restored painting">
+            </div>
+          </div>
+          <div class="example-column example-description"></div>
+          <div class="example-column example-code"></div>
+        </div>
       </content-page>
       <content-page class="vermeer example-slide example-navigation">
         <h1>The problem (Girl Reading a Letter at an Open Window)</h1>

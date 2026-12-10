@@ -9,3 +9,5 @@ Closing page: Thank you. Questions?; empty lead available for later content.
 9 December 2026: modal logic subflow opens from the Mathematical Background card. Supplementary outline entries are visible only on the parent and within its own subflow.
 
 9 December 2026: Vermeer problem slide: two local, exactly overlapping image slots, first click reveals restoration, second click reveals Dc:subject :love and the adjacent ??? annotation. Image assets still pending: download from Wikimedia failed (DNS resolution); no hotlinks are used. Expected files: images/vermeer-before.jpg and images/vermeer-after.jpg. Placeholder labels remain visible until local assets are added.
+
+10 December 2026: slide 4 (Salvator Mundi), three columns. Left column: outline initially; A scatters eight paintings at 0.4-second intervals; B raises the outline; C reveals the 2006–07 after-cleaning photograph; D reveals the final reproduction in the same frame. Middle and right columns reserved for subsequent content.
