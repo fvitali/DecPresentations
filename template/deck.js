@@ -363,7 +363,7 @@
   // Clicking the slide surface advances the progressive sequence.
   for (const slide of slides) {
     slide.addEventListener('click', event => {
-      if (secondary || event.target.closest('a,button,input,textarea,select,.sticky,[contenteditable=true]')) return;
+      if (root.hasAttribute('data-disable-surface-navigation') || secondary || event.target.closest('a,button,input,textarea,select,.sticky,[contenteditable=true]')) return;
       if (window.getSelection()?.toString()) return;
       next();
     });
