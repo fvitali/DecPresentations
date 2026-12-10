@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-disable-surface-navigation lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -345,9 +345,9 @@
       </embedded-sequence>
     </presentation-deck>
     <script src="../template/page-components.js?v=20261209-03"></script>
-    <script src="../template/deck.js?v=20261209-03"></script>
+    <script src="../template/deck.js?v=20261210-04"></script>
     <script>
-      // In the three example slides, arrows and right-click navigate build steps.
+      // In the example slides, arrows navigate build steps.
       (() => {
         const activeExample = () => document.querySelector('.example-navigation.is-active');
         window.addEventListener('keydown', event => {
@@ -357,11 +357,6 @@
           event.stopImmediatePropagation();
           document.getElementById(['ArrowLeft','ArrowUp'].includes(event.key) ? 'prev' : 'next').click();
         }, true);
-        document.addEventListener('contextmenu', event => {
-          if (!activeExample()?.contains(event.target)) return;
-          event.preventDefault();
-          document.getElementById('prev').click();
-        });
       })();
     </script>
     <script>
