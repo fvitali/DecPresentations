@@ -182,6 +182,7 @@
       .pes-intro .pes-box:nth-child(3) { justify-self: end; }
       .pes-intro .pes-box h3 { margin: 0; color: var(--red); }
       .pes-intro .pes-box p { margin: 0; font-size: 23px; line-height: 1.3; }
+      .pes-intro .pes-box .pes-main-form { font-size: 42px; text-align: center; line-height: 1.2; }
       .pes-intro .pes-truths { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; }
       .pes-intro .pes-truths li { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: start; gap: 10px; font-size: 22px; line-height: 1.25; }
       .pes-intro .pes-truth-icon { display: block; width: auto; height: 1.25em; max-width: 42px; object-fit: contain; }
@@ -209,7 +210,8 @@
         <div class="pes-boxes">
           <article class="card accent pes-box">
             <h3>provenance-enhanced statements</h3>
-            <p>Statements of the form "According to X, <span class="math">\varphi</span>"</p>
+            <p>Statements of the form</p>
+            <p class="pes-main-form">According to X, <span class="math">\varphi</span></p>
           </article>
           <article class="card accent pes-box">
             <h3>Nuances</h3>
@@ -217,7 +219,7 @@
           </article>
           <article class="card accent pes-box">
             <h3>Inner and outer truths</h3>
-            <p>Inner and outer statements are logically independent</p>
+            <p>Statements are logically independent</p>
             <ol class="pes-truths">
               <li><img class="pes-truth-icon" src="data:image/webp;base64,UklGRgYDAABXRUJQVlA4WAoAAAAQAAAANQAAIwAAQUxQSMsAAAARR6CgbSM3diz2vvuPiICelvwPAdW2bVfNptsO9uKepXoU16ZH0kGm53rKOf/Ne6f8QUT/JwDa4e6fj7MSLB+J749lgy0XnsqqLQujZsPiquyB5VH0yNpKUdixepA33hPr3+9Gf2xbAhbExjUEYusGzmyeBbaPHw6ni0O6eZCDLzmkm8fZ4bRyiE2yy/BlV0fzZlYFws0olQA0n8gkIrf5RAb1PCD8qlKpCM0fTQZp80eWyiI0r6I+lM1fwRLq5q5gXtIBoz3x/2sHuQBWUDggFAIAADALAJ0BKjYAJAA+3V6oTqiko6ItVmtpEBuJaAC2+/p2KmSPA+X4wY0tbOw4+p0S7hGgGn4tMfXKwLIKZssyATQ1mE3tD366+3bQyNV7TjsUjnlS2iWDOHfoXDm3DJ0xA4JAAP72iYyK8WRlUnPoIq/WToqYlAWda0rRTfqgJub3luL+73LS5ytNLAijyXUya+Xsr1M1l0FJ+K5+g71lET3iO2M7Qikx9Vkg7j0zjWM/7Lapwo/f0mz1PC97mdRFVZz3KMukjVk+38QJnalJDapAwGXkKElRP0AJGVCzRq9B3FJfqo4IpkhR3HINYHu0ORCd9Tw7IQtVOHmtpPLfWwxy32RQWE0Tg1sI7wXI+KUQL8tKntyJu6+RWfm1EBRw1i8RpxIXW1dMvujXDFLVZlPZPWwyKvuArHTCyyJiOgbuwyPTFHhJOr0J1wzoIo1+rF4/RPMk1yWodMK2Eo63HAtZQL06cphqV/byNjb7lNk24T9MqOEI5u6F3aTtES0qBydzgytAKbO22E5H3voqcMF8Wc7Mv3M/QPGbraXvDn2G6fJfU8Hh44dkzfwrTmECo3/ViUZ1UindqfFmQ76qqLlekZ0D7hZJw8VAWXWN3x6pOzfrk49A8uwg1bzD0Zg/+lmJsGMLGv+7znFLEz64+vCclvdG5pijyAs4FtOjis8wT1ZC/rUL1DVt/ykrB8FavvAAAAA=" alt="TRUE (TRUE)"><span>According to Giorgio Vasari, Leonardo painted the Mona Lisa</span></li>
               <li><img class="pes-truth-icon" src="data:image/webp;base64,UklGRg4DAABXRUJQVlA4WAoAAAAQAAAANQAAIgAAQUxQSMYAAAARR6CgbSQUvw5miIgAaRf5RDi1tr1NPratqw0K5B62KOSGaLbdoGe+C2/z/zmHC4jov8K2bRuqu59AymwdH90cNCWOJLnKK0yZ6SgfJ/TUV/z6KgZMjryGjkL5rOqWYnFK1No5ylkASO7UlQPW1FbCmOpi/PQGATvtK8DxG+Dp+Hf9Qp4/AY6nANYEqOOtV4H5qZWAhnrkAJitU7FIVZ1rDjEyRRtZHp4S6XEAb42fX8FHHDX/FIbNQczc0laKCUTDO3nopidWUDggIgIAANALAJ0BKjYAIwA+3WKmTiiloyItVmtpEBuJbACxH6T8mdBhOemV7zNXcVe6AQKge5BOX9XdbL5aYtI/87ed/5DRW0Wf3cDZmQejdEIpJxErwqfvO0VnrB4BiE/DF3JL1Qr6ksvQb9wA/ujQbBDEQLXdBSOwPSj2moCqbsgKmGrzx6U73bdqU8PcFtS+KQ+6b0d4JRpXM17ud9sKXGfyk+llrcwtW52TCMOzHOQVJ0xWMeh6XI/NpF8AABXROAj2wZ5xuqx/kRQagBlGPFfyESKrTSQ3g45/ehmLqZ6mVLGNBSDq/OqR3ARMWZmFasGeraqIUdu/sDysejP1O9Dmtc4Ls7EX0oYz2/fHPzB8YxFZIhpuX9OlLmKO/k1k1G9duTQC1O/ELm648VmttbiHvoRpvu3LOyP6xkDFM9VQt4X4ZQ56UBXbDltpywYYK48DefyiduJ4frI4CyA2grmvuWUjD02Yc6RoKAqQvSxvvFav1ivMPInAPqYFjrZPzSvt3h/yW9w0tX+C6Lnc+912T7npGhGfiLc1/lgvGfcPwDmzr5vEDYfk3XsmzmQqczS1Z+Of+jn3nnXnIn+Ud/62LSvJmsueBNI9MvVGTu/P821b6ceBF9ZLCsGnlLylsfE3aGYHzjs365OzZyzXEvOXPZsOA8ljuMmneecpLPaYHvTcxBC6xClFSsmM4fADMmtQsB1hiJpwFc9tNG+BBFm/1ZAAAA==" alt="TRUE (FALSE)"><span>According to Archbishop Ussher, the Earth was created October 23rd, 4004b.C.</span></li>
