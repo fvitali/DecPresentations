@@ -233,11 +233,15 @@
 
   function makeOutline(primary, sequence = null, sub = null) {
     // Expand supplementary entries only for their own parent slide.
-    const visibleEntries = outlineEntries.filter(entry => !entry.sequence || entry.primary === primary);
-    const current = visibleEntries.findIndex(entry =>
+    const entries = outlineEntries.filter(entry => !entry.sequence || entry.primary === primary);
+    const active = entries.findIndex(entry =>
       entry.primary === primary && (sequence
         ? entry.sequence === sequence && entry.sub === sub
         : !entry.sequence));
+    const maxEntries = 20;
+    const start = Math.max(0, Math.min(active - Math.floor(maxEntries / 2), entries.length - maxEntries));
+    const visibleEntries = entries.slice(start, start + maxEntries);
+    const current = active < 0 ? -1 : active - start;
     const outline = document.createElement('nav');
     outline.className = 'slide-outline';
     outline.setAttribute('aria-label', 'Presentation outline');
@@ -246,12 +250,10 @@
       const item = document.createElement('li');
       if (entry.sequence) item.classList.add('outline-secondary');
       if (entry.titlePage) item.classList.add('outline-title');
-      const distance = current < 0 ? visibleEntries.length : Math.abs(i - current);
-      const sizes = [18, 16, 14, 12, 10, 8, 6, 4];
-      const opacities = [0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0];
-      const level = Math.min(distance, sizes.length - 1);
-      item.style.setProperty('--outline-size', sizes[level] + 'px');
-      item.style.setProperty('--outline-opacity', opacities[level]);
+      const distance = current < 0 ? maxEntries : Math.abs(i - current);
+      const level = Math.min(distance, maxEntries - 1);
+      item.style.setProperty('--outline-size', (18 - 14 * level / (maxEntries - 1)) + 'px');
+      item.style.setProperty('--outline-opacity', Math.max(0, 0.7 * (1 - distance / maxEntries)));
       if (current >= 0 && distance === 0) item.setAttribute('aria-current', 'step');
       const link = document.createElement('a');
       link.href = '#' + (entry.primary + 1);
