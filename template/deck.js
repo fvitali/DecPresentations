@@ -246,10 +246,14 @@
       const item = document.createElement('li');
       if (entry.sequence) item.classList.add('outline-secondary');
       if (entry.titlePage) item.classList.add('outline-title');
-      const distance = i - current;
-      item.style.setProperty('--outline-opacity', distance <= 0 ? 1 :
-        distance <= 2 ? .3 : .08);
-      if (distance === 0) item.setAttribute('aria-current', 'step');
+      const distance = current < 0 ? visibleEntries.length : Math.abs(i - current);
+      const sizes = [26, 23, 21, 19, 17, 15, 13, 12];
+      const greys = [0, 49, 80, 110, 135, 157, 177, 190];
+      const level = Math.min(distance, sizes.length - 1);
+      const grey = greys[level];
+      item.style.setProperty('--outline-size', sizes[level] + 'px');
+      item.style.setProperty('--outline-color', 'rgb(' + grey + ', ' + grey + ', ' + grey + ')');
+      if (current >= 0 && distance === 0) item.setAttribute('aria-current', 'step');
       const link = document.createElement('a');
       link.href = '#' + (entry.primary + 1);
       link.textContent = entry.title;
