@@ -607,9 +607,8 @@ p-diagram > p-row {
   margin: 0;
   padding: 0;
   list-style: none;
-  flex: 0 0 calc(100% + 38px);
+  flex: 0 0 100%;
   box-sizing: border-box;
-  padding-right: 38px;
   max-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
@@ -629,6 +628,7 @@ p-diagram > p-row {
   opacity: var(--outline-opacity, 0);
   text-align: right;
   display: flex;
+  overflow: hidden;
   white-space: nowrap;
   overflow-wrap: normal;
 }
