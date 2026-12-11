@@ -607,9 +607,12 @@ p-diagram > p-row {
   margin: 0;
   padding: 0;
   list-style: none;
-  width: 100%;
+  flex: 0 0 calc(100% + 38px);
+  box-sizing: border-box;
+  padding-right: 38px;
   max-height: 100%;
   overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: none;
 }
 .slide-outline ol::-webkit-scrollbar {
@@ -625,12 +628,17 @@ p-diagram > p-row {
   color: #4d4d4d;
   opacity: var(--outline-opacity, 0);
   text-align: right;
-  overflow-wrap: anywhere;
+  display: flex;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 .slide-outline li[aria-current="step"] {
   font-weight: 600;
 }
 .slide-outline a {
+  flex: 0 0 auto;
+  margin-left: auto;
+  white-space: nowrap;
   text-decoration: none;
   color: inherit;
 }
