@@ -170,7 +170,6 @@
       .salvator-mundi:has(.sm-build-d.is-revealed) li[data-sm-reveal="d"] { display: list-item; }
       .salvator-mundi:has(.sm-build-c.is-revealed) span[data-sm-reveal="c"] { display: inline; }
       .salvator-mundi .sm-full-case { display: none; }
-      .salvator-mundi:has(.sm-build-d.is-revealed) .sm-draft-case { display: none; }
       .salvator-mundi:has(.sm-build-d.is-revealed) .sm-full-case { display: block; }
       .salvator-mundi .example-code pre { line-height: 1.3; }
     </style>
@@ -249,12 +248,7 @@
     &lt;&lt; :newSalvatorMundi dc:creator :Boltraffio &gt;&gt; .
 :modestini :believes
     &lt;&lt; :newSalvatorMundi dc:creator :leonardodavinci &gt;&gt; .</span></code></pre>
-              <pre class="sm-full-case"><code>@prefix ex: &lt;https://example.org/&gt; .
-@prefix dec: &lt;http://w3id.org/conjectures/&gt; .
-@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
-@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
-@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
-@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+              <pre class="sm-full-case"><code>
 
 # Sources point to named attribution graphs.
 ex:earlyTradition ex:suggests ex:OnlyLuini .
@@ -268,69 +262,7 @@ ex:Bambach ex:suggests ex:BoltraffioLeonardo .
 ex:Landrus ex:suggests ex:LuiniLeonardo .
 ex:Zoellner ex:suggests ex:PupilModestini .
 ex:Franck ex:believes ex:BoltraffioSalai .
-ex:Daley ex:suggests ex:NotLeonardo .
-
-# Alternative sole authors.
-GRAPH ex:OnlyLeonardo {
-  ex:SalvatorMundi a ex:SingleAuthorWork ;
-    ex:author ex:LeonardoDaVinci .
-}
-GRAPH ex:OnlyLuini {
-  ex:SalvatorMundi a ex:SingleAuthorWork ;
-    ex:author ex:Luini .
-}
-GRAPH ex:OnlyBoltraffio {
-  ex:SalvatorMundi a ex:SingleAuthorWork ;
-    ex:author ex:Boltraffio .
-}
-
-# Attribution to pairs.
-GRAPH ex:BoltraffioLeonardo {
-  ex:SalvatorMundi a ex:MultipleAuthorWork ;
-    ex:author ex:Boltraffio, ex:LeonardoDaVinci .
-}
-GRAPH ex:LuiniLeonardo {
-  ex:SalvatorMundi a ex:MultipleAuthorWork ;
-    ex:author ex:Luini, ex:LeonardoDaVinci .
-}
-GRAPH ex:PupilModestini {
-  ex:SalvatorMundi a ex:MultipleAuthorWork ;
-    ex:author ex:DwyerModestini,
-      [ owl:differentFrom ex:LeonardoDaVinci ] .
-}
-GRAPH ex:BoltraffioSalai {
-  ex:SalvatorMundi a ex:MultipleAuthorWork ;
-    ex:author ex:Boltraffio, ex:Salai .
-}
-# Not from Leonardo.
-GRAPH ex:NotLeonardo {
-  ex:SalvatorMundi ex:author
-    [ owl:differentFrom ex:LeonardoDaVinci ] .
-}
-
-# Background available to all worlds.
-GRAPH ex:EverybodyAgreesThat {
-  ex:SalvatorMundi a ex:Painting .
-  ex:LeonardoDaVinci a ex:Artist .
-  ex:Boltraffio a ex:Artist .
-  ex:Luini a ex:Artist .
-  ex:Salai a ex:Artist .
-  ex:DwyerModestini a ex:Artist .
-  [] a owl:AllDifferent ;
-  owl:distinctMembers (
-    ex:LeonardoDaVinci ex:Boltraffio ex:Luini
-    ex:Salai ex:DwyerModestini ) .
-  ex:SingleAuthorWork rdfs:subClassOf ex:Painting,
-    [ a owl:Restriction ; owl:onProperty ex:author ;
-      owl:cardinality "1"^^xsd:nonNegativeInteger ] .
-  ex:MultipleAuthorWork rdfs:subClassOf ex:Painting,
-    [ a owl:Restriction ; owl:onProperty ex:author ;
-      owl:minCardinality "2"^^xsd:nonNegativeInteger ] .
-}
-
-ex:believes a dec:doxasticPredicate .
-ex:suggests a dec:doxasticPredicate .
-ex:EverybodyAgreesThat a dec:sharedWorld .</code></pre>
+ex:Daley ex:suggests ex:NotLeonardo .</code></pre>
             </div>
           </div>
         </div>
