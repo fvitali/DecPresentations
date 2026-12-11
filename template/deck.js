@@ -247,7 +247,7 @@
       if (entry.sequence) item.classList.add('outline-secondary');
       if (entry.titlePage) item.classList.add('outline-title');
       const distance = current < 0 ? visibleEntries.length : Math.abs(i - current);
-      const sizes = [21, 19, 17, 15, 13, 12, 11, 10];
+      const sizes = [18, 16, 14, 12, 10, 8, 6, 4];
       const greys = [0, 49, 80, 110, 135, 157, 177, 190];
       const level = Math.min(distance, sizes.length - 1);
       const grey = greys[level];
