@@ -248,7 +248,7 @@
       if (entry.titlePage) item.classList.add('outline-title');
       const distance = current < 0 ? visibleEntries.length : Math.abs(i - current);
       const sizes = [18, 16, 14, 12, 10, 8, 6, 4];
-      const greys = [0, 49, 80, 110, 135, 157, 177, 190];
+      const greys = [0, 26, 51, 77, 102, 128, 153, 179];
       const level = Math.min(distance, sizes.length - 1);
       const grey = greys[level];
       item.style.setProperty('--outline-size', sizes[level] + 'px');
