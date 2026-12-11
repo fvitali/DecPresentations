@@ -622,7 +622,8 @@ p-diagram > p-row {
   font-size: var(--outline-size, 4px);
   line-height: 1.08;
   font-weight: 400;
-  color: var(--outline-color, #bcbcbc);
+  color: #4d4d4d;
+  opacity: var(--outline-opacity, 0);
   text-align: right;
   overflow-wrap: anywhere;
 }
