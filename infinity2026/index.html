@@ -177,7 +177,7 @@
       .pes-intro .slide-motion > h1 { font-size: 36px; }
       .pes-intro .pes-boxes { position: absolute; top: 125px; bottom: calc(var(--brand-height) + 5px); left: 20px; right: 308px; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 16px; }
       .pes-intro .pes-box { padding: 18px 24px; min-width: 0; gap: 8px; box-sizing: border-box; }
-      .pes-intro .pes-box h2 { margin: 0; font-size: 28px; line-height: 1.15; }
+      .pes-intro .pes-box h3 { margin: 0; color: var(--red); }
       .pes-intro .pes-box p { margin: 0; font-size: 23px; line-height: 1.3; }
       .pes-intro .pes-truths { list-style: none; counter-reset: pes-example; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; }
       .pes-intro .pes-truths li { counter-increment: pes-example; display: grid; grid-template-columns: 2ch minmax(0, 1fr) max-content; align-items: baseline; gap: 10px; font-size: 22px; line-height: 1.25; }
@@ -205,17 +205,17 @@
       <content-page class="pes-intro">
         <h1>where do we come from?</h1>
         <div class="pes-boxes">
-          <section class="card pes-box">
-            <h2>provenance-enhanced statements</h2>
+          <article class="card accent pes-box">
+            <h3>provenance-enhanced statements</h3>
             <p>Statements of the form "According to X, <span class="math">\varphi</span>"</p>
-          </section>
-          <section class="card pes-box">
-            <h2>According to</h2>
+          </article>
+          <article class="card accent pes-box">
+            <h3>According to</h3>
             <p>Many nuances:</p>
             <p>Alice writes <span class="math">\varphi</span>, Bob believes <span class="math">\varphi</span>, Carl discovers <span class="math">\varphi</span>, Dana supposes <span class="math">\varphi</span>, etc.</p>
-          </section>
-          <section class="card pes-box">
-            <h2>Inner and outer truths</h2>
+          </article>
+          <article class="card accent pes-box">
+            <h3>Inner and outer truths</h3>
             <p>Inner and outer statements are logically independent</p>
             <ol class="pes-truths">
               <li><span>According to Giorgio Vasari, Leonardo painted the Mona Lisa</span><strong>TRUE (TRUE)</strong></li>
@@ -223,7 +223,7 @@
               <li><span>According to Giorgio Vasari, Picasso painted the Guernica</span><strong>FALSE (TRUE)</strong></li>
               <li><span>According to Einstein, the Earth was created October 23rd, 4004b.C.</span><strong>FALSE (FALSE)</strong></li>
             </ol>
-          </section>
+          </article>
         </div>
       </content-page>
       <content-page class="salvator-mundi example-slide example-navigation">
