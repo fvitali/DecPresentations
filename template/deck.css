@@ -617,10 +617,10 @@ p-diagram > p-row {
 }
 .slide-outline li {
   position: relative;
-  padding: 5px 0;
+  padding: 2px 0;
   margin: 0;
-  font-size: var(--outline-size, 12px);
-  line-height: 1.18;
+  font-size: var(--outline-size, 10px);
+  line-height: 1.08;
   font-weight: 400;
   color: var(--outline-color, #bcbcbc);
   text-align: right;
