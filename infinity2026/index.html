@@ -241,6 +241,49 @@
       .swj-supplement .supp-row > div { border: 1px solid #a99; border-radius: 10px; padding: 18px; }
       .swj-supplement h3 { font-size: 27px; margin-bottom: 12px; }
 
+
+      /* Application-oriented presentation, with technical details in supplements. */
+      .swj-story .slide-motion { gap: 20px; }
+      .swj-story .swj-body { gap: 24px; }
+      .story-lines { display: flex; flex-direction: column; gap: 0; }
+      .story-lines > div { display: grid; grid-template-columns: 295px minmax(0, 1fr); align-items: baseline; gap: 30px; border-bottom: 1px solid #d5d0ca; padding: 21px 0; }
+      .story-lines > div:last-child { border-bottom: 0; }
+      .story-lines h3 { font-size: 32px; color: var(--red); }
+      .swj-story .story-lines p { font-size: 32px; line-height: 1.25; }
+      .story-lines > div > div { display: flex; flex-direction: column; gap: 8px; }
+      .story-lines > div:has(.story-number) { grid-template-columns: 65px minmax(0,1fr); gap: 22px; }
+      .story-number { font: 500 33px/1.2 var(--display); color: var(--red); }
+      .swj-story .story-question { font: 600 50px/1.13 var(--display); letter-spacing: -.025em; color: #242424; padding-top: 16px; }
+      .story-quote { border-left: 5px solid var(--red); padding: 20px 30px; background: #f7f4ef; }
+      .swj-story .story-quote p { font: 400 44px/1.15 var(--serif); color: #242424; }
+      .story-quote span { display: block; font-size: 22px; color: var(--muted); margin-top: 18px; }
+      .story-object { min-height: 300px; display: flex; flex-direction: column; justify-content: center; padding: 34px; background: #f3efeb; border-left: 4px solid var(--red); gap: 16px; }
+      .story-object-title { font: 600 76px/1 var(--display); letter-spacing: -.05em; }
+      .story-object-meta { font-size: 27px; color: var(--muted); }
+      .story-stack { display: flex; flex-direction: column; gap: 18px; }
+      .story-result { border-left: 4px solid #415d83; padding: 18px 26px; background: #edf2f7; display: flex; flex-direction: column; gap: 10px; }
+      .swj-story .story-result p { font: 500 35px/1.25 var(--display); }
+      .swj-story .swj-link { align-self: flex-start; font-size: 20px; }
+      .swj-tech.secondary-slide { padding: 48px 45px 52px; gap: 14px; }
+      .swj-tech > h1 { font-size: 43px; line-height: 1.07; }
+      .swj-tech .swj-body { gap: 14px; }
+      .swj-tech .swj-grid { gap: 14px; }
+      .swj-tech .swj-card { padding: 13px 15px; gap: 8px; }
+      .swj-tech h3 { font-size: 25px; }
+      .swj-tech p, .swj-tech .swj-card p { font-size: 23px; line-height: 1.23; }
+      .swj-tech .swj-note { font-size: 18px; line-height: 1.2; }
+      .swj-tech .swj-conclusion { font-size: 24px; padding-top: 10px; }
+      .swj-tech .swj-big, .swj-tech .swj-card .swj-big { font-size: 31px; }
+      .swj-tech .swj-math { font-size: 29px; }
+      .swj-tech pre.swj-code { font-size: 18px; padding: 12px; }
+      .swj-tech pre.swj-code.small { font-size: 16px; padding: 10px; }
+      .swj-tech table.swj-table { font-size: 21px; }
+      .swj-tech .swj-table th, .swj-tech .swj-table td { padding: 8px 10px; }
+      .swj-tech .swj-table th { font-size: 18px; }
+      .swj-tech .swj-diagram { max-height: 350px; }
+      .swj-tech .swj-flow .swj-card { min-height: 120px; }
+      .swj-tech .swj-flow { grid-template-columns: 1fr 40px 1fr 40px 1fr; }
+
     </style>
   </head>
   <body>
@@ -448,231 +491,192 @@
           </div>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Summary">
-        <h1>What did these examples have in common?</h1>
+      <content-page class="swj-slide swj-story" toc="Three stories">
+        <h1>Three stories, one problem</h1>
         <div class="swj-body">
-          <div class="swj-grid three"><article class="swj-card "><h3>Salvator Mundi</h3><p class="swj-big">Several authors?</p><p>Rival attributions contain groups of claims that belong together.</p></article><article class="swj-card "><h3>Vermeer</h3><p class="swj-big">Which evidence?</p><p>New evidence changes an accepted account of a painting.</p></article><article class="swj-card "><h3>I cigni di Balaka</h3><p class="swj-big">Which relation?</p><p>Similarities, sources and legal interpretations lead to different conclusions.</p></article></div>
-          <p class="swj-conclusion">A knowledge graph should preserve the arguments, their sources, and the difference between an assertion and an established fact.</p>
+          <div class="story-lines">
+  <div><h3>Salvator Mundi</h3><p>Several plausible accounts of the same object.</p></div>
+  <div><h3>Vermeer</h3><p>An interpretation changes as new evidence becomes available.</p></div>
+  <div><h3>I cigni di Balakà</h3><p>The same evidence can be understood in different ways.</p></div>
+ </div>
+          <p class="story-question">What would it mean for a knowledge graph to understand the difference?</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Data and capta">
-        <h1>Data and capta</h1>
+      <content-page class="swj-slide swj-story" toc="A curator's dilemma">
+        <h1>Imagine building a digital catalogue</h1>
         <div class="swj-body">
-          <div class="swj-grid "><article class="swj-card soft"><h3>Data</h3><span class="swj-kicker">Dare · to give</span><p class="swj-big">Material, dimensions, measurements</p><p>Information treated as stable for the purposes of the dataset.</p></article><article class="swj-card red"><h3>Capta</h3><span class="swj-kicker">Capere · to take</span><p class="swj-big">Authorship, date, style</p><p>Information selected, interpreted or asserted by a cognitive agent.</p></article></div>
-          <p class="swj-conclusion">The difference is rarely absolute. In a scholarly dataset, provenance can be part of the very reason why a statement is present.</p>
-          <p class="swj-note">Checkland &amp; Holwell; Johanna Drucker; Lisa Gitelman, “Raw Data” Is an Oxymoron.</p>
+          <div class="swj-grid wide"><div class="story-object"><span class="swj-kicker">Salvator Mundi</span><div class="story-object-title">Creator?</div><div class="story-object-meta">A painting · several attributions · many sources</div></div><div class="story-stack"><article class="swj-card "><h3>One accepted author</h3><p>Easy to search, but other scholarly accounts may disappear.</p></article><article class="swj-card red"><h3>A list of every proposed author</h3><p>Inclusive, but a reader may mistake alternatives for joint authorship.</p></article></div></div>
+          <p class="swj-conclusion">A catalogue should be able to report the debate as well as the position it currently endorses.</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="The semantic gap">
-        <h1>The semantics of “according to”</h1>
+      <content-page class="swj-slide swj-story" toc="Data and capta">
+        <h1>The things we measure, the things we interpret</h1>
         <div class="swj-body">
-          <div class="swj-grid "><article class="swj-card "><h3>What RDF already offers</h3><p>Named graphs, reification and quoted triples can preserve attributed statements.</p><p>PROV-O identifies the responsible agent and the source.</p></article><article class="swj-card red"><h3>What remains to be specified</h3><p>Does the attributed content contribute to factuality?</p><p>Which claims may be reasoned over together? Which inferences may cross the attribution boundary?</p></article></div>
-          <p class="swj-conclusion">A quotation, a belief, a discovery and a conjecture can use the same representation mechanism but deserve different inferential behaviour.</p>
+          <div class="swj-grid "><article class="swj-card soft"><h3>Data</h3><p class="swj-big">Dimensions, material, location</p><p>For the catalogue, these may be relatively stable descriptions.</p></article><article class="swj-card red"><h3>Capta</h3><p class="swj-big">Authorship, date, style</p><p>These often depend on evidence, interpretation and scholarly judgement.</p></article></div>
+          <p>Even measurements depend on how they are made and recorded. But the role of provenance becomes particularly visible when the information is contested.</p>
+          <p class="swj-note">The data / capta distinction: Checkland &amp; Holwell; Johanna Drucker.</p>
+        </div>
+      </content-page>
+      <content-page class="swj-slide swj-story" toc="The missing distinction">
+        <h1>We already know who said what</h1>
+        <div class="swj-body">
+          <div class="story-quote"><p>According to Martin Kemp, the Salvator Mundi was painted by Leonardo da Vinci.</p><span>A provenance-enhanced statement</span></div>
+          <div class="story-lines"><div><span class="story-number">01</span><p>Did Kemp actually make that attribution?</p></div><div><span class="story-number">02</span><p>Is the attribution accepted by the catalogue?</p></div><div><span class="story-number">03</span><p>What else follows from Kemp's account?</p></div></div>
+          <p class="swj-conclusion">These questions have different answers, even when they concern exactly the same statement.</p>
         </div>
       </content-page>
       <title-page>
         <h1>DEC</h1>
-        <p class="lead">Doxastic · Epistemic · Conjectural</p>
+        <p class="lead">A framework for knowledge, beliefs and hypotheses</p>
       </title-page>
-      <content-page class="swj-slide" toc="Cognitive modal logics">
-        <h1>Cognitive Modal Logics</h1>
+      <content-page class="swj-slide swj-story" toc="Three kinds of commitment">
+        <h1>Three ways of saying “according to”</h1>
         <div class="swj-body">
-          <p class="swj-big">What does an agent take to be true?</p>
-          <div class="swj-grid three"><article class="swj-card "><h3>Doxastic</h3><p class="swj-math"><span class="math">B_i\varphi</span></p><p><strong>I believe</strong> that φ.</p><p>Coherent beliefs can diverge from reality.</p></article><article class="swj-card blue"><h3>Epistemic</h3><p class="swj-math"><span class="math">K_i\varphi</span></p><p><strong>I know</strong> that φ.</p><p>Knowledge is factive.</p></article><article class="swj-card red"><h3>Conjectural</h3><p class="swj-math"><span class="math">C_i\varphi</span></p><p><strong>I conjecture</strong> that φ.</p><p>Established facts plus compatible hypotheses.</p></article></div>
-          <a class="swj-link secondary" href="#modal-logic-details">Mathematical background: axioms, inclusion and settlement</a>
+          <div class="story-lines">
+ <div><h3>D · Belief</h3><p>A scholar maintains an interpretation. We can examine it on its own terms.</p></div>
+ <div><h3>E · Knowledge</h3><p>A finding is accepted as established by the dataset. Its consequences become available as facts.</p></div>
+ <div><h3>C · Conjecture</h3><p>A researcher explores a possible explanation, keeping the established facts and adding compatible assumptions.</p></div>
+ </div>
+          <p class="swj-note">Doxastic, epistemic and conjectural worlds. DEC records the stance; scholarly judgement determines which stance is warranted.</p>
+          <a class="swj-link secondary" href="#modal-logic-details">Mathematical background</a>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Cognitive worlds">
-        <h1>Cognitive Worlds</h1>
+      <content-page class="swj-slide swj-story" toc="Keep theories together">
+        <h1>A theory is more than a list of statements</h1>
         <div class="swj-body">
-          <p>A cognitive world is a collection of determinations associated with a common provenance and cognitive stance. Unassigned statements remain undetermined.</p>
-          <svg class="swj-diagram" viewBox="0 0 1160 350" role="img" aria-label="Doxastic world may overlap reality; epistemic world is a subset of reality; conjectural world contains reality"><rect class="outline" x="12" y="12" width="360" height="320" rx="12"/><rect class="outline" x="400" y="12" width="360" height="320" rx="12"/><rect class="outline" x="788" y="12" width="360" height="320" rx="12"/><text x="192" y="51" class="strong">Doxastic</text><text x="580" y="51" class="strong">Epistemic</text><text x="968" y="51" class="strong">Conjectural</text><ellipse class="fact" cx="148" cy="170" rx="94" ry="76"/><ellipse class="claim" cx="243" cy="170" rx="97" ry="76" fill-opacity=".72"/><text x="114" y="178">r</text><text x="268" y="178">w</text><ellipse class="fact" cx="580" cy="170" rx="142" ry="94"/><ellipse class="claim" cx="580" cy="170" rx="71" ry="50"/><text x="479" y="177">r</text><text x="580" y="178">w</text><ellipse class="claim" cx="968" cy="170" rx="142" ry="94"/><ellipse class="fact" cx="968" cy="170" rx="71" ry="50"/><text x="1067" y="177">w</text><text x="968" y="178">r</text><text x="192" y="302" class="small">No inclusion required</text><text x="580" y="302" class="small">w ⊆ r</text><text x="968" y="302" class="small">r ⊆ w</text></svg>
-          <p class="swj-note">r is the consistent factual core of the dataset. The three cognitive classes are not disjoint; rational worlds must also satisfy internal consistency.</p>
+          <svg class="swj-diagram" viewBox="0 0 1160 360" role="img" aria-label="Separate scholarly accounts of the painting, each preserving its authors and whether it is sole or joint authorship"><rect class="outline" x="350" y="5" width="460" height="69" rx="14"/><text x="580" y="48" class="strong">Salvator Mundi</text><path class="edge-muted" d="M580 74 V114 H192 V145 M580 114 V145 M580 114 H968 V145"/><rect class="fact" x="10" y="145" width="364" height="164" rx="14"/><text x="192" y="180" class="strong">Account A</text><text x="192" y="225">Leonardo</text><text x="192" y="268" class="small">Sole authorship</text><rect class="claim" x="398" y="145" width="364" height="164" rx="14"/><text x="580" y="180" class="strong">Account B</text><text x="580" y="223">Leonardo + Boltraffio</text><text x="580" y="268" class="small">Joint authorship</text><rect class="claim" x="786" y="145" width="364" height="164" rx="14"/><text x="968" y="180" class="strong">Account C</text><text x="968" y="225">Luini</text><text x="968" y="268" class="small">Sole authorship</text><text x="580" y="346" class="small">Each account retains its own provenance and internal structure.</text></svg>
+          <p>DEC calls each coherent account a <strong>cognitive world</strong>. Several people can endorse the same world, and each world may contain several statements.</p>
+          <p class="swj-note">The paper's complete example contains eight attribution graphs.</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Locality and permeation">
-        <h1>Modal axioms and cognitive worlds</h1>
+      <content-page class="swj-slide swj-story" toc="What a graph can answer">
+        <h1>Ask the catalogue three different questions</h1>
         <div class="swj-body">
-          <div class="swj-grid "><article class="swj-card "><h3>K · Locality</h3><p>Apply inference within the world of the premises.</p><p class="swj-math"><span class="math">\Box(p\to q)\to(\Box p\to\Box q)</span></p></article><article class="swj-card "><h3>D · Rationality</h3><p>A coherent world cannot maintain incompatible determinations.</p><p class="swj-math"><span class="math">\Box p\to\neg\Box\neg p</span></p></article><article class="swj-card blue"><h3>T · Factivity</h3><p>Epistemic content permeates into reality.</p><p class="swj-math"><span class="math">\Box p\to p</span></p></article><article class="swj-card red"><h3>C · Established facts</h3><p>Determinations in reality permeate into a conjecture.</p><p class="swj-math"><span class="math">p\to\Box p</span></p></article></div>
-          <p class="swj-note">In the conjectural setting, C concerns established determinations; undetermined statements remain available for hypotheses.</p>
+          <div class="story-lines">
+ <div><span class="story-number">01</span><div><h3>Who has attributed the painting to Leonardo?</h3><p>Retrieve the scholars and the accounts that name him, including joint attributions.</p></div></div>
+ <div><span class="story-number">02</span><div><h3>Who is the accepted author?</h3><p>Initially, the dataset in our example has no answer.</p></div></div>
+ <div><span class="story-number">03</span><div><h3>Which accounts are incompatible?</h3><p>Distinguish competing theories from compatible claims.</p></div></div>
+ </div>
+          <a class="swj-link secondary" href="#rdf-details">RDF representation and SPARQL query</a>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Permeation in practice">
-        <h1>A small zoological universe</h1>
+      <content-page class="swj-slide swj-story" toc="Reason within an account">
+        <h1>What follows if we take a scholar's account seriously?</h1>
         <div class="swj-body">
-          <svg class="swj-diagram" viewBox="0 0 1160 440" role="img" aria-label="Shared statements reach all reasoning worlds; knowledge reaches reality and reality enters the conjecture. Bruce's belief stays local."><defs><marker id="swj-zoo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9c2020"/></marker><marker id="swj-zoo-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#777"/></marker></defs><rect class="outline" x="200" y="5" width="760" height="72" rx="12"/><text x="580" y="33" class="strong">Shared world</text><text x="580" y="61" class="small">Moby Dick is a whale · Toothless is a dragon</text><path class="edge-muted" d="M320 77 V118 H174 V151" marker-end="url(#swj-zoo-muted)"/><path class="edge-muted" d="M580 77 V151" marker-end="url(#swj-zoo-muted)"/><path class="edge-muted" d="M840 77 V118 H986 V151" marker-end="url(#swj-zoo-muted)"/><rect class="claim" x="4" y="151" width="340" height="135" rx="12"/><text x="174" y="185" class="strong">Bruce believes</text><text x="174" y="221">Whales are fish</text><text x="174" y="261" class="small">Moby Dick is a fish</text><rect class="fact" x="410" y="151" width="340" height="135" rx="12"/><text x="580" y="185" class="strong">Aristotle discovers</text><text x="580" y="221">Whales are mammals</text><text x="580" y="261" class="small">Moby Dick is a mammal</text><rect class="claim" x="816" y="151" width="340" height="135" rx="12"/><text x="986" y="185" class="strong">Catherine conjectures</text><text x="986" y="221">Dragons are reptiles</text><text x="986" y="261" class="small">Toothless is a reptile</text><rect class="fact" x="410" y="346" width="340" height="90" rx="12"/><text x="580" y="379" class="strong">Reality</text><text x="580" y="413" class="small">Moby Dick is a mammal</text><path class="edge" d="M580 286 V344" marker-end="url(#swj-zoo-arrow)"/><path class="edge" d="M750 391 H986 V288" marker-end="url(#swj-zoo-arrow)"/><text x="604" y="322" class="label">T</text><text x="873" y="380" class="label">C</text></svg>
-          <p class="swj-conclusion">Consequences are derived locally. Epistemic content contributes to factuality; a conjecture uses facts without asserting its hypotheses as facts.</p>
+          <div class="swj-grid "><article class="swj-card soft"><h3>Shared background</h3><p class="swj-big">The work is a painting.</p><p>The named artists are distinct individuals.</p></article><article class="swj-card blue"><h3>One scholar's account</h3><p class="swj-big">Leonardo alone painted it.</p><p>The account specifies exactly one author.</p></article></div>
+          <div class="story-result"><span class="swj-kicker">Consequence within that account</span><p>Boltraffio cannot also be its author.</p></div>
+          <p class="swj-note">This conclusion belongs to that account unless the dataset has endorsed it. DEC uses ordinary reasoning inside the relevant world.</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Other cognitive worlds">
-        <h1>Other forms of cognitive commitment</h1>
+      <content-page class="swj-slide swj-story" toc="Compare accounts">
+        <h1>When do two scholars actually disagree?</h1>
         <div class="swj-body">
-          <div class="swj-grid "><article class="swj-card "><h3>Verbatim</h3><p>Preserve the exact content of a source; neither local inference nor permeation.</p></article><article class="swj-card "><h3>Shared</h3><p>Background ontology and facts adopted in every non-verbatim world.</p></article><article class="swj-card red"><h3>Delusional</h3><p>A world contradicts the established factual core. This is a technical, dataset-relative classification.</p></article><article class="swj-card "><h3>Personal opinion</h3><p>Preferences and evaluations outside the factual commitments of the dataset.</p></article></div>
-          <p class="swj-note">The first two are operational world types. Delusional status can be inferred; personal opinions are a conceptual distinction in the framework.</p>
+          <div class="swj-grid "><article class="swj-card blue"><h3>Account A</h3><p class="swj-big">Leonardo alone</p></article><article class="swj-card red"><h3>Account B</h3><p class="swj-big">Leonardo and Boltraffio</p></article></div>
+          <div class="story-result"><span class="swj-kicker">A conflict the graph can detect</span><p>Both accounts cannot hold together if authorship is exclusive in A and the two artists are distinct.</p></div>
+          <p>A curator can identify precisely which interpretations are incompatible, while preserving them both.</p>
+          <p class="swj-note">Different values are not automatically contradictions. The result depends on the modelling assumptions and the available reasoner.</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Governing predicates">
-        <h1>From cognitive stance to RDF vocabulary</h1>
+      <content-page class="swj-slide swj-story" toc="Explore a hypothesis">
+        <h1>What if the hidden figure was part of Vermeer's composition?</h1>
         <div class="swj-body">
-          <div class="swj-flow"><article class="swj-card "><h3>Kemp</h3><p class="swj-note">Agent</p></article><div class="swj-arrow">→</div><article class="swj-card red"><h3>believes</h3><p class="swj-note">Governing predicate</p></article><div class="swj-arrow">→</div><article class="swj-card "><h3>Only Leonardo</h3><p class="swj-note">Cognitive world</p></article></div>
-          <pre class="swj-code">:Kemp :believes :OnlyLeonardo .
-:believes a dec:doxasticPredicate .</pre>
-          <p>A declaration gives the predicate its cognitive interpretation. Alternatively, a world can be typed directly, for example <code>dec:doxasticWorld</code>.</p>
-          <p class="swj-note">The domain vocabulary remains the dataset author's choice. DEC also recognises reverse governing predicates, such as a specialised attribution relation.</p>
+          <div class="swj-grid "><article class="swj-card soft"><h3>What we have</h3><p>An X-ray reveals a hidden figure.</p><p>The visible surface differs from the earlier composition.</p></article><article class="swj-card red"><h3>A hypothetical account</h3><p>Assume Cupid was part of the original composition.</p><p>Explore what that would imply for the painting's iconography.</p></article></div>
+          <p class="swj-conclusion">A conjectural world lets a researcher explore the consequences of a hypothesis alongside established information, without promoting the hypothesis to fact.</p>
+          <p class="swj-note">An illustrative reconstruction of a research question, not a reconstruction of every historical stage of the restoration.</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Three RDF syntaxes">
-        <h1>Three syntaxes, the same cognitive semantics</h1>
+      <content-page class="swj-slide swj-story" toc="When evidence changes">
+        <h1>When a finding becomes established</h1>
         <div class="swj-body">
-          <div class="swj-grid three"><article class="swj-card "><h3>Named graph</h3><pre class="swj-code small">GRAPH :g {
-  :mobyDick a :Whale .
-}
-:Alice :believes :g .</pre><p>A named aggregate of claims.</p></article><article class="swj-card "><h3>Quoted triple</h3><pre class="swj-code small">:Alice :believes
-  &lt;&lt; :mobyDick
-       a :Whale &gt;&gt; .</pre><p>A claim referred to directly.</p></article><article class="swj-card "><h3>Reification</h3><pre class="swj-code small">:s rdf:subject :mobyDick ;
-   rdf:predicate rdf:type ;
-   rdf:object :Whale .
-:Alice :believes :s .</pre><p>A resource describing a claim.</p></article></div>
-          <p class="swj-conclusion">Without an explicit world identifier, DEC groups statements sharing the governing actor and predicate. Their epistemic behaviour is independent of the RDF syntax.</p>
+          <div class="swj-flow"><article class="swj-card "><h3>Earlier catalogue</h3><p>Description and interpretation before restoration.</p></article><div class="swj-arrow">→</div><article class="swj-card red"><h3>New evidence</h3><p>Technical examination and restoration.</p></article><div class="swj-arrow">→</div><article class="swj-card blue"><h3>Revised catalogue</h3><p>A newly accepted description and its implications.</p></article></div>
+          <p class="swj-conclusion">The new account can become part of the catalogue's factual core. The earlier account, its author and its date remain available for the history of the interpretation.</p>
+          <p class="swj-note">DEC calls the promotion of an established determination settlement. Recording dates and justification requires the relevant provenance metadata.</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="RDF semantics">
-        <h1>Which graph must be true?</h1>
+      <content-page class="swj-slide swj-story" toc="An explicit endorsement">
+        <h1>Return to Salvator Mundi</h1>
         <div class="swj-body">
-          <div class="swj-grid wide"><article class="swj-card blue"><h3>Reality graph</h3><p class="swj-math"><span class="math">r=\bigcup_{\tau(w)=\mathrm{Epistemic}}\gamma(w)</span></p><p>Only epistemic content contributes to RDF truth conditions.</p></article><article class="swj-card "><h3>Other cognitive worlds</h3><p>They can be incompatible with one another or with reality.</p><p>They remain available for local reasoning and comparison.</p></article></div>
-          <p class="swj-math"><span class="math">(\forall g,\ J\models_{\mathrm{DEC}}g)\ \Longleftrightarrow\ I\models_{\mathrm{RDF}}r</span></p>
-          <p class="swj-conclusion">DEC adds a semantics for the organisation of graphs. The RDF interpretation of individual terms and triples is unchanged.</p>
+          <p>Imagine a catalogue curator decides to endorse the account of Leonardo as sole author.</p>
+          <svg class="swj-diagram" viewBox="0 0 1160 340" role="img" aria-label="The curator endorses one of three accounts; that account contributes to accepted authorship, and the other accounts remain recorded."><defs><marker id="story-endorse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9c2020"/></marker></defs><rect class="fact" x="12" y="12" width="350" height="95" rx="14"/><text x="187" y="49" class="strong">Leonardo alone</text><text x="187" y="80" class="small">Account A</text><rect class="claim" x="405" y="12" width="350" height="95" rx="14"/><text x="580" y="49" class="strong">Joint authorship</text><text x="580" y="80" class="small">Account B</text><rect class="claim" x="798" y="12" width="350" height="95" rx="14"/><text x="973" y="49" class="strong">Luini alone</text><text x="973" y="80" class="small">Account C</text><path class="edge" d="M187 107 V197" marker-end="url(#story-endorse)"/><text x="305" y="153" class="label">Endorsed</text><rect class="fact" x="12" y="198" width="350" height="110" rx="14"/><text x="187" y="239" class="strong">Accepted author</text><text x="187" y="280">Leonardo</text><rect class="outline" x="405" y="198" width="743" height="110" rx="14"/><text x="776" y="239" class="strong">Other accounts remain in the catalogue</text><text x="776" y="280" class="small">Available for research and comparison</text></svg>
+          <p class="swj-conclusion">DEC makes the curator's choice explicit. The endorsement changes what the dataset treats as fact without erasing the controversy.</p>
+          <p class="swj-note">Hypothetical endorsement, not a judgement on the actual attribution.</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="The Superman paradox">
-        <h1>Identity and the Superman paradox</h1>
+      <content-page class="swj-slide swj-story" toc="Limits of a conclusion">
+        <h1>A disagreement with established knowledge</h1>
         <div class="swj-body">
-          <div class="swj-grid "><article class="swj-card blue"><h3>Reality</h3><p class="swj-big">Superman = Clark Kent</p><pre class="swj-code small">:Superman owl:sameAs :ClarkKent .</pre></article><article class="swj-card red"><h3>Lois Lane's beliefs</h3><p class="swj-big">Superman can fly</p><pre class="swj-code small">:Lois :believes
-  &lt;&lt; :Superman :can :fly &gt;&gt; .</pre></article></div>
-          <p class="swj-big swj-center">Does Lois believe that Clark Kent can fly?</p>
-          <p class="swj-conclusion">Identity substitution remains available within a world. An identity asserted only in reality does not automatically enter a doxastic world.</p>
-          <p class="swj-note">The same issue arises with RDFS subclass inference. Which premises are available locally?</p>
+          <div class="swj-grid "><article class="swj-card "><h3>A disputed view</h3><p>A rival interpretation may be coherent on its own terms, even though it conflicts with another.</p></article><article class="swj-card red"><h3>A rejected view</h3><p>Once the dataset establishes an incompatible fact, a previously plausible world may conflict with the factual core.</p></article></div>
+          <p>These are useful distinctions for an archive: a controversy still open, an account superseded by later evidence, or a preference for which no factual test is appropriate.</p>
+          <p class="swj-note">DEC uses “delusional” as a technical label for a world inconsistent with a consistent factual core. It does not diagnose the agent or establish the absolute truth of the dataset.</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Detecting disagreements">
-        <h1>Disagreement as a logical consequence</h1>
+      <content-page class="swj-slide swj-story" toc="Beyond cultural heritage">
+        <h1>The same ideas apply outside a museum</h1>
         <div class="swj-body">
-          <div class="swj-grid three"><article class="swj-card "><h3>World A</h3><p>Leonardo alone painted the work.</p></article><article class="swj-card "><h3>World B</h3><p>Luini and Leonardo painted it together.</p></article><article class="swj-card blue"><h3>Shared ontology</h3><p>Sole authorship: exactly one artist. Multiple authorship: at least two.</p></article></div>
-          <p class="swj-math"><span class="math">w_A\cup w_B\quad\text{is inconsistent}</span></p>
-          <p class="swj-conclusion">DEC can discover a disagreement using the underlying entailment regime. Two different RDF values alone need not constitute a contradiction under the open-world assumption.</p>
-          <p class="swj-note">A conflict with a consistent reality graph instead warrants the technical classification “delusional”.</p>
+          <div class="story-lines">
+ <div><h3>Historical research</h3><p>Keep rival accounts of an event and the evidence supporting each; follow changes in interpretation.</p></div>
+ <div><h3>Scientific research</h3><p>Explore the consequences of competing hypotheses against an agreed body of observations.</p></div>
+ <div><h3>Legal knowledge</h3><p>Separate the parties' allegations, the accepted findings and alternative reconstructions. Compare their consequences without treating them all as established.</p></div>
+ </div>
+          <p class="swj-note">These are prospective application patterns. The journal evaluates the prototype on cultural-heritage data, not these other domains.</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Salvator Mundi revisited">
-        <h1>Salvator Mundi: the structure of the controversy</h1>
+      <content-page class="swj-slide swj-story" toc="What remains human">
+        <h1>What DEC does, and what it leaves to us</h1>
         <div class="swj-body">
-          <p>Separate claims about an individual artist from the attribution worlds that their sources actually support.</p>
-          <div class="swj-grid three"><article class="swj-card "><h3>Sole author</h3><p>Leonardo</p><p>Luini</p><p>Boltraffio</p></article><article class="swj-card "><h3>Joint attribution</h3><p>Boltraffio + Leonardo</p><p>Luini + Leonardo</p><p>Boltraffio + Salaì</p><p>Other joint account</p></article><article class="swj-card "><h3>Exclusion</h3><p>Artist other than Leonardo</p><p class="swj-note">An unnamed artist distinct from Leonardo.</p></article></div>
-          <p class="swj-conclusion">Eight attribution graphs in the worked example; one shared ontology; multiple sources may refer to the same graph. Initially no authorship is endorsed in reality.</p>
+          <div class="swj-grid "><article class="swj-card blue"><h3>What DEC can do</h3><p>Keep accounts separate.</p><p>Derive consequences and identify logical conflicts.</p><p>Propagate explicit endorsements.</p></article><article class="swj-card "><h3>What scholars still decide</h3><p>Which evidence is reliable.</p><p>Whether two descriptions concern the same thing.</p><p>When an interpretation deserves acceptance.</p></article></div>
+          <p class="swj-conclusion">The point is to make the reasoning behind an account visible and usable in a knowledge graph.</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Settlement and endorsement">
-        <h1>What changes when the curator endorses a view?</h1>
+      <content-page class="swj-slide swj-story" toc="Using today's knowledge graphs">
+        <h1>Can we use the infrastructure we already have?</h1>
         <div class="swj-body">
-          <div class="swj-grid "><article class="swj-card "><h3>Authorship remains open</h3><span class="swj-kicker">Before</span><p>Several doxastic attribution worlds.</p><p>No authorship triple in reality.</p></article><article class="swj-card blue"><h3>Leonardo alone is accepted</h3><span class="swj-kicker">After an illustrative endorsement</span><p>The original sources and alternatives remain in the dataset.</p><p>The endorsed content permeates into reality.</p></article></div>
-          <pre class="swj-code">:datasetOwner :chooses :OnlyLeonardo .
-:chooses a dec:epistemicPredicate .</pre>
-          <p class="swj-conclusion">Two additional triples, without duplicating the attribution. The scholarly justification remains external to DEC.</p>
-          <p class="swj-note">A hypothetical curatorial choice, not a resolution of the actual art-historical dispute.</p>
+          <div class="story-lines">
+ <div><h3>Wikidata</h3><p>Retain its sources and qualifiers, and make the boundaries between rival accounts explicit.</p></div>
+ <div><h3>CIDOC CRM / CRMinf</h3><p>Retain the rich description of attribution and argumentation, and express what acceptance means for reasoning.</p></div>
+ <div><h3>eSPARQL</h3><p>Retain the ability to ask about beliefs, and distinguish further kinds of cognitive commitment.</p></div>
+ </div>
+          <p class="swj-conclusion">DEC builds on existing RDF representations and reasoning technologies.</p>
+          <a class="swj-link secondary" href="#rdf-details">Technical comparison and representation details</a>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Querying a controversy">
-        <h1>One query, two levels of commitment</h1>
+      <content-page class="swj-slide swj-story" toc="Does it work?">
+        <h1>From a conceptual framework to a working reasoner</h1>
         <div class="swj-body">
-          <div class="swj-grid wide"><pre class="swj-code small">SELECT ?scholar ?author ?commitment
-WHERE {
-  {
-    ?scholar ?selects ?world .
-    ?world a ?commitment .
-    GRAPH ?world {
-      :SalvatorMundi :author ?author .
-    }
-  } UNION {
-    :SalvatorMundi :author ?author .
-  }
-}</pre><article class="swj-card "><h3>Before</h3><p>Attributions by scholars and their cognitive types.</p><h3>After</h3><p>The same attributions, plus an accepted author returned by the factual branch.</p><p class="swj-note">A second, incompatible epistemic endorsement would violate the requirement of consistent reality.</p></article></div>
-          <p class="swj-conclusion">The controversy and the dataset's current commitment can be queried with ordinary SPARQL.</p>
+          <div class="swj-grid "><article class="swj-card soft"><h3>Real data</h3><p class="swj-big">388 paintings</p><p>Largest Wikidata-derived dataset: about 10,000 nominal triples.</p></article><article class="swj-card blue"><h3>Known outcomes</h3><p class="swj-big">80 test cases</p><p>Check whether expected consequences and conflicts are found.</p></article></div>
+          <div class="story-result"><span class="swj-kicker">DEC 1.0, experimental results</span><p>80/80 with RDFS and OWL Micro; 78/80 with OWL Mini and 76/80 with OWL Full.</p></div>
+          <p class="swj-note">Largest sliced dataset, full checking configuration. No unexpected positive outcomes were reported in these tests.</p>
+          <a class="swj-link secondary" href="#evaluation-details">Experimental setup, reasoner architecture and detailed measurements</a>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Existing models">
-        <h1>How does DEC relate to existing models?</h1>
+      <content-page class="swj-slide swj-story" toc="Scaling up">
+        <h1>Finding the relevant controversies</h1>
         <div class="swj-body">
-          <table class="swj-table"><thead><tr><th>Model</th><th>What it represents particularly well</th><th>What DEC adds</th></tr></thead><tbody><tr><td><strong>Wikidata</strong></td><td>Statement-level sources, qualifiers and ranks.</td><td>Explicit grouping of compatible claims into rival hypotheses.</td></tr><tr><td><strong>CIDOC CRM / CRMinf</strong></td><td>Attribution acts, propositions, beliefs and their justification.</td><td>Dataset-level factual commitment and controlled permeation; ordinary OWL checks.</td></tr><tr><td><strong>eSPARQL</strong></td><td>Queries over agent beliefs, including explicit negative beliefs.</td><td>Differentiated cognitive stances and inference from epistemic endorsement.</td></tr></tbody></table>
-          <p class="swj-conclusion">DEC can complement these representations by associating existing provenance vocabulary and proposition sets with cognitive semantics.</p>
+          <div class="swj-grid "><article class="swj-card "><h3>Every world against every world</h3><p class="swj-big">275 seconds</p><p>OWL Micro, naïve full checking on the largest dataset.</p></article><article class="swj-card blue"><h3>Compare related worlds</h3><p class="swj-big">7.7 seconds</p><p>The same nominal dataset, partitioned into relevant components.</p></article></div>
+          <p>A graph containing many independent paintings should not need to compare every account of one painting with every account of all the others.</p>
+          <p class="swj-note">Measured DEC 1.0 times; slices prepared by hand, preparation time excluded. More expressive reasoning remains more costly.</p>
+          <a class="swj-link secondary" href="#evaluation-details">Detailed performance results</a>
         </div>
       </content-page>
-      <title-page>
-        <h1>The DEC reasoner</h1>
-        <p class="lead">Implementation and experimental evaluation</p>
-      </title-page>
-      <content-page class="swj-slide" toc="Reasoner architecture">
-        <h1>Reasoning over a dataset of worlds</h1>
+      <content-page class="swj-slide swj-story" toc="The next question">
+        <h1>And what if scholars talk about one another?</h1>
         <div class="swj-body">
-          <div class="swj-flow"><article class="swj-card "><h3>RDF dataset</h3><p>Graphs, reification, quoted triples</p></article><div class="swj-arrow">→</div><article class="swj-card red"><h3>DEC layer</h3><p>World recognition, typing, permeation</p></article><div class="swj-arrow">→</div><article class="swj-card blue"><h3>Base reasoner</h3><p>Local RDFS or OWL inference</p></article></div>
-          <div class="swj-grid "><article class="swj-card soft"><h3>Conflict checks (optional)</h3><p><code>dec:checkInconsistencies</code> and <code>dec:closedFor</code></p></article><article class="swj-card soft"><h3>Query answering</h3><p>World content, <code>dec:reality</code>, disagreement and delusional-world annotations.</p></article></div>
-          <p class="swj-note">DEC 1.0, Apache Jena / Fuseki. <a class="swj-link" href="https://w3id.org/conjectures/dec" target="_blank" rel="noopener">Interactive demonstrator</a></p>
+          <div class="story-quote"><p>Alice suspects that Bruce believes that the painting was made by Leonardo.</p><span>An attribution about another attribution</span></div>
+          <p>A historian may report a scholar's interpretation, contest another scholar's report, or endorse only a part of it.</p>
+          <p class="story-question">Which conclusions can travel through those layers of provenance?</p>
+          <p class="swj-note">Nested cognitive worlds, more general relationships between theories and the evolution of knowledge are the next research directions identified in the paper.</p>
         </div>
       </content-page>
-      <content-page class="swj-slide" toc="Experimental setup">
-        <h1>Can this work on real cultural-heritage data?</h1>
+      <content-page class="swj-slide swj-story" toc="Conclusion">
+        <h1>A knowledge graph that remembers the debate</h1>
         <div class="swj-body">
-          <div class="swj-grid wide"><article class="swj-card "><h3>Wikidata paintings, 1400–1599</h3><table class="swj-table"><thead><tr><th>Nominal triples</th><th class="num">Paintings</th><th class="num">Disputed</th></tr></thead><tbody><tr><td>2,500</td><td class="num">63</td><td class="num">7</td></tr><tr><td>5,000</td><td class="num">159</td><td class="num">17</td></tr><tr><td>10,000</td><td class="num">388</td><td class="num">40</td></tr></tbody></table><p class="swj-note">Synthetic additions: 20, 40 and 80 tests; six additional identity situations as background controls.</p></article><article class="swj-card blue"><h3>Four kinds of expected outcome</h3><p>T1 · Local / permeated inference</p><p>T2 · Closure disagreement</p><p>T3 · OWL disagreement</p><p>T4 · Delusional worlds</p><p class="swj-note">Expected outcomes specified before the trials, by entailment regime.</p></article></div>
-          <p class="swj-note">Jena 4.8.0 · RDFS, OWL Micro, Mini and Full · 14 cores, 24 GB RAM. Augmented datasets: 2,840 / 5,722 / 11,457 triples.</p>
-        </div>
-      </content-page>
-      <content-page class="swj-slide" toc="The expensive operation">
-        <h1>Where does the computational cost arise?</h1>
-        <div class="swj-body">
-          <div class="swj-grid three"><article class="swj-card "><h3>A · Inference</h3><p>World recognition, permeation and local entailment.</p></article><article class="swj-card "><h3>B · A + Closure</h3><p>Disagreements based on declared closed predicates.</p></article><article class="swj-card red"><h3>C · B + OWL checks</h3><p>Consistency of pairs of worlds.</p></article></div>
-          <p class="swj-math"><span class="math">\frac{n(n-1)}{2}</span></p>
-          <table class="swj-table"><thead><tr><th>10,000 nominal triples · seconds</th><th class="num">A</th><th class="num">B</th><th class="num">C</th></tr></thead><tbody><tr><td>RDFS</td><td class="num">1.8</td><td class="num">5.6</td><td class="num">8.7</td></tr><tr><td>OWL Micro</td><td class="num">2.8</td><td class="num">8.4</td><td class="num">275</td></tr><tr><td>OWL Mini</td><td class="num">74.6</td><td class="num">&gt;120</td><td class="num">&gt;600</td></tr><tr><td>OWL Full</td><td class="num">&gt;120</td><td class="num">&gt;120</td><td class="num">&gt;600</td></tr></tbody></table>
-          <p class="swj-note">Number of pairwise checks in the naïve procedure: n(n−1)/2. DEC 1.0 as published; wall-clock seconds; > indicates a timeout.</p>
-        </div>
-      </content-page>
-      <content-page class="swj-slide" toc="Slicing the dataset">
-        <h1>Compare only the relevant worlds</h1>
-        <div class="swj-body">
-          <svg class="swj-diagram" viewBox="0 0 1160 320" role="img" aria-label="All-pairs checks versus checks restricted to independent components"><text x="260" y="35" class="strong">Whole dataset</text><text x="900" y="35" class="strong">Sliced dataset</text><g stroke="#aaa" stroke-width="2"><line x1="100" y1="100" x2="250" y2="80"/><line x1="100" y1="100" x2="400" y2="100"/><line x1="100" y1="100" x2="105" y2="225"/><line x1="100" y1="100" x2="250" y2="255"/><line x1="100" y1="100" x2="395" y2="225"/><line x1="250" y1="80" x2="400" y2="100"/><line x1="250" y1="80" x2="105" y2="225"/><line x1="250" y1="80" x2="250" y2="255"/><line x1="250" y1="80" x2="395" y2="225"/><line x1="400" y1="100" x2="105" y2="225"/><line x1="400" y1="100" x2="250" y2="255"/><line x1="400" y1="100" x2="395" y2="225"/><line x1="105" y1="225" x2="250" y2="255"/><line x1="105" y1="225" x2="395" y2="225"/><line x1="250" y1="255" x2="395" y2="225"/></g><circle class="claim" cx="100" cy="100" r="27"/><circle class="claim" cx="250" cy="80" r="27"/><circle class="claim" cx="400" cy="100" r="27"/><circle class="claim" cx="105" cy="225" r="27"/><circle class="claim" cx="250" cy="255" r="27"/><circle class="claim" cx="395" cy="225" r="27"/><text x="570" y="178" style="font-size:54px;fill:#9c2020">→</text><rect class="outline" x="670" y="63" width="226" height="220" rx="12"/><rect class="outline" x="921" y="63" width="226" height="220" rx="12"/><g stroke="#777" stroke-width="3"><path d="M724 110 L848 110 L786 233 Z" fill="none"/><path d="M975 110 L1099 110 L1037 233 Z" fill="none"/></g><circle class="fact" cx="724" cy="110" r="27"/><circle class="fact" cx="848" cy="110" r="27"/><circle class="fact" cx="786" cy="233" r="27"/><circle class="fact" cx="975" cy="110" r="27"/><circle class="fact" cx="1099" cy="110" r="27"/><circle class="fact" cx="1037" cy="233" r="27"/><text x="260" y="310" class="small">15 pair checks in this illustration</text><text x="909" y="310" class="small">6 within-component checks</text></svg>
-          <div class="swj-grid "><article class="swj-card "><h3>Infrastructure</h3><p>More memory, parallel independent trials.</p></article><article class="swj-card red"><h3>Slicing</h3><p>Connected components of works, with relevant shared schema. Fewer comparisons, eight parallel processes.</p></article></div>
-          <p class="swj-note">The experiment used hand-prepared slices outside DEC 1.0; automatic dependency-driven slicing is future work in this paper.</p>
-        </div>
-      </content-page>
-      <content-page class="swj-slide" toc="Execution times">
-        <h1>Execution times: the effect of slicing</h1>
-        <div class="swj-body">
-          <p>Configuration C · 10,000 nominal triples · all conflict checks enabled</p>
-          <table class="swj-table"><thead><tr><th>Engine</th><th class="num">Naïve (s)</th><th class="num">Infrastructure (s)</th><th class="num">Sliced (s)</th></tr></thead><tbody><tr><td>RDFS</td><td class="num">8.7</td><td class="num">15.9</td><td class="num"><strong>2.7</strong></td></tr><tr><td>OWL Micro</td><td class="num">275</td><td class="num">&gt;300</td><td class="num"><strong>7.7</strong></td></tr><tr><td>OWL Mini</td><td class="num">&gt;600</td><td class="num">&gt;300</td><td class="num"><strong>69.0</strong></td></tr><tr><td>OWL Full</td><td class="num">&gt;600</td><td class="num">&gt;300</td><td class="num"><strong>77.6</strong></td></tr></tbody></table>
-          <div class="swj-grid "><article class="swj-card blue"><h3>OWL Micro</h3><p class="swj-big">275 s → 7.7 s</p><p>About 36× faster in this experiment.</p></article><article class="swj-card "><h3>Peak memory</h3><p class="swj-big">≈ 2 GB</p><p>Per sliced process at most, with eight processes in parallel.</p></article></div>
-          <p class="swj-note">Wall-clock seconds; > denotes timeout. Slicing preparation time is excluded. No claim of automatic slicing or total memory reduction is implied.</p>
-        </div>
-      </content-page>
-      <content-page class="swj-slide" toc="Correctness">
-        <h1>How many expected outcomes were recovered?</h1>
-        <div class="swj-body">
-          <p>Largest sliced dataset · Configuration C · 80 expected outcomes per engine</p>
-          <table class="swj-table"><thead><tr><th>Engine</th><th>Agreement with expectations</th><th class="num">Cases</th></tr></thead><tbody><tr><td>RDFS</td><td><div class="swj-meter"><span style="width:100%"></span></div></td><td class="num">80 / 80</td></tr><tr><td>OWL Micro</td><td><div class="swj-meter"><span style="width:100%"></span></div></td><td class="num">80 / 80</td></tr><tr><td>OWL Mini</td><td><div class="swj-meter low"><span style="width:97.5%"></span></div></td><td class="num">78 / 80</td></tr><tr><td>OWL Full</td><td><div class="swj-meter low"><span style="width:95%"></span></div></td><td class="num">76 / 80</td></tr></tbody></table>
-          <div class="swj-grid "><article class="swj-card blue"><h3>What worked</h3><p>No unexpected positive outcome in the benchmark; local and epistemic inference behaved as expected.</p></article><article class="swj-card "><h3>What was missed</h3><p>Two closure cases depend on scanning order. OWL Full also misses two conflicts because of its rule implementation.</p></article></div>
-          <p class="swj-note">DEC 1.0 results reported in the SWJ manuscript, not measurements of DEC 2.0.</p>
-        </div>
-      </content-page>
-      <content-page class="swj-slide" toc="Conclusions">
-        <h1>What DEC makes possible</h1>
-        <div class="swj-body">
-          <div class="swj-grid three"><article class="swj-card "><h3>Represent</h3><p>Preserve competing theories and their sources as meaningful aggregates.</p></article><article class="swj-card blue"><h3>Reason</h3><p>Specify local inference and the flow of established facts between worlds.</p></article><article class="swj-card red"><h3>Compare</h3><p>Detect incompatibilities, record endorsement, and query the resulting changes.</p></article></div>
-          <p class="swj-big">A knowledge graph can retain the history of a controversy while making its current factual commitments explicit.</p>
-          <p class="swj-note">DEC provides the semantic and computational infrastructure. It leaves scholarly assessment of evidence to the agents and institutions responsible for the dataset.</p>
-        </div>
-      </content-page>
-      <content-page class="swj-slide" toc="What comes next">
-        <h1>Beyond the first DEC framework</h1>
-        <div class="swj-body">
-          <div class="swj-grid "><article class="swj-card "><h3>Scalability</h3><p>Automatic slicing, caching and selective computation of cognitive consequences.</p></article><article class="swj-card "><h3>Relations between worlds</h3><p>Equivalence, overlap, refinement and partial disagreement.</p></article><article class="swj-card "><h3>Epistemic evolution</h3><p>Adoption, revision, settlement, rejection and reopening.</p></article><article class="swj-card red"><h3>Recursive cognitive worlds</h3><p>Alice conjectures that Bruce believes φ.</p><p>How does factual commitment travel across nested attributions?</p></article></div>
-          <p class="swj-conclusion">Each of these questions becomes a research problem once cognitive worlds are explicit objects of reasoning.</p>
+          <div class="story-lines">
+ <div><h3>Preserve</h3><p>The alternative accounts and the people who proposed them.</p></div>
+ <div><h3>Understand</h3><p>What each account implies and where the accounts are incompatible.</p></div>
+ <div><h3>Change</h3><p>What the dataset currently accepts, without losing the previous interpretations.</p></div>
+ </div>
+          <p class="story-question">The history of knowledge is itself knowledge.</p>
+          <p class="swj-note">DEC prototype: <a class="swj-link" href="https://w3id.org/conjectures/dec" target="_blank" rel="noopener">interactive demonstrator</a>.</p>
         </div>
       </content-page>
       <title-page closing>
@@ -709,6 +713,157 @@ WHERE {
           <p>For a designated consistent reality r, a cognitive world w and the corresponding logic in the paper:</p>
           <p class="math">\begin{array}{rcl}\mathbf{KD}&\Longleftrightarrow&w\text{ is consistent}\\ \mathbf{KT}&\Longleftrightarrow&w\subseteq r\\ \mathbf{KDC}&\Longleftrightarrow&r\subseteq w,\quad w\text{ consistent}\end{array}</p>
           <p>These are the structural relationships used to interpret the cognitive world types.</p>
+        </embedded-page>
+      </embedded-sequence>
+      <embedded-sequence id="rdf-details" hidden>
+        <embedded-page class="secondary-background-ivory swj-slide swj-tech" hidden>
+<h1>Cognitive Worlds</h1>
+        <div class="swj-body">
+          <p>A cognitive world is a collection of determinations associated with a common provenance and cognitive stance. Unassigned statements remain undetermined.</p>
+          <svg class="swj-diagram" viewBox="0 0 1160 350" role="img" aria-label="Doxastic world may overlap reality; epistemic world is a subset of reality; conjectural world contains reality"><rect class="outline" x="12" y="12" width="360" height="320" rx="12"/><rect class="outline" x="400" y="12" width="360" height="320" rx="12"/><rect class="outline" x="788" y="12" width="360" height="320" rx="12"/><text x="192" y="51" class="strong">Doxastic</text><text x="580" y="51" class="strong">Epistemic</text><text x="968" y="51" class="strong">Conjectural</text><ellipse class="fact" cx="148" cy="170" rx="94" ry="76"/><ellipse class="claim" cx="243" cy="170" rx="97" ry="76" fill-opacity=".72"/><text x="114" y="178">r</text><text x="268" y="178">w</text><ellipse class="fact" cx="580" cy="170" rx="142" ry="94"/><ellipse class="claim" cx="580" cy="170" rx="71" ry="50"/><text x="479" y="177">r</text><text x="580" y="178">w</text><ellipse class="claim" cx="968" cy="170" rx="142" ry="94"/><ellipse class="fact" cx="968" cy="170" rx="71" ry="50"/><text x="1067" y="177">w</text><text x="968" y="178">r</text><text x="192" y="302" class="small">No inclusion required</text><text x="580" y="302" class="small">w ⊆ r</text><text x="968" y="302" class="small">r ⊆ w</text></svg>
+          <p class="swj-note">r is the consistent factual core of the dataset. The three cognitive classes are not disjoint; rational worlds must also satisfy internal consistency.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-rose swj-slide swj-tech" hidden>
+<h1>Modal axioms and cognitive worlds</h1>
+        <div class="swj-body">
+          <div class="swj-grid "><article class="swj-card "><h3>K · Locality</h3><p>Apply inference within the world of the premises.</p><p class="swj-math"><span class="math">\Box(p\to q)\to(\Box p\to\Box q)</span></p></article><article class="swj-card "><h3>D · Rationality</h3><p>A coherent world cannot maintain incompatible determinations.</p><p class="swj-math"><span class="math">\Box p\to\neg\Box\neg p</span></p></article><article class="swj-card blue"><h3>T · Factivity</h3><p>Epistemic content permeates into reality.</p><p class="swj-math"><span class="math">\Box p\to p</span></p></article><article class="swj-card red"><h3>C · Established facts</h3><p>Determinations in reality permeate into a conjecture.</p><p class="swj-math"><span class="math">p\to\Box p</span></p></article></div>
+          <p class="swj-note">In the conjectural setting, C concerns established determinations; undetermined statements remain available for hypotheses.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-ivory swj-slide swj-tech" hidden>
+<h1>A small zoological universe</h1>
+        <div class="swj-body">
+          <svg class="swj-diagram" viewBox="0 0 1160 440" role="img" aria-label="Shared statements reach all reasoning worlds; knowledge reaches reality and reality enters the conjecture. Bruce's belief stays local."><defs><marker id="swj-zoo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9c2020"/></marker><marker id="swj-zoo-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#777"/></marker></defs><rect class="outline" x="200" y="5" width="760" height="72" rx="12"/><text x="580" y="33" class="strong">Shared world</text><text x="580" y="61" class="small">Moby Dick is a whale · Toothless is a dragon</text><path class="edge-muted" d="M320 77 V118 H174 V151" marker-end="url(#swj-zoo-muted)"/><path class="edge-muted" d="M580 77 V151" marker-end="url(#swj-zoo-muted)"/><path class="edge-muted" d="M840 77 V118 H986 V151" marker-end="url(#swj-zoo-muted)"/><rect class="claim" x="4" y="151" width="340" height="135" rx="12"/><text x="174" y="185" class="strong">Bruce believes</text><text x="174" y="221">Whales are fish</text><text x="174" y="261" class="small">Moby Dick is a fish</text><rect class="fact" x="410" y="151" width="340" height="135" rx="12"/><text x="580" y="185" class="strong">Aristotle discovers</text><text x="580" y="221">Whales are mammals</text><text x="580" y="261" class="small">Moby Dick is a mammal</text><rect class="claim" x="816" y="151" width="340" height="135" rx="12"/><text x="986" y="185" class="strong">Catherine conjectures</text><text x="986" y="221">Dragons are reptiles</text><text x="986" y="261" class="small">Toothless is a reptile</text><rect class="fact" x="410" y="346" width="340" height="90" rx="12"/><text x="580" y="379" class="strong">Reality</text><text x="580" y="413" class="small">Moby Dick is a mammal</text><path class="edge" d="M580 286 V344" marker-end="url(#swj-zoo-arrow)"/><path class="edge" d="M750 391 H986 V288" marker-end="url(#swj-zoo-arrow)"/><text x="604" y="322" class="label">T</text><text x="873" y="380" class="label">C</text></svg>
+          <p class="swj-conclusion">Consequences are derived locally. Epistemic content contributes to factuality; a conjecture uses facts without asserting its hypotheses as facts.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-rose swj-slide swj-tech" hidden>
+<h1>Other forms of cognitive commitment</h1>
+        <div class="swj-body">
+          <div class="swj-grid "><article class="swj-card "><h3>Verbatim</h3><p>Preserve the exact content of a source; neither local inference nor permeation.</p></article><article class="swj-card "><h3>Shared</h3><p>Background ontology and facts adopted in every non-verbatim world.</p></article><article class="swj-card red"><h3>Delusional</h3><p>A world contradicts the established factual core. This is a technical, dataset-relative classification.</p></article><article class="swj-card "><h3>Personal opinion</h3><p>Preferences and evaluations outside the factual commitments of the dataset.</p></article></div>
+          <p class="swj-note">The first two are operational world types. Delusional status can be inferred; personal opinions are a conceptual distinction in the framework.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-ivory swj-slide swj-tech" hidden>
+<h1>From cognitive stance to RDF vocabulary</h1>
+        <div class="swj-body">
+          <div class="swj-flow"><article class="swj-card "><h3>Kemp</h3><p class="swj-note">Agent</p></article><div class="swj-arrow">→</div><article class="swj-card red"><h3>believes</h3><p class="swj-note">Governing predicate</p></article><div class="swj-arrow">→</div><article class="swj-card "><h3>Only Leonardo</h3><p class="swj-note">Cognitive world</p></article></div>
+          <pre class="swj-code">:Kemp :believes :OnlyLeonardo .
+:believes a dec:doxasticPredicate .</pre>
+          <p>A declaration gives the predicate its cognitive interpretation. Alternatively, a world can be typed directly, for example <code>dec:doxasticWorld</code>.</p>
+          <p class="swj-note">The domain vocabulary remains the dataset author's choice. DEC also recognises reverse governing predicates, such as a specialised attribution relation.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-rose swj-slide swj-tech" hidden>
+<h1>Three syntaxes, the same cognitive semantics</h1>
+        <div class="swj-body">
+          <div class="swj-grid three"><article class="swj-card "><h3>Named graph</h3><pre class="swj-code small">GRAPH :g {
+  :mobyDick a :Whale .
+}
+:Alice :believes :g .</pre><p>A named aggregate of claims.</p></article><article class="swj-card "><h3>Quoted triple</h3><pre class="swj-code small">:Alice :believes
+  &lt;&lt; :mobyDick
+       a :Whale &gt;&gt; .</pre><p>A claim referred to directly.</p></article><article class="swj-card "><h3>Reification</h3><pre class="swj-code small">:s rdf:subject :mobyDick ;
+   rdf:predicate rdf:type ;
+   rdf:object :Whale .
+:Alice :believes :s .</pre><p>A resource describing a claim.</p></article></div>
+          <p class="swj-conclusion">Without an explicit world identifier, DEC groups statements sharing the governing actor and predicate. Their epistemic behaviour is independent of the RDF syntax.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-ivory swj-slide swj-tech" hidden>
+<h1>Which graph must be true?</h1>
+        <div class="swj-body">
+          <div class="swj-grid wide"><article class="swj-card blue"><h3>Reality graph</h3><p class="swj-math"><span class="math">r=\bigcup_{\tau(w)=\mathrm{Epistemic}}\gamma(w)</span></p><p>Only epistemic content contributes to RDF truth conditions.</p></article><article class="swj-card "><h3>Other cognitive worlds</h3><p>They can be incompatible with one another or with reality.</p><p>They remain available for local reasoning and comparison.</p></article></div>
+          <p class="swj-math"><span class="math">(\forall g,\ J\models_{\mathrm{DEC}}g)\ \Longleftrightarrow\ I\models_{\mathrm{RDF}}r</span></p>
+          <p class="swj-conclusion">DEC adds a semantics for the organisation of graphs. The RDF interpretation of individual terms and triples is unchanged.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-rose swj-slide swj-tech" hidden>
+<h1>Identity and the Superman paradox</h1>
+        <div class="swj-body">
+          <div class="swj-grid "><article class="swj-card blue"><h3>Reality</h3><p class="swj-big">Superman = Clark Kent</p><pre class="swj-code small">:Superman owl:sameAs :ClarkKent .</pre></article><article class="swj-card red"><h3>Lois Lane's beliefs</h3><p class="swj-big">Superman can fly</p><pre class="swj-code small">:Lois :believes
+  &lt;&lt; :Superman :can :fly &gt;&gt; .</pre></article></div>
+          <p class="swj-big swj-center">Does Lois believe that Clark Kent can fly?</p>
+          <p class="swj-conclusion">Identity substitution remains available within a world. An identity asserted only in reality does not automatically enter a doxastic world.</p>
+          <p class="swj-note">The same issue arises with RDFS subclass inference. Which premises are available locally?</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-ivory swj-slide swj-tech" hidden>
+<h1>One query, two levels of commitment</h1>
+        <div class="swj-body">
+          <div class="swj-grid wide"><pre class="swj-code small">SELECT ?scholar ?author ?commitment
+WHERE {
+  {
+    ?scholar ?selects ?world .
+    ?world a ?commitment .
+    GRAPH ?world {
+      :SalvatorMundi :author ?author .
+    }
+  } UNION {
+    :SalvatorMundi :author ?author .
+  }
+}</pre><article class="swj-card "><h3>Before</h3><p>Attributions by scholars and their cognitive types.</p><h3>After</h3><p>The same attributions, plus an accepted author returned by the factual branch.</p><p class="swj-note">A second, incompatible epistemic endorsement would violate the requirement of consistent reality.</p></article></div>
+          <p class="swj-conclusion">The controversy and the dataset's current commitment can be queried with ordinary SPARQL.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-rose swj-slide swj-tech" hidden>
+<h1>How does DEC relate to existing models?</h1>
+        <div class="swj-body">
+          <table class="swj-table"><thead><tr><th>Model</th><th>What it represents particularly well</th><th>What DEC adds</th></tr></thead><tbody><tr><td><strong>Wikidata</strong></td><td>Statement-level sources, qualifiers and ranks.</td><td>Explicit grouping of compatible claims into rival hypotheses.</td></tr><tr><td><strong>CIDOC CRM / CRMinf</strong></td><td>Attribution acts, propositions, beliefs and their justification.</td><td>Dataset-level factual commitment and controlled permeation; ordinary OWL checks.</td></tr><tr><td><strong>eSPARQL</strong></td><td>Queries over agent beliefs, including explicit negative beliefs.</td><td>Differentiated cognitive stances and inference from epistemic endorsement.</td></tr></tbody></table>
+          <p class="swj-conclusion">DEC can complement these representations by associating existing provenance vocabulary and proposition sets with cognitive semantics.</p>
+        </div>
+        </embedded-page>
+      </embedded-sequence>
+      <embedded-sequence id="evaluation-details" hidden>
+        <embedded-page class="secondary-background-ivory swj-slide swj-tech" hidden>
+<h1>Reasoning over a dataset of worlds</h1>
+        <div class="swj-body">
+          <div class="swj-flow"><article class="swj-card "><h3>RDF dataset</h3><p>Graphs, reification, quoted triples</p></article><div class="swj-arrow">→</div><article class="swj-card red"><h3>DEC layer</h3><p>World recognition, typing, permeation</p></article><div class="swj-arrow">→</div><article class="swj-card blue"><h3>Base reasoner</h3><p>Local RDFS or OWL inference</p></article></div>
+          <div class="swj-grid "><article class="swj-card soft"><h3>Conflict checks (optional)</h3><p><code>dec:checkInconsistencies</code> and <code>dec:closedFor</code></p></article><article class="swj-card soft"><h3>Query answering</h3><p>World content, <code>dec:reality</code>, disagreement and delusional-world annotations.</p></article></div>
+          <p class="swj-note">DEC 1.0, Apache Jena / Fuseki. <a class="swj-link" href="https://w3id.org/conjectures/dec" target="_blank" rel="noopener">Interactive demonstrator</a></p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-rose swj-slide swj-tech" hidden>
+<h1>Can this work on real cultural-heritage data?</h1>
+        <div class="swj-body">
+          <div class="swj-grid wide"><article class="swj-card "><h3>Wikidata paintings, 1400–1599</h3><table class="swj-table"><thead><tr><th>Nominal triples</th><th class="num">Paintings</th><th class="num">Disputed</th></tr></thead><tbody><tr><td>2,500</td><td class="num">63</td><td class="num">7</td></tr><tr><td>5,000</td><td class="num">159</td><td class="num">17</td></tr><tr><td>10,000</td><td class="num">388</td><td class="num">40</td></tr></tbody></table><p class="swj-note">Synthetic additions: 20, 40 and 80 tests; six additional identity situations as background controls.</p></article><article class="swj-card blue"><h3>Four kinds of expected outcome</h3><p>T1 · Local / permeated inference</p><p>T2 · Closure disagreement</p><p>T3 · OWL disagreement</p><p>T4 · Delusional worlds</p><p class="swj-note">Expected outcomes specified before the trials, by entailment regime.</p></article></div>
+          <p class="swj-note">Jena 4.8.0 · RDFS, OWL Micro, Mini and Full · 14 cores, 24 GB RAM. Augmented datasets: 2,840 / 5,722 / 11,457 triples.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-ivory swj-slide swj-tech" hidden>
+<h1>Where does the computational cost arise?</h1>
+        <div class="swj-body">
+          <div class="swj-grid three"><article class="swj-card "><h3>A · Inference</h3><p>World recognition, permeation and local entailment.</p></article><article class="swj-card "><h3>B · A + Closure</h3><p>Disagreements based on declared closed predicates.</p></article><article class="swj-card red"><h3>C · B + OWL checks</h3><p>Consistency of pairs of worlds.</p></article></div>
+          <p class="swj-math"><span class="math">\frac{n(n-1)}{2}</span></p>
+          <table class="swj-table"><thead><tr><th>10,000 nominal triples · seconds</th><th class="num">A</th><th class="num">B</th><th class="num">C</th></tr></thead><tbody><tr><td>RDFS</td><td class="num">1.8</td><td class="num">5.6</td><td class="num">8.7</td></tr><tr><td>OWL Micro</td><td class="num">2.8</td><td class="num">8.4</td><td class="num">275</td></tr><tr><td>OWL Mini</td><td class="num">74.6</td><td class="num">&gt;120</td><td class="num">&gt;600</td></tr><tr><td>OWL Full</td><td class="num">&gt;120</td><td class="num">&gt;120</td><td class="num">&gt;600</td></tr></tbody></table>
+          <p class="swj-note">Number of pairwise checks in the naïve procedure: n(n−1)/2. DEC 1.0 as published; wall-clock seconds; > indicates a timeout.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-rose swj-slide swj-tech" hidden>
+<h1>Compare only the relevant worlds</h1>
+        <div class="swj-body">
+          <svg class="swj-diagram" viewBox="0 0 1160 320" role="img" aria-label="All-pairs checks versus checks restricted to independent components"><text x="260" y="35" class="strong">Whole dataset</text><text x="900" y="35" class="strong">Sliced dataset</text><g stroke="#aaa" stroke-width="2"><line x1="100" y1="100" x2="250" y2="80"/><line x1="100" y1="100" x2="400" y2="100"/><line x1="100" y1="100" x2="105" y2="225"/><line x1="100" y1="100" x2="250" y2="255"/><line x1="100" y1="100" x2="395" y2="225"/><line x1="250" y1="80" x2="400" y2="100"/><line x1="250" y1="80" x2="105" y2="225"/><line x1="250" y1="80" x2="250" y2="255"/><line x1="250" y1="80" x2="395" y2="225"/><line x1="400" y1="100" x2="105" y2="225"/><line x1="400" y1="100" x2="250" y2="255"/><line x1="400" y1="100" x2="395" y2="225"/><line x1="105" y1="225" x2="250" y2="255"/><line x1="105" y1="225" x2="395" y2="225"/><line x1="250" y1="255" x2="395" y2="225"/></g><circle class="claim" cx="100" cy="100" r="27"/><circle class="claim" cx="250" cy="80" r="27"/><circle class="claim" cx="400" cy="100" r="27"/><circle class="claim" cx="105" cy="225" r="27"/><circle class="claim" cx="250" cy="255" r="27"/><circle class="claim" cx="395" cy="225" r="27"/><text x="570" y="178" style="font-size:54px;fill:#9c2020">→</text><rect class="outline" x="670" y="63" width="226" height="220" rx="12"/><rect class="outline" x="921" y="63" width="226" height="220" rx="12"/><g stroke="#777" stroke-width="3"><path d="M724 110 L848 110 L786 233 Z" fill="none"/><path d="M975 110 L1099 110 L1037 233 Z" fill="none"/></g><circle class="fact" cx="724" cy="110" r="27"/><circle class="fact" cx="848" cy="110" r="27"/><circle class="fact" cx="786" cy="233" r="27"/><circle class="fact" cx="975" cy="110" r="27"/><circle class="fact" cx="1099" cy="110" r="27"/><circle class="fact" cx="1037" cy="233" r="27"/><text x="260" y="310" class="small">15 pair checks in this illustration</text><text x="909" y="310" class="small">6 within-component checks</text></svg>
+          <div class="swj-grid "><article class="swj-card "><h3>Infrastructure</h3><p>More memory, parallel independent trials.</p></article><article class="swj-card red"><h3>Slicing</h3><p>Connected components of works, with relevant shared schema. Fewer comparisons, eight parallel processes.</p></article></div>
+          <p class="swj-note">The experiment used hand-prepared slices outside DEC 1.0; automatic dependency-driven slicing is future work in this paper.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-ivory swj-slide swj-tech" hidden>
+<h1>Execution times: the effect of slicing</h1>
+        <div class="swj-body">
+          <p>Configuration C · 10,000 nominal triples · all conflict checks enabled</p>
+          <table class="swj-table"><thead><tr><th>Engine</th><th class="num">Naïve (s)</th><th class="num">Infrastructure (s)</th><th class="num">Sliced (s)</th></tr></thead><tbody><tr><td>RDFS</td><td class="num">8.7</td><td class="num">15.9</td><td class="num"><strong>2.7</strong></td></tr><tr><td>OWL Micro</td><td class="num">275</td><td class="num">&gt;300</td><td class="num"><strong>7.7</strong></td></tr><tr><td>OWL Mini</td><td class="num">&gt;600</td><td class="num">&gt;300</td><td class="num"><strong>69.0</strong></td></tr><tr><td>OWL Full</td><td class="num">&gt;600</td><td class="num">&gt;300</td><td class="num"><strong>77.6</strong></td></tr></tbody></table>
+          <div class="swj-grid "><article class="swj-card blue"><h3>OWL Micro</h3><p class="swj-big">275 s → 7.7 s</p><p>About 36× faster in this experiment.</p></article><article class="swj-card "><h3>Peak memory</h3><p class="swj-big">≈ 2 GB</p><p>Per sliced process at most, with eight processes in parallel.</p></article></div>
+          <p class="swj-note">Wall-clock seconds; > denotes timeout. Slicing preparation time is excluded. No claim of automatic slicing or total memory reduction is implied.</p>
+        </div>
+        </embedded-page>
+        <embedded-page class="secondary-background-rose swj-slide swj-tech" hidden>
+<h1>How many expected outcomes were recovered?</h1>
+        <div class="swj-body">
+          <p>Largest sliced dataset · Configuration C · 80 expected outcomes per engine</p>
+          <table class="swj-table"><thead><tr><th>Engine</th><th>Agreement with expectations</th><th class="num">Cases</th></tr></thead><tbody><tr><td>RDFS</td><td><div class="swj-meter"><span style="width:100%"></span></div></td><td class="num">80 / 80</td></tr><tr><td>OWL Micro</td><td><div class="swj-meter"><span style="width:100%"></span></div></td><td class="num">80 / 80</td></tr><tr><td>OWL Mini</td><td><div class="swj-meter low"><span style="width:97.5%"></span></div></td><td class="num">78 / 80</td></tr><tr><td>OWL Full</td><td><div class="swj-meter low"><span style="width:95%"></span></div></td><td class="num">76 / 80</td></tr></tbody></table>
+          <div class="swj-grid "><article class="swj-card blue"><h3>What worked</h3><p>No unexpected positive outcome in the benchmark; local and epistemic inference behaved as expected.</p></article><article class="swj-card "><h3>What was missed</h3><p>Two closure cases depend on scanning order. OWL Full also misses two conflicts because of its rule implementation.</p></article></div>
+          <p class="swj-note">DEC 1.0 results reported in the SWJ manuscript, not measurements of DEC 2.0.</p>
+        </div>
         </embedded-page>
       </embedded-sequence>
     </presentation-deck>
