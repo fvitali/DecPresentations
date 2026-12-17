@@ -243,6 +243,8 @@ button:focus-visible {
 
 .navigation-counter {
   font-variant-numeric:tabular-nums;
+  min-width:8ch;
+  text-align:center;
 }
 
 .quote {
@@ -446,8 +448,7 @@ button:focus-visible {
 }
 
 body:has(.secondary-sequence:not([hidden])) .navigation-controls {
-  top: auto;
-  bottom: 12px;
+  background: #503333cc;
 }
 
 @media print {
