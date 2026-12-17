@@ -340,7 +340,16 @@
   });
 
   function next() {
-    if (secondary) { showSecondary(secondaryIndex + 1); return; }
+    if (secondary) {
+      if (closingSecondary) return;
+      if (secondaryIndex + 1 < secondaryPages().length) {
+        showSecondary(secondaryIndex + 1);
+      } else {
+        closeSecondary(null, true);
+        if (index < slides.length - 1) show(index + 1);
+      }
+      return;
+    }
     if (dismissNotes()) return;
     const builds = primaryBuilds();
     if (step < builds.length) builds[step++].classList.add('is-revealed');
@@ -384,7 +393,8 @@
       if (['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown', 'PageUp', 'PageDown'].includes(event.key)) {
         event.preventDefault();
         const direction = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key) ? -1 : 1;
-        showSecondary(secondaryIndex + direction);
+        if (direction > 0) next();
+        else showSecondary(secondaryIndex - 1);
         return;
       }
       if (event.key === 'Tab') {
