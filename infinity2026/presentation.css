@@ -278,10 +278,10 @@ branch-node pre { margin: 0; padding: calc(4 * var(--u)) calc(6 * var(--u)); fon
   min-width: 0;
   overflow: hidden;
 }
-.music-excerpt a { font: 600 15px/1.2 var(--body); text-align: center; }
+.music-excerpt .music-title { font: 600 15px/1.2 var(--body); text-align: center; }
 .music-excerpt iframe { display: block; flex: 1 1 0; width: 100%; min-height: 0; border: 0; pointer-events: none; }
 .music-controls { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
-.music-controls a { flex: 1; min-width: 0; }
+.music-controls .music-title { flex: 1; min-width: 0; }
 .music-controls button { border: 1px solid #bbb; border-radius: 4px; background: white; color: #24211d; font: 600 14px/1.1 var(--body); padding: 3px 8px; cursor: pointer; }
 
 
