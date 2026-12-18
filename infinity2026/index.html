@@ -1138,7 +1138,7 @@ WHERE {
         <p class>In DEC, two worlds disagree if they cannot be true at the same time.</p>
         <p class="step as1">In DEC, two worlds disagree if their union is inconsistent.</p>
 
-          <p class="step as2">Tne first type of consistency checking uses the underlying reasoner (OWL, in Fuseki), creates the union of the two worlds and checks whether
+          <p class="step as2">The first type of consistency checking uses the underlying reasoner (OWL, in Fuseki), creates the union of the two worlds and checks whether
 they can be satisfied together.</p>
 
 
@@ -1179,7 +1179,7 @@ GRAPH :bruceBelieves { :Whale rdfs:subClassOf :Fish . }
         <div class="page-body compact">
           <p>Under the open world assumption, two different creators are not a
             contradiction: they may be co-authors, or the same person.</p>
-          <p class="step as1">Tne second type of consistency checking uses the 
+          <p class="step as1">The second type of consistency checking uses the 
             DEC reasoner for local closed-world specifications.</p>
           <p class="step as2">Statement <code>dec:closedFor</code> declares that, for a given predicate,
             worlds assigning different objects to the same subject are
@@ -1266,45 +1266,57 @@ GRAPH :bruceBelieves { :Whale rdfs:subClassOf :Fish . }
 
       <!-- ==================== SLIDE 26 ==================== -->
       <content-page>
-        <h1>Settling a hypothesis</h1>
+        <h1>Settlements</h1>
 
 
         <div class="page-body compact">
-          <p>Suppose that the dataset curator decides for the Leonardo
-            hypothesis.</p>
+          <p>A settlement is the modification of the established status of a
+            cognitive world.</p>
 
 
           <div class="two-column-grid">
             <article class="card">
-              <h3>The dataset</h3>
-              <pre class="listing small">:Kemp :believes :OnlyLeonardo .
-  # dc:creator :Leonardo
-:Franck :believes :BoltraffioSalai .
-  # dc:creator :Boltraffio, :Salai
-rdf:subject dec:closedFor dc:creator .</pre>
+              <h3>Before the appeal</h3>
+              <pre class="listing small">:albanocarrisi :claims :albanoClaim .
+GRAPH :albanoClaim {
+  :willyoubethere :imitates :cigniBalaka .
+}
+
+:jacksonLawyers :claims :jacksonDefence .
+GRAPH :jacksonDefence {
+  :willyoubethere :imitates :blessYou .
+  :cigniBalaka :imitates :blessYou .
+}
+
+:claims rdf:type dec:doxasticPredicate .
+rdf:subject dec:closedFor :imitates .</pre>
+              <p>Two doxastic worlds that disagree: neither is delusional.</p>
             </article>
-            <article class="card accent step as1">
-              <h3>One epistemic statement settles it</h3>
-              <pre class="listing small">:curator :endorses :OnlyLeonardo .
-:endorses rdf:type dec:epistemicPredicate .</pre>
-            </article>
+            <div class="story-stack">
+              <article class="card accent step as1">
+                <h3>The appeal judgment</h3>
+                <pre class="listing small">:appealJudge :upholds :jacksonDefence .
+:upholds rdf:type dec:epistemicPredicate .</pre>
+                <p>The claim of Jackson's lawyers is no longer only their
+                  opinion: it becomes established.</p>
+              </article>
+              <article class="card step as2">
+                <h3>Inferred</h3>
+                <pre class="listing small">:jacksonDefence rdf:type dec:epistemicWorld .
+:willyoubethere :imitates :blessYou .
+:cigniBalaka :imitates :blessYou .
+:albanoClaim dec:disagreesWith dec:reality .
+:albanoClaim rdf:type dec:doxasticWorld,
+    dec:delusionalWorld .</pre>
+              </article>
+            </div>
           </div>
 
 
-          <article class="card step as2">
-            <h3>Inferred</h3>
-            <pre class="listing small">GRAPH dec:reality { :SalvatorMundi dc:creator :Leonardo . }
-:OnlyLeonardo rdf:type dec:epistemicWorld .
-:BoltraffioSalai dec:disagreesWith dec:reality .
-:BoltraffioSalai rdf:type dec:delusionalWorld .</pre>
-            <p>Leonardo is now asserted; every attribution to someone else
-              becomes delusional.</p>
-          </article>
-
-
-          <p class="conclusion step as3">With <code>dec:closedFor</code> there is
-            no need to state that Boltraffio and Salaì are not the creators: the
-            alternatives become delusional by themselves.</p>
+          <p class="conclusion step as3">Nothing is deleted: Al Bano's claim
+            stays in the dataset with its provenance. Only its status changes,
+            from a personal opinion to a delusion with respect to the new
+            reality.</p>
         </div>
       </content-page>
 
@@ -1315,7 +1327,7 @@ rdf:subject dec:closedFor dc:creator .</pre>
         <h1>How does DEC relate to existing models?</h1>
 
 
-        <div class="page-body compact">
+        <div class="page-body">
           <table>
             <thead>
               <tr>
@@ -1364,7 +1376,7 @@ rdf:subject dec:closedFor dc:creator .</pre>
         <h1>Can we use the infrastructure we already have?</h1>
 
 
-        <div class="page-body compact">
+        <div class="page-body">
           <table>
             <thead>
               <tr>
@@ -1429,14 +1441,8 @@ rdf:subject dec:closedFor dc:creator .</pre>
           </div>
 
 
-          <p class="story-question step as1">The history of knowledge is itself
-            knowledge.</p>
-
-
-          <p class="footnote">Further paths: <a class="more-link secondary" href="#queries">Querying cognitive worlds</a> ·
-            <a class="more-link secondary" href="#case-studies">The case studies revisited</a> ·
-            <a class="more-link secondary" href="#implementation">Implementation and evaluation</a> ·
-            <a class="more-link secondary" href="#outlook">Outlook</a>.</p>
+          <p class="footnote hide">
+            <a class="more-link secondary" href="#implementation">Implementation and evaluation</a>.</p>
 
 
           <p class="footnote">DEC prototype: <a class="more-link"
@@ -1688,137 +1694,20 @@ rdf:subject dec:closedFor dc:creator .</pre>
               <embedded-sequence id="implementation" hidden>
               <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
               <embedded-page class="secondary-background-ivory" hidden>
-                <h1>From a conceptual framework to a working reasoner</h1>
-
-
-                <div class="page-body">
-                  <div class="two-column-grid">
-                    <article class="card soft">
-                      <h3>Real data</h3>
-                      <p class="big">388 paintings</p>
-                      <p>Largest Wikidata-derived dataset: about 10,000 nominal
-                        triples.</p>
-                    </article>
-                    <article class="card blue">
-                      <h3>Known outcomes</h3>
-                      <p class="big">80 test cases</p>
-                      <p>Check whether expected consequences and conflicts are
-                        found.</p>
-                    </article>
-                  </div>
-
-
-                  <div class="story-result">
-                    <span class="kicker">DEC 1.0, experimental results</span>
-                    <p>80/80 with RDFS and OWL Micro; 78/80 with OWL Mini and 76/80 with
-                      OWL Full.</p>
-                  </div>
-
-
-                  <p class="footnote">Largest sliced dataset, full checking
-                    configuration. No unexpected positive outcomes were reported in
-                    these tests.</p>
-                </div>
-              </embedded-page>
-
-
-
-              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
-              <embedded-page class="secondary-background-rose" hidden>
-                <h1>Finding the relevant controversies</h1>
-
-
-                <div class="page-body">
-                  <div class="two-column-grid">
-                    <article class="card">
-                      <h3>Every world against every world</h3>
-                      <p class="big">275 seconds</p>
-                      <p>OWL Micro, naïve full checking on the largest dataset.</p>
-                    </article>
-                    <article class="card blue">
-                      <h3>Compare related worlds</h3>
-                      <p class="big">7.7 seconds</p>
-                      <p>The same nominal dataset, partitioned into relevant
-                        components.</p>
-                    </article>
-                  </div>
-
-
-                  <p>A graph containing many independent paintings should not need to
-                    compare every account of one painting with every account of all the
-                    others.</p>
-
-
-                  <p class="footnote">Measured DEC 1.0 times; slices prepared by hand,
-                    preparation time excluded. More expressive reasoning remains more
-                    costly.</p>
-                </div>
-              </embedded-page>
-
-
-
-              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
-              <embedded-page class="secondary-background-ivory" hidden>
-                <h1>Reasoning over a dataset of worlds</h1>
-
-
-                <div class="page-body">
-                  <div class="flow">
-                    <article class="card">
-                      <h3>RDF dataset</h3>
-                      <p>Graphs, reification, quoted triples</p>
-                    </article>
-                    <div class="arrow">→</div>
-                    <article class="card accent">
-                      <h3>DEC layer</h3>
-                      <p>World recognition, typing, permeation</p>
-                    </article>
-                    <div class="arrow">→</div>
-                    <article class="card blue">
-                      <h3>Base reasoner</h3>
-                      <p>Local RDFS or OWL inference</p>
-                    </article>
-                  </div>
-
-
-                  <div class="two-column-grid">
-                    <article class="card soft">
-                      <h3>Conflict checks (optional)</h3>
-                      <p><code>dec:checkInconsistencies</code> and
-                        <code>dec:closedFor</code></p>
-                    </article>
-                    <article class="card soft">
-                      <h3>Query answering</h3>
-                      <p>World content, <code>dec:reality</code>, disagreement
-                        and delusional-world annotations.</p>
-                    </article>
-                  </div>
-
-
-                  <p class="footnote">DEC 1.0, Apache Jena / Fuseki. <a
-                    class="more-link" href="https://w3id.org/conjectures/dec"
-                    target="_blank" rel="noopener">Interactive
-                    demonstrator</a></p>
-                </div>
-              </embedded-page>
-
-
-
-              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
-              <embedded-page class="secondary-background-rose" hidden>
-                <h1>Can this work on real cultural-heritage data?</h1>
+                <h1>Experimental setup</h1>
 
 
                 <div class="page-body">
                   <div class="two-column-grid wide">
                     <article class="card">
-                      <h3>Wikidata paintings, 1400–1599</h3>
+                      <h3>Data: Wikidata paintings, 1400–1599</h3>
                       <table>
                         <thead>
                           <tr>
                             <th>Nominal triples</th>
                             <th class="num">Paintings</th>
                             <th class="num">Disputed</th>
+                            <th class="num">Test cases</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -1826,49 +1715,33 @@ rdf:subject dec:closedFor dc:creator .</pre>
                             <td>2,500</td>
                             <td class="num">63</td>
                             <td class="num">7</td>
+                            <td class="num">20</td>
                           </tr>
                           <tr>
                             <td>5,000</td>
                             <td class="num">159</td>
                             <td class="num">17</td>
+                            <td class="num">40</td>
                           </tr>
                           <tr>
                             <td>10,000</td>
                             <td class="num">388</td>
                             <td class="num">40</td>
+                            <td class="num">80</td>
                           </tr>
                         </tbody>
                       </table>
-                      <p class="footnote">Synthetic additions: 20, 40 and 80
-                        tests; six additional identity situations as
-                        background controls.</p>
                     </article>
                     <article class="card blue">
-                      <h3>Four kinds of expected outcome</h3>
-                      <p>T1 · Local / permeated inference</p>
+                      <h3>Expected outcomes</h3>
+                      <p>T1 · Local and permeated inference</p>
                       <p>T2 · Closure disagreement</p>
                       <p>T3 · OWL disagreement</p>
                       <p>T4 · Delusional worlds</p>
-                      <p class="footnote">Expected outcomes specified before
-                        the trials, by entailment regime.</p>
                     </article>
                   </div>
 
 
-                  <p class="footnote">Jena 4.8.0 · RDFS, OWL Micro, Mini and
-                    Full · 14 cores, 24 GB RAM. Augmented datasets: 2,840 /
-                    5,722 / 11,457 triples.</p>
-                </div>
-              </embedded-page>
-
-
-
-              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
-              <embedded-page class="secondary-background-ivory" hidden>
-                <h1>Where does the computational cost arise?</h1>
-
-
-                <div class="page-body">
                   <div class="three-column-grid">
                     <article class="card">
                       <h3>A · Inference</h3>
@@ -1877,20 +1750,32 @@ rdf:subject dec:closedFor dc:creator .</pre>
                     </article>
                     <article class="card">
                       <h3>B · A + Closure</h3>
-                      <p>Disagreements based on declared closed
-                        predicates.</p>
+                      <p>Disagreements on predicates declared
+                        <code>dec:closedFor</code>.</p>
                     </article>
-                    <article class="card accent">
+                    <article class="card">
                       <h3>C · B + OWL checks</h3>
                       <p>Consistency of pairs of worlds.</p>
                     </article>
                   </div>
 
 
-                  <p class="formula"><span
-                    class="math">\frac{n(n-1)}{2}</span></p>
+                  <p class="footnote">Four Jena engines (RDFS, OWL Micro, Mini,
+                    Full) × three configurations × three sizes. Expected outcomes
+                    fixed before the trials. <a class="more-link"
+                    href="https://w3id.org/conjectures/dec" target="_blank"
+                    rel="noopener">Interactive demonstrator</a></p>
+                </div>
+              </embedded-page>
 
 
+
+              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
+              <embedded-page class="secondary-background-rose" hidden>
+                <h1>Execution times without slicing</h1>
+
+
+                <div class="page-body">
                   <table>
                     <thead>
                       <tr>
@@ -1901,46 +1786,61 @@ rdf:subject dec:closedFor dc:creator .</pre>
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>RDFS</td>
-                        <td class="num">1.8</td>
-                        <td class="num">5.6</td>
-                        <td class="num">8.7</td>
-                      </tr>
-                      <tr>
-                        <td>OWL Micro</td>
-                        <td class="num">2.8</td>
-                        <td class="num">8.4</td>
-                        <td class="num">275</td>
-                      </tr>
-                      <tr>
-                        <td>OWL Mini</td>
-                        <td class="num">74.6</td>
-                        <td class="num">&gt;120</td>
-                        <td class="num">&gt;600</td>
-                      </tr>
-                      <tr>
-                        <td>OWL Full</td>
-                        <td class="num">&gt;120</td>
-                        <td class="num">&gt;120</td>
-                        <td class="num">&gt;600</td>
-                      </tr>
+                        <tr>
+                          <td>RDFS</td>
+                          <td class="num">1.8</td>
+                          <td class="num">5.6</td>
+                          <td class="num">8.7</td>
+                        </tr>
+                        <tr>
+                          <td>OWL Micro</td>
+                          <td class="num">2.8</td>
+                          <td class="num">8.4</td>
+                          <td class="num">275</td>
+                        </tr>
+                        <tr>
+                          <td>OWL Mini</td>
+                          <td class="num">74.6</td>
+                          <td class="num">&gt;120</td>
+                          <td class="num">&gt;600</td>
+                        </tr>
+                        <tr>
+                          <td>OWL Full</td>
+                          <td class="num">&gt;120</td>
+                          <td class="num">&gt;120</td>
+                          <td class="num">&gt;600</td>
+                        </tr>
                     </tbody>
                   </table>
 
 
-                  <p class="footnote">Number of pairwise checks in the naïve
-                    procedure: n(n−1)/2. DEC 1.0 as published; wall-clock
-                    seconds; > indicates a timeout.</p>
+                  <div class="two-column-grid">
+                    <article class="card">
+                      <h3>Every world against every world</h3>
+                      <p class="formula"><span
+                        class="math">\frac{n(n-1)}{2}</span></p>
+                      <p>Pairwise checks grow with the square of the number of
+                        worlds.</p>
+                    </article>
+                    <article class="card accent">
+                      <h3>Full checking</h3>
+                      <p class="big">275 s or more</p>
+                      <p>Only RDFS finishes in seconds; OWL Mini and OWL Full
+                        do not finish in 10 minutes.</p>
+                    </article>
+                  </div>
+
+
+                  <p class="footnote">DEC 1.0, whole dataset processed at once.
+                    Wall-clock seconds; &gt; denotes timeout.</p>
                 </div>
               </embedded-page>
 
 
 
               <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
-              <embedded-page class="secondary-background-rose"
-                hidden>
-                <h1>Compare only the relevant worlds</h1>
+              <embedded-page class="secondary-background-ivory" hidden>
+                <h1>What is slicing</h1>
 
 
                 <div class="page-body">
@@ -1952,92 +1852,23 @@ rdf:subject dec:closedFor dc:creator .</pre>
 
                   <div class="two-column-grid">
                     <article class="card">
-                      <h3>Infrastructure</h3>
-                      <p>More memory, parallel independent trials.</p>
+                      <h3>Independent components</h3>
+                      <p>The attribution of one painting has no inferential
+                        consequences for another, even when both share the same
+                        ontology.</p>
                     </article>
                     <article class="card accent">
-                      <h3>Slicing</h3>
-                      <p>Connected components of works, with relevant shared schema.
-                        Fewer comparisons, eight parallel processes.</p>
+                      <h3>Separate reasoning</h3>
+                      <p>Each slice is closed separately, possibly in parallel,
+                        and the results are combined.</p>
                     </article>
                   </div>
 
 
-                  <p class="footnote">The experiment used hand-prepared slices outside
-                    DEC 1.0; automatic dependency-driven slicing is future work in
-                    this paper.</p>
-                </div>
-              </embedded-page>
-
-
-
-              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
-              <embedded-page class="secondary-background-ivory" hidden>
-                <h1>Execution times: the effect of slicing</h1>
-
-
-                <div class="page-body">
-                  <p>Configuration C · 10,000 nominal triples · all conflict
-                    checks enabled</p>
-
-
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Engine</th>
-                        <th class="num">Naïve (s)</th>
-                        <th class="num">Infrastructure (s)</th>
-                        <th class="num">Sliced (s)</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>RDFS</td>
-                        <td class="num">8.7</td>
-                        <td class="num">15.9</td>
-                        <td class="num"><strong>2.7</strong></td>
-                      </tr>
-                      <tr>
-                        <td>OWL Micro</td>
-                        <td class="num">275</td>
-                        <td class="num">&gt;300</td>
-                        <td class="num"><strong>7.7</strong></td>
-                      </tr>
-                      <tr>
-                        <td>OWL Mini</td>
-                        <td class="num">&gt;600</td>
-                        <td class="num">&gt;300</td>
-                        <td class="num"><strong>69.0</strong></td>
-                      </tr>
-                      <tr>
-                        <td>OWL Full</td>
-                        <td class="num">&gt;600</td>
-                        <td class="num">&gt;300</td>
-                        <td class="num"><strong>77.6</strong></td>
-                      </tr>
-                    </tbody>
-                  </table>
-
-
-                  <div class="two-column-grid">
-                    <article class="card blue">
-                      <h3>OWL Micro</h3>
-                      <p class="big">275 s → 7.7 s</p>
-                      <p>About 36× faster in this experiment.</p>
-                    </article>
-                    <article class="card">
-                      <h3>Peak memory</h3>
-                      <p class="big">≈ 2 GB</p>
-                      <p>Per sliced process at most, with eight processes in
-                        parallel.</p>
-                    </article>
-                  </div>
-
-
-                  <p class="footnote">Wall-clock seconds; > denotes timeout.
-                    Slicing preparation time is excluded. No claim of
-                    automatic slicing or total memory reduction is
-                    implied.</p>
+                  <p class="footnote">DEC 1.0: slices prepared by hand. DEC 2.0:
+                    slices found automatically from the inference rules; if
+                    independence cannot be established, the graph is processed
+                    as a whole.</p>
                 </div>
               </embedded-page>
 
@@ -2045,76 +1876,142 @@ rdf:subject dec:closedFor dc:creator .</pre>
 
               <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
               <embedded-page class="secondary-background-rose" hidden>
-                <h1>How many expected outcomes were recovered?</h1>
+                <h1>No slicing, manual slicing, automatic slicing</h1>
 
 
                 <div class="page-body">
-                  <p>Largest sliced dataset · Configuration C · 80 expected
-                    outcomes per engine</p>
-
-
                   <table>
                     <thead>
                       <tr>
-                        <th>Engine</th>
-                        <th>Agreement with expectations</th>
-                        <th class="num">Cases</th>
+                        <th>Configuration C · seconds</th>
+                        <th class="num">No slicing</th>
+                        <th class="num">Manual slicing</th>
+                        <th class="num">Automatic slicing</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>RDFS</td>
-                        <td>
-                          <div class="meter"><span
-                            style="width:100%"></span></div>
-                        </td>
-                        <td class="num">80 / 80</td>
-                      </tr>
-                      <tr>
-                        <td>OWL Micro</td>
-                        <td>
-                          <div class="meter"><span
-                            style="width:100%"></span></div>
-                        </td>
-                        <td class="num">80 / 80</td>
-                      </tr>
-                      <tr>
-                        <td>OWL Mini</td>
-                        <td>
-                          <div class="meter low"><span
-                            style="width:97.5%"></span></div>
-                        </td>
-                        <td class="num">78 / 80</td>
-                      </tr>
-                      <tr>
-                        <td>OWL Full</td>
-                        <td>
-                          <div class="meter low"><span
-                            style="width:95%"></span></div>
-                        </td>
-                        <td class="num">76 / 80</td>
-                      </tr>
+                        <tr>
+                          <td>RDFS</td>
+                          <td class="num">8.7</td>
+                          <td class="num">2.7</td>
+                          <td class="num"><strong>1.0</strong></td>
+                        </tr>
+                        <tr>
+                          <td>OWL Micro</td>
+                          <td class="num">275</td>
+                          <td class="num">7.7</td>
+                          <td class="num"><strong>2.9</strong></td>
+                        </tr>
+                        <tr>
+                          <td>OWL Mini</td>
+                          <td class="num">&gt;600</td>
+                          <td class="num">69.0</td>
+                          <td class="num"><strong>21.6</strong></td>
+                        </tr>
+                        <tr>
+                          <td>OWL Full</td>
+                          <td class="num">&gt;600</td>
+                          <td class="num">77.6</td>
+                          <td class="num"><strong>45.9</strong></td>
+                        </tr>
                     </tbody>
                   </table>
 
 
                   <div class="two-column-grid">
-                    <article class="card blue">
-                      <h3>What worked</h3>
-                      <p>No unexpected positive outcome in the benchmark;
-                        local and epistemic inference behaved as expected.</p>
+                    <article class="card accent">
+                      <h3>OWL Micro, full checking</h3>
+                      <p class="big">275 s → 7.7 s → 2.9 s</p>
+                      <p>About 95× faster than without slicing.</p>
                     </article>
-                    <article class="card">
-                      <h3>What was missed</h3>
-                      <p>Two closure cases depend on scanning order. OWL Full
-                        also misses two conflicts because of its rule
-                        implementation.</p>
+                    <article class="card accent">
+                      <h3>Every engine, full checking</h3>
+                      <p class="big">under 1 minute</p>
+                      <p>Without slicing, OWL Mini and OWL Full did not finish
+                        in 10 minutes.</p>
                     </article>
                   </div>
 
 
-                  <p class="footnote">DEC 1.0 results reported in the SWJ
-                    manuscript, not measurements of DEC 2.0.</p>
+                  <p class="footnote">10,000 nominal triples, all checks enabled.
+                    No slicing and manual slicing: DEC 1.0. Automatic slicing: DEC
+                    2.0, slice identification included. Sliced runs use eight
+                    parallel workers. Wall-clock seconds; &gt; denotes
+                    timeout.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
+              <embedded-page class="secondary-background-ivory" hidden>
+                <h1>Scaling up with RDFS and SHACL</h1>
+
+
+                <div class="page-body">
+                  <div class="two-column-grid">
+                    <article class="card">
+                      <h3>Inference with RDFS</h3>
+                      <p>Lightweight entailment inside each world.</p>
+                    </article>
+                    <article class="card blue">
+                      <h3>Disagreements with SHACL</h3>
+                      <p>Constraints identify incompatible assertions, instead of
+                        full OWL consistency checking.</p>
+                    </article>
+                  </div>
+
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Synthetic catalogue · times after initial evaluation</th>
+                        <th class="num">10,000 triples</th>
+                        <th class="num">1 million triples</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                          <td>Description of an uncontested work</td>
+                          <td class="num">&lt;1 ms</td>
+                          <td class="num">&lt;1 ms</td>
+                        </tr>
+                        <tr>
+                          <td>Description and competing attributions</td>
+                          <td class="num">3 ms</td>
+                          <td class="num">28 ms</td>
+                        </tr>
+                        <tr>
+                          <td>List of disagreements (first 100)</td>
+                          <td class="num">1 ms</td>
+                          <td class="num">4 ms</td>
+                        </tr>
+                        <tr>
+                          <td>Number of works per author</td>
+                          <td class="num">1 ms</td>
+                          <td class="num">14 ms</td>
+                        </tr>
+                        <tr>
+                          <td>Insertion of new works and attributions</td>
+                          <td class="num">≤3 ms</td>
+                          <td class="num">≤3 ms</td>
+                        </tr>
+                        <tr>
+                          <td>First query after an insertion</td>
+                          <td class="num">0.1 s</td>
+                          <td class="num">4 s</td>
+                        </tr>
+                    </tbody>
+                  </table>
+
+
+                  <p class="conclusion">One million triples: queries in tens of
+                    milliseconds, updates re-evaluated in under 4 seconds. All
+                    expected disagreements were identified.</p>
+
+
+                  <p class="footnote">DEC 2.0. Competing beliefs and conjectures on
+                    10% of the works. Nested worlds remain more demanding.</p>
                 </div>
               </embedded-page>
               </embedded-sequence>

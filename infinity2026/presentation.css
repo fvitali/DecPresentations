@@ -312,6 +312,11 @@ pre.listing.plain { background: none; border-radius: 0; }
 :is(.secondary-slide, .compact) table { border-collapse: collapse; width: 100%; font-size: 21px; line-height: 1.2; table-layout: auto; }
 :is(.secondary-slide, .compact) th, :is(.secondary-slide, .compact) td { padding: 8px 10px; border-bottom: 1px solid #d5d5d5; vertical-align: middle; text-align: left; }
 :is(.secondary-slide, .compact) th { color: #5e5e5e; font-weight: 600; font-size: 18px; border-bottom: 2px solid #9a9a9a; }
+/* Tables in normal slides (27, 28): inner rules only, no outer border. */
+.slide .page-body:not(.compact) table { border-collapse: collapse; }
+.slide .page-body:not(.compact) :is(th, td) { padding: 6px 12px; border-bottom: 1px solid #c9c4be; }
+.slide .page-body:not(.compact) tbody tr:last-child > td { border-bottom: 0; }
+.slide .page-body:not(.compact) :is(th, td) + :is(th, td) { border-left: 1px solid #ebe7e3; }
 :is(.secondary-slide, .compact) .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .meter { height: 13px; background: #ebebeb; border-radius: 3px; overflow: hidden; }
 .meter > span { display: block; height: 100%; background: #415d83; }
