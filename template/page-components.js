@@ -77,6 +77,11 @@
       const deck = document.createElement('div');
       deck.className = 'slide-deck';
 
+      // Pages marked .hide stay in the source but leave the presentation:
+      // no place in the sequence, no click, no outline entry, no page number.
+      this.querySelectorAll('title-page.hide, content-page.hide, embedded-page.hide')
+        .forEach(page => page.remove());
+
       // Move authored pages into the internal stage, preserving their order.
       deck.append(...this.childNodes);
       // Shared title rules remain outside slide fades, like the moving seal.

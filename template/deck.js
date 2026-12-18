@@ -203,7 +203,7 @@
     root.style.setProperty('--scale', Math.min(innerWidth / 1600, innerHeight / 900));
   }
 
-  // Flatten the primary flow and its supplementary titles, in their authored order.
+  // The outline lists the primary slides only, in their authored order.
   function outlineTitle(page, fallback) {
     return page.getAttribute('toc') ||
       page.querySelector(':scope > h1')?.textContent.trim() ||
@@ -219,25 +219,12 @@
       outlineEntries.push({ primary, title: outlineTitle(slide, 'Slide ' + (primary + 1)),
         titlePage: slide.classList.contains('title-slide') });
     }
-    const seen = new Set();
-    slide.querySelectorAll('a.secondary').forEach(link => {
-      const sequence = sequences.find(s => '#' + s.id === link.getAttribute('href'));
-      if (!sequence || seen.has(sequence)) return;
-      seen.add(sequence);
-      sequence.querySelectorAll('embedded-page').forEach((page, sub) => {
-        outlineEntries.push({ primary, sequence, sub, link,
-          title: outlineTitle(page, 'Supplement ' + (sub + 1)) });
-      });
-    });
   });
 
-  function makeOutline(primary, sequence = null, sub = null) {
-    // Expand supplementary entries only for their own parent slide.
-    const entries = outlineEntries.filter(entry => !entry.sequence || entry.primary === primary);
-    const active = entries.findIndex(entry =>
-      entry.primary === primary && (sequence
-        ? entry.sequence === sequence && entry.sub === sub
-        : !entry.sequence));
+  // Beside an open supplementary panel, the parent slide stays current.
+  function makeOutline(primary) {
+    const entries = outlineEntries;
+    const active = entries.findIndex(entry => entry.primary === primary);
     const maxEntries = 20;
     const start = Math.max(0, Math.min(active - Math.floor(maxEntries / 2), entries.length - maxEntries));
     const visibleEntries = entries.slice(start, start + maxEntries);
@@ -248,7 +235,6 @@
     const list = document.createElement('ol');
     visibleEntries.forEach((entry, i) => {
       const item = document.createElement('li');
-      if (entry.sequence) item.classList.add('outline-secondary');
       if (entry.titlePage) item.classList.add('outline-title');
       const distance = current < 0 ? maxEntries : Math.abs(i - current);
       const level = Math.min(distance, maxEntries - 1);
@@ -260,16 +246,8 @@
       link.textContent = entry.title;
       link.addEventListener('click', event => {
         event.preventDefault();
-        if (secondary && entry.primary === index && entry.sequence === secondary) {
-          showSecondary(entry.sub);
-          return;
-        }
         if (secondary) closeSecondary(null, true);
         if (entry.primary !== index) show(entry.primary, entry.primary < index);
-        if (entry.sequence) {
-          openSecondary(entry.sequence, entry.link);
-          if (entry.sub !== 0) showSecondary(entry.sub);
-        }
       });
       item.append(link);
       list.append(item);
@@ -297,7 +275,10 @@
   function updateSecondaryOutline() {
     if (!secondary) return;
     secondary.querySelector(':scope > .slide-outline')?.remove();
-    secondary.append(makeOutline(index, secondary, secondaryIndex));
+    const outline = makeOutline(index);
+    secondary.append(outline);
+    // Built after the initial typesetting: render any formula in the titles.
+    window.MathJax?.typesetPromise?.([outline]);
   }
 
   function show(i, all = false) {
@@ -312,21 +293,62 @@
       slide.setAttribute('aria-hidden', String(j !== index));
     });
 
-    const builds = [...slides[index].querySelectorAll('.step')];
-    step = all ? builds.length : 0;
-    builds.forEach((element, j) => element.classList.toggle('is-revealed', j < step && !element.classList.contains('sticky')));
+    step = all ? buildGroups().length : 0;
+    applyBuilds(all);
 
     count.textContent = (index + 1) + ' / ' + slides.length;
     history.replaceState(null, '', '#' + (index + 1));
   }
 
-  // A sticky note occupies one progressive step; the next step dismisses it.
-  function primaryBuilds() {
-    return [...slides[index].querySelectorAll('.step')];
+  // Progressive builds. Each click reveals one group of .step elements:
+  // first the elements marked as1, as2 … as10 (equal classes appear
+  // together), then the unnumbered steps, one per click in document order.
+  // A .thenHide element disappears at the click after the one that revealed
+  // it; one that is not a .step is visible at first and disappears at the
+  // first click.
+  const orderClasses = 10;
+
+  function stepOrder(element) {
+    for (let n = 1; n <= orderClasses; n++) {
+      if (element.classList.contains('as' + n)) return n;
+    }
+    return 0;
   }
 
+  function buildGroups() {
+    const numbered = new Map();
+    const unnumbered = [];
+    slides[index].querySelectorAll('.step').forEach(element => {
+      const order = stepOrder(element);
+      if (!order) {
+        unnumbered.push([element]);
+        return;
+      }
+      if (!numbered.has(order)) numbered.set(order, []);
+      numbered.get(order).push(element);
+    });
+    const ordered = [...numbered.keys()].sort((a, b) => a - b).map(order => numbered.get(order));
+    return ordered.concat(unnumbered);
+  }
+
+  // Show the first `step` groups. A sticky note is shown only while its group
+  // is the latest one, and never when the whole slide is shown at once.
+  function applyBuilds(all = false) {
+    buildGroups().forEach((group, g) => group.forEach(element => {
+      const isNote = element.classList.contains('sticky');
+      const latest = g === step - 1;
+      const hidden = element.classList.contains('thenHide') && !latest;
+      element.classList.toggle('is-revealed',
+        g < step && !hidden && (!isNote || (latest && !all)));
+    }));
+    slides[index].querySelectorAll('.thenHide:not(.step)').forEach(element =>
+      element.classList.toggle('is-hidden', step > 0));
+  }
+
+  // A sticky note occupies one progressive step; the next step dismisses it.
+  // A sticky note marked thenHide disappears together with the next reveal.
   function visibleNotes() {
-    return [...slides[index].querySelectorAll('.sticky.is-revealed')];
+    return [...slides[index].querySelectorAll('.sticky.is-revealed:not(.thenHide)')];
   }
 
   function dismissNotes() {
@@ -351,16 +373,18 @@
       return;
     }
     if (dismissNotes()) return;
-    const builds = primaryBuilds();
-    if (step < builds.length) builds[step++].classList.add('is-revealed');
+    if (step < buildGroups().length) {
+      step++;
+      applyBuilds();
+    }
     else if (index < slides.length - 1) show(index + 1);
   }
 
   function prev() {
     if (secondary) { showSecondary(secondaryIndex - 1); return; }
     if (step > 0) {
-      dismissNotes();
-      primaryBuilds()[--step].classList.remove('is-revealed');
+      step--;
+      applyBuilds();
     }
     else if (index > 0) show(index - 1, true);
   }
@@ -444,13 +468,55 @@
     }
   });
 
+  // A hash is a slide number (#12) or the id of an element in a slide (#rdf-details).
+  function slideFromHash(hash) {
+    const key = decodeURIComponent(hash.replace(/^#/, ''));
+    if (/^\d+$/.test(key)) return Math.max(0, Number(key) - 1);
+    const target = key && document.getElementById(key)?.closest('.slide');
+    return target ? slides.indexOf(target) : -1;
+  }
+
   addEventListener('hashchange', () => {
     closeSecondary(null, true);
-    show(Number(location.hash.slice(1)) - 1 || 0);
+    show(Math.max(0, slideFromHash(location.hash)));
   });
+
+  // In-page links to a slide id move to that slide without scrolling the page.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || link.classList.contains('secondary')) return;
+    const target = slideFromHash(link.getAttribute('href'));
+    if (target < 0 || /^#\d*$/.test(link.getAttribute('href'))) return;
+    event.preventDefault();
+    closeSecondary(null, true);
+    show(target, target < index);
+  });
+
+  // .smaller reduces by 10% the font size of an element and of everything
+  // inside it, whatever rule sets each size; nested .smaller compound.
+  // All sizes are read before any is written. MathJax internals follow their
+  // container; the generated outline and footer are left unchanged.
+  function applySmaller() {
+    const sizes = new Map();
+    document.querySelectorAll('.smaller').forEach(root => {
+      [root, ...root.querySelectorAll('*')].forEach(element => {
+        if (sizes.has(element)) return;
+        if (element.closest('.slide-outline, .slide-footer')) return;
+        if (element.tagName !== 'MJX-CONTAINER' && element.closest('mjx-container')) return;
+        let factor = 1;
+        for (let node = element.closest('.smaller'); node; node = node.parentElement?.closest('.smaller')) {
+          factor *= 0.9;
+        }
+        sizes.set(element, parseFloat(getComputedStyle(element).fontSize) * factor);
+      });
+    });
+    sizes.forEach((size, element) => element.style.setProperty('font-size', size + 'px'));
+  }
+
+  applySmaller();
   addEventListener('resize', fit);
   fit();
-  show(Number(location.hash.slice(1)) - 1 || 0);
+  show(Math.max(0, slideFromHash(location.hash)));
   requestAnimationFrame(() => requestAnimationFrame(() => {
     deckLogo.classList.add('is-ready');
     deckRules.classList.add('is-ready');

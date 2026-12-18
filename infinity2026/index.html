@@ -4,297 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Provenance-Enhanced Statements in Knowledge Graphs: the DEC approach</title>
-    <link rel="stylesheet" href="../template/deck.css?v=20261217-02">
-    <style>
-      .infinity-cover h1 {
-        font-size: 64px;
-        max-width: 1280px;
-      }
-      .hide { display: none !important; }
-      .infinity-cover .abstract-link { font-size: 24px; }
-      .abstract .slide-motion,
-      .abstract.secondary-slide {
-        gap: 18px;
-      }
-      .abstract p {
-        font-size: 24px;
-        line-height: 1.28;
-      }
-      .example-slide .slide-motion > h1 { font-size: 36px; }
-      .example-slide .example-layout {
-        margin-left: -104px;
-        width: calc(100% + 126px);
-      }
-      .example-layout {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 24px;
-        align-items: start;
-        flex: 1 1 0;
-        min-height: 0;
-        grid-template-rows: minmax(0, 1fr);
-        width: 100%;
-        box-sizing: border-box;
-      }
-      .example-column {
-        min-width: 0;
-        min-height: 0;
-        height: 100%;
-        position: relative;
-        box-sizing: border-box;
-      }
-      .example-column { overflow: auto; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior: contain; }
-      .example-column::-webkit-scrollbar, .example-code-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
-      .example-image { background: #f3efeb; }
-      .example-image-stage { position: relative; width: 100%; height: 100%; overflow: hidden; }
-      .example-code-scroll { height: 100%; overflow: auto; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior: contain; }
-      .example-image img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center top;
-        transition: opacity .4s ease;
-      }
-      .example-image .restored { opacity: 0; }
-      .example-description { background: #f4f0ed; padding: 10px 8px; }
-      .example-description ul { margin: 0; padding-left: 20px; font-size: 18px; line-height: 1.35; }
-      .example-description li { margin: 0 0 12px; font-size: 18px; line-height: 1.35; }
-      .example-code { background: #f4f0ed; padding: 10px 8px; overflow: hidden; }
-      .example-code pre { margin: 0; padding: 0; border-radius: 0; background: transparent; font-size: 14px; line-height: 1.5; white-space: pre; overflow-wrap: normal; word-break: normal; width: 100%; min-width: 0; overflow: visible; }
-      .example-code code { font: inherit; }
-      .example-code .example-iri { display: inline-block; vertical-align: top; max-width: calc(100% - 22ch); white-space: normal; overflow-wrap: anywhere; word-break: normal; }
-      .example-builds { display: none; }
-      .example-layout [data-reveal] { opacity: 0; visibility: hidden; transition: opacity .35s ease; }
-      .example-slide:has(.build-1.is-revealed) [data-reveal="1"],
-      .example-slide:has(.build-2.is-revealed) [data-reveal="2"],
-      .example-slide:has(.build-3.is-revealed) [data-reveal="3"],
-      .example-slide:has(.build-4.is-revealed) [data-reveal="4"] { opacity: 1; visibility: visible; }
-      .example-slide:has(.build-3.is-revealed) .example-image .restored { opacity: 1; }
-      .example-slide:has(.build-3.is-revealed) .example-image .original { opacity: 0; }
-      .example-code .punct-cont { display: none; }
-      .example-slide:has(.build-1.is-revealed) .punct-0,
-      .example-slide:has(.build-3.is-revealed) .punct-1 { display: none; }
-      .example-slide:has(.build-1.is-revealed) .cont-0,
-      .example-slide:has(.build-3.is-revealed) .cont-1 { display: inline; }
-      .example-note {
-        position: absolute;
-        z-index: 3;
-        background: #fff1a6;
-        color: #24211d;
-        padding: 16px 21px;
-        box-shadow: 3px 6px 12px #0003;
-        font: 700 22px/1.2 var(--body);
-        transform: rotate(-4deg);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition: opacity .25s ease, visibility .25s;
-      }
-      .example-question { left: 50%; bottom: 20px; transform: translateX(-50%) rotate(-4deg); }
-      .example-slide:has(.build-1.is-revealed):not(:has(.build-3.is-revealed)) .example-question {
-        opacity: 1; visibility: visible; transition-delay: 1s;
-      }
-      .example-final-note { right: 12px; bottom: 20px; max-width: 90%; }
-      .example-slide:has(.build-4.is-revealed) .example-final-note { opacity: 1; visibility: visible; }
-      .music-excerpts {
-        display: grid;
-        grid-template-rows: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-        padding: 8px;
-        overflow: hidden;
-      }
-      .music-excerpt {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
-        min-height: 0;
-        min-width: 0;
-        overflow: hidden;
-      }
-      .music-excerpt a { font: 600 15px/1.2 var(--body); text-align: center; }
-      .music-excerpt iframe { display: block; flex: 1 1 0; width: 100%; min-height: 0; border: 0; pointer-events: none; }
-      .swans .example-layout { position: absolute; top: 125px; bottom: calc(var(--brand-height) + 5px); left: 20px; right: 308px; width: auto; margin: 0; height: auto; }
-      .swans .example-description li { margin-bottom: 3px; font-size: 15px; line-height: 1.25; }
-      .music-controls { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
-      .music-controls a { flex: 1; min-width: 0; }
-      .music-controls button { border: 1px solid #bbb; border-radius: 4px; background: white; color: #24211d; font: 600 14px/1.1 var(--body); padding: 3px 8px; cursor: pointer; }
-
-      /* Slide 4: same-size paintings, fixed foreground and staggered scatter. */
-      .salvator-mundi .sm-stage > img {
-        inset: auto;
-        left: 50%;
-        top: 50%;
-        width: 64%;
-        height: auto;
-        aspect-ratio: 454 / 656;
-        object-fit: cover;
-        object-position: center;
-        transform: translate(-50%, -50%);
-        transition: none;
-      }
-      .salvator-mundi .sm-outline { z-index: 1; }
-      .salvator-mundi .sm-stage > .sm-card {
-        left: var(--x);
-        top: var(--y);
-        z-index: var(--layer);
-        opacity: 0;
-        transform: translate(-50%, -50%) translate(var(--throw-x), -100px) rotate(calc(var(--angle) + 22deg)) scale(1.12);
-        box-shadow: 2px 5px 12px #0005;
-      }
-      .salvator-mundi.is-active:has(.sm-build-a.is-revealed) .sm-stage > .sm-card {
-        opacity: 1;
-        transform: translate(-50%, -50%) rotate(var(--angle));
-        transition: opacity .24s ease-out, transform .38s cubic-bezier(.18,.75,.32,1);
-        transition-delay: var(--delay);
-      }
-      .salvator-mundi.is-active:has(.sm-build-b.is-revealed) .sm-stage > .sm-card {
-        opacity: 0;
-        transition: opacity .9s ease-out;
-        transition-delay: calc((var(--layer) - 2) * 0.1s);
-      }
-      .salvator-mundi:has(.sm-build-b.is-revealed) .sm-outline { z-index: 10; }
-      .salvator-mundi .sm-cleaned, .salvator-mundi .sm-final {
-        opacity: 0;
-        transition: opacity .4s ease;
-      }
-      .salvator-mundi .sm-cleaned { z-index: 11; }
-      .salvator-mundi .sm-final { z-index: 12; }
-      .salvator-mundi:has(.sm-build-c.is-revealed) .sm-cleaned,
-      .salvator-mundi:has(.sm-build-d.is-revealed) .sm-final { opacity: 1; }
-      /* Salvator Mundi: cumulative narrative, complete SWJ dataset at D. */
-      .salvator-mundi .example-layout { position: absolute; top: 125px; bottom: calc(var(--brand-height) + 5px); left: 20px; right: 308px; width: auto; margin: 0; height: auto; }
-      .salvator-mundi .example-description li { font-size: 18px; line-height: 1.25; margin-bottom: 5px; }
-      .salvator-mundi [data-sm-reveal] { display: none; }
-      .salvator-mundi:has(.sm-build-a.is-revealed) li[data-sm-reveal="a"],
-      .salvator-mundi:has(.sm-build-b.is-revealed) li[data-sm-reveal="b"],
-      .salvator-mundi:has(.sm-build-c.is-revealed) li[data-sm-reveal="c"],
-      .salvator-mundi:has(.sm-build-d.is-revealed) li[data-sm-reveal="d"] { display: list-item; }
-      .salvator-mundi:has(.sm-build-c.is-revealed) span[data-sm-reveal="c"] { display: inline; }
-      .salvator-mundi .sm-full-case { display: none; }
-      .salvator-mundi:has(.sm-build-d.is-revealed) .sm-full-case { display: block; }
-      .salvator-mundi .example-code pre { line-height: 1.3; }
-      /* Slide 3: stacked full-width boxes within the available content area. */
-      .pes-intro .slide-motion > h1 { font-size: 36px; }
-      .pes-intro .pes-boxes { position: absolute; top: 125px; bottom: calc(var(--brand-height) + 5px); left: 20px; right: 308px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, auto); align-content: start; gap: 16px; }
-      .pes-intro .pes-box { padding: 18px 24px; width: max-content; max-width: 100%; min-width: 0; gap: 8px; box-sizing: border-box; }
-      .pes-intro .pes-box:nth-child(1) { justify-self: start; }
-      .pes-intro .pes-box:nth-child(2) { justify-self: center; }
-      .pes-intro .pes-box:nth-child(3) { justify-self: end; }
-      .pes-intro .pes-box h3 { margin: 0; color: var(--red); }
-      .pes-intro .pes-box p { margin: 0; font-size: 23px; line-height: 1.3; }
-      .pes-intro .pes-box .pes-main-form { font-size: 42px; text-align: center; line-height: 1.2; }
-      .pes-intro .pes-truths { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; }
-      .pes-intro .pes-truths li { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: start; gap: 10px; font-size: 22px; line-height: 1.25; }
-      .pes-intro .pes-truth-icon { display: block; width: auto; height: 1.25em; max-width: 42px; object-fit: contain; }
-
-      /* SWJ sequence — local layout, common presentation template unchanged. */
-      .swj-slide .slide-motion { padding: 52px 320px 72px 52px; gap: 24px; }
-      .swj-slide .slide-motion > h1 { font-size: 49px; line-height: 1.06; }
-      .swj-slide p, .swj-slide li { font-size: 30px; line-height: 1.28; }
-      .swj-slide h3 { font-size: 30px; line-height: 1.14; }
-      .swj-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
-      .swj-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; align-items: stretch; }
-      .swj-grid.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
-      .swj-grid.wide { grid-template-columns: 1.18fr 1fr; }
-      .swj-card { border: 1px solid #bbb; border-radius: 12px; padding: 21px 23px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-      .swj-card.red { border: 2px solid var(--red); }
-      .swj-card.soft { background: #f5f2ee; border-color: #e4ddd6; }
-      .swj-card.blue { border: 2px solid #415d83; }
-      .swj-card h3 { color: var(--red); }
-      .swj-card.blue h3 { color: #415d83; }
-      .swj-slide .swj-card p { font-size: 27px; }
-      .swj-kicker { font: 600 18px/1.15 var(--body); text-transform: uppercase; letter-spacing: .10em; color: var(--red); }
-      .swj-slide .swj-note { font-size: 23px; line-height: 1.3; color: #5b5b5b; }
-      .swj-slide .swj-conclusion { border-top: 2px solid var(--red); padding-top: 17px; font-size: 31px; line-height: 1.25; }
-      .swj-slide .swj-big, .swj-slide .swj-card .swj-big { font: 600 43px/1.14 var(--display); letter-spacing: -.025em; }
-      .swj-center { text-align: center; }
-      .swj-arrow { color: var(--red); font-size: 40px; font-weight: 500; text-align: center; align-self: center; }
-      .swj-flow { display: grid; grid-template-columns: 1fr 54px 1fr 54px 1fr; align-items: center; gap: 8px; }
-      .swj-flow .swj-card { min-height: 156px; justify-content: center; text-align: center; padding: 16px; }
-      pre.swj-code { padding: 18px 22px; background: #f4f0ed; font: 23px/1.42 var(--mono); white-space: pre-wrap; overflow-wrap: normal; border-radius: 10px; }
-      pre.swj-code.small { font-size: 20px; padding: 14px; }
-      .swj-slide .swj-math { font-size: 35px; text-align: center; }
-      .swj-slide table.swj-table { border-collapse: collapse; width: 100%; font-size: 25px; line-height: 1.2; table-layout: auto; }
-      .swj-table th, .swj-table td { padding: 11px 13px; border-bottom: 1px solid #d5d5d5; vertical-align: middle; text-align: left; }
-      .swj-table th { color: #5e5e5e; font-weight: 600; font-size: 22px; border-bottom: 2px solid #9a9a9a; }
-      .swj-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-      .swj-table .emph { color: var(--red); font-weight: 600; }
-      .swj-diagram { display: block; width: 100%; max-height: 445px; overflow: visible; font-family: var(--body); }
-      .swj-diagram .outline { fill: #fff; stroke: #8c8c8c; stroke-width: 2; }
-      .swj-diagram .fact { fill: #e7eef6; stroke: #415d83; stroke-width: 2.5; }
-      .swj-diagram .claim { fill: #f8ecea; stroke: #b94b40; stroke-width: 2.5; }
-      .swj-diagram text { font-size: 25px; fill: #222; text-anchor: middle; }
-      .swj-diagram .small { font-size: 21px; fill: #555; }
-      .swj-diagram .strong { font-size: 29px; font-weight: 600; }
-      .swj-diagram .label { font-size: 23px; fill: #a32020; }
-      .swj-diagram .edge { stroke: #9c2020; stroke-width: 3; fill: none; }
-      .swj-diagram .edge-muted { stroke: #777; stroke-width: 2; stroke-dasharray: 8 7; fill: none; }
-      .swj-meter { height: 13px; background: #ebebeb; border-radius: 3px; overflow: hidden; }
-      .swj-meter > span { display: block; height: 100%; background: #415d83; }
-      .swj-meter.low > span { background: #a8463a; }
-      .swj-link { align-self: flex-start; font-size: 22px; color: var(--red); text-decoration: underline; }
-      .swj-supplement { gap: 24px; }
-      .swj-supplement > h1 { font-size: 46px; }
-      .swj-supplement p { font-size: 25px; line-height: 1.3; }
-      .swj-supplement .math { font-size: 29px; }
-      .swj-supplement .supp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-      .swj-supplement .supp-row > div { border: 1px solid #a99; border-radius: 10px; padding: 18px; }
-      .swj-supplement h3 { font-size: 27px; margin-bottom: 12px; }
-
-
-      /* Application-oriented presentation, with technical details in supplements. */
-      .swj-story .slide-motion { gap: 20px; }
-      .swj-story .swj-body { gap: 24px; }
-      .story-lines { display: flex; flex-direction: column; gap: 0; }
-      .story-lines > div { display: grid; grid-template-columns: 295px minmax(0, 1fr); align-items: baseline; gap: 30px; border-bottom: 1px solid #d5d0ca; padding: 21px 0; }
-      .story-lines > div:last-child { border-bottom: 0; }
-      .story-lines h3 { font-size: 32px; color: var(--red); }
-      .swj-story .story-lines p { font-size: 32px; line-height: 1.25; }
-      .story-lines > div > div { display: flex; flex-direction: column; gap: 8px; }
-      .story-lines > div:has(.story-number) { grid-template-columns: 65px minmax(0,1fr); gap: 22px; }
-      .story-number { font: 500 33px/1.2 var(--display); color: var(--red); }
-      .swj-story .story-question { font: 600 50px/1.13 var(--display); letter-spacing: -.025em; color: #242424; padding-top: 16px; }
-      .story-quote { border-left: 5px solid var(--red); padding: 20px 30px; background: #f7f4ef; }
-      .swj-story .story-quote p { font: 400 44px/1.15 var(--serif); color: #242424; }
-      .story-quote span { display: block; font-size: 22px; color: var(--muted); margin-top: 18px; }
-      .story-object { min-height: 300px; display: flex; flex-direction: column; justify-content: center; padding: 34px; background: #f3efeb; border-left: 4px solid var(--red); gap: 16px; }
-      .story-object-title { font: 600 76px/1 var(--display); letter-spacing: -.05em; }
-      .story-object-meta { font-size: 27px; color: var(--muted); }
-      .story-stack { display: flex; flex-direction: column; gap: 18px; }
-      .story-result { border-left: 4px solid #415d83; padding: 18px 26px; background: #edf2f7; display: flex; flex-direction: column; gap: 10px; }
-      .swj-story .story-result p { font: 500 35px/1.25 var(--display); }
-      .swj-story .swj-link { align-self: flex-start; font-size: 20px; }
-      .swj-tech.secondary-slide { padding: 48px 45px 52px; gap: 14px; }
-      .swj-tech > h1 { font-size: 43px; line-height: 1.07; }
-      .swj-tech .swj-body { gap: 14px; }
-      .swj-tech .swj-grid { gap: 14px; }
-      .swj-tech .swj-card { padding: 13px 15px; gap: 8px; }
-      .swj-tech h3 { font-size: 25px; }
-      .swj-tech p, .swj-tech .swj-card p { font-size: 23px; line-height: 1.23; }
-      .swj-tech .swj-note { font-size: 18px; line-height: 1.2; }
-      .swj-tech .swj-conclusion { font-size: 24px; padding-top: 10px; }
-      .swj-tech .swj-big, .swj-tech .swj-card .swj-big { font-size: 31px; }
-      .swj-tech .swj-math { font-size: 29px; }
-      .swj-tech pre.swj-code { font-size: 18px; padding: 12px; }
-      .swj-tech pre.swj-code.small { font-size: 16px; padding: 10px; }
-      .swj-tech table.swj-table { font-size: 21px; }
-      .swj-tech .swj-table th, .swj-tech .swj-table td { padding: 8px 10px; }
-      .swj-tech .swj-table th { font-size: 18px; }
-      .swj-tech .swj-diagram { max-height: 350px; }
-      .swj-tech .swj-flow .swj-card { min-height: 120px; }
-      .swj-tech .swj-flow { grid-template-columns: 1fr 40px 1fr 40px 1fr; }
-
-    </style>
+    <link rel="stylesheet" href="../template/deck.css">
+    <link rel="stylesheet" href="presentation.css">
   </head>
   <body>
     <presentation-deck>
       <!-- ==================== SLIDE 1 ==================== -->
-      <title-page class="infinity-cover">
-        <h1>Provenance-Enhanced Statements in Knowledge Graphs: the DEC
-          approach</h1>
+      <title-page id="cover">
+        <h1>Provenance-Enhanced Statements in Knowledge Graphs: the DEC approach</h1>
         <p class="lead">Fabio Vitali</p>
         <p class="details"> <span class="venue">Presentation to members of
           Infinity Project, Bologna</span> · <span class="date">18 December
@@ -302,17 +19,49 @@
         <p><a class="secondary abstract-link" href="#abstract-details">Abstract</a></p>
       </title-page>
 
+              <embedded-sequence id="abstract-details" hidden>
+                <!-- ==================== SUPPLEMENT 4.1 ==================== -->
+                <embedded-page class="secondary-background-ivory" hidden>
+                  <h1>Abstract</h1>
+                  <p>Provenance-enhanced statements of the form "according to 𝑋, 𝜑" are
+                    pervasive in knowledge graphs, especially in domains where graph
+                    content primarily represents claims, interpretations, and hypotheses
+                    (capta) rather than observer-independent facts (data). Current
+                    provenance models can record who asserted what, but they typically
+                    treat provenance as semantically neutral, leaving underspecified how
+                    attributed claims relate to factual commitment, to one another, and to
+                    reasoning.</p>
+                  <p>In this talk I introduce DEC, a framework that interprets provenance
+                    predicates as indicators of epistemic stance and groups homogeneous
+                    sets of statements into independent cognitive worlds. Drawing on
+                    cognitive modal logics (doxastic, epistemic, and conjectural), DEC
+                    characterizes locality, rationality, and controlled permeation between
+                    cognitive worlds and a distinguished factual core (“reality”), thereby
+                    enabling reasoning over provenance-enhanced content without
+                    representing disagreements as inconsistencies.</p>
+                  <p>A DEC interpretation for RDF datasets exists that is conservative
+                    over RDF 1.2 semantics, clarifies the role of intensionality and
+                    identity (including the Superman paradox), and is illustrated by
+                    common Semantic Web representations (named graphs, quoted
+                    triples/RDF-star, and reification).</p>
+                  <p>Finally, I describe our prototype DEC reasoner (a Fuseki dataset
+                    module) supporting controlled factualisation and explicit detection of
+                    disagreements and delusions.</p>
+                </embedded-page>
+              </embedded-sequence>
+
 
 
       <!-- ==================== SLIDE 2 ==================== -->
-      <content-page class="pes-intro example-navigation">
-        <h1>Our starting point</h1>
+      <content-page id="provenance-statements">
+        <h1>Provenance-Enhanced Statements</h1>
 
 
         <div class="pes-boxes">
           <article class="card accent pes-box step">
-            <h3>provenance-enhanced statements</h3>
-            <p>Statements of the form</p>
+            <h3>Definition</h3>
+            <p>Provenance-enhanced statements (PES) are statements of the
+              form</p>
             <p class="pes-main-form">According to X, <span
               class="math">\varphi</span></p>
           </article>
@@ -328,19 +77,19 @@
             <p>Statements are logically independent</p>
             <ol class="pes-truths">
               <li class="step"><img class="pes-truth-icon"
-                src="data:image/webp;base64,UklGRgYDAABXRUJQVlA4WAoAAAAQAAAANQAAIwAAQUxQSMsAAAARR6CgbSM3diz2vvuPiICelvwPAdW2bVfNptsO9uKepXoU16ZH0kGm53rKOf/Ne6f8QUT/JwDa4e6fj7MSLB+J749lgy0XnsqqLQujZsPiquyB5VH0yNpKUdixepA33hPr3+9Gf2xbAhbExjUEYusGzmyeBbaPHw6ni0O6eZCDLzmkm8fZ4bRyiE2yy/BlV0fzZlYFws0olQA0n8gkIrf5RAb1PCD8qlKpCM0fTQZp80eWyiI0r6I+lM1fwRLq5q5gXtIBoz3x/2sHuQBWUDggFAIAADALAJ0BKjYAJAA+3V6oTqiko6ItVmtpEBuJaAC2+/p2KmSPA+X4wY0tbOw4+p0S7hGgGn4tMfXKwLIKZssyATQ1mE3tD366+3bQyNV7TjsUjnlS2iWDOHfoXDm3DJ0xA4JAAP72iYyK8WRlUnPoIq/WToqYlAWda0rRTfqgJub3luL+73LS5ytNLAijyXUya+Xsr1M1l0FJ+K5+g71lET3iO2M7Qikx9Vkg7j0zjWM/7Lapwo/f0mz1PC97mdRFVZz3KMukjVk+38QJnalJDapAwGXkKElRP0AJGVCzRq9B3FJfqo4IpkhR3HINYHu0ORCd9Tw7IQtVOHmtpPLfWwxy32RQWE0Tg1sI7wXI+KUQL8tKntyJu6+RWfm1EBRw1i8RpxIXW1dMvujXDFLVZlPZPWwyKvuArHTCyyJiOgbuwyPTFHhJOr0J1wzoIo1+rF4/RPMk1yWodMK2Eo63HAtZQL06cphqV/byNjb7lNk24T9MqOEI5u6F3aTtES0qBydzgytAKbO22E5H3voqcMF8Wc7Mv3M/QPGbraXvDn2G6fJfU8Hh44dkzfwrTmECo3/ViUZ1UindqfFmQ76qqLlekZ0D7hZJw8VAWXWN3x6pOzfrk49A8uwg1bzD0Zg/+lmJsGMLGv+7znFLEz64+vCclvdG5pijyAs4FtOjis8wT1ZC/rUL1DVt/ykrB8FavvAAAAA="
+                src="images/truth-true-true.png"
                 alt="TRUE (TRUE)"><span>According to Giorgio Vasari, Leonardo
                 painted the Mona Lisa</span></li>
               <li class="step"><img class="pes-truth-icon"
-                src="data:image/webp;base64,UklGRg4DAABXRUJQVlA4WAoAAAAQAAAANQAAIgAAQUxQSMYAAAARR6CgbSQUvw5miIgAaRf5RDi1tr1NPratqw0K5B62KOSGaLbdoGe+C2/z/zmHC4jov8K2bRuqu59AymwdH90cNCWOJLnKK0yZ6SgfJ/TUV/z6KgZMjryGjkL5rOqWYnFK1No5ylkASO7UlQPW1FbCmOpi/PQGATvtK8DxG+Dp+Hf9Qp4/AY6nANYEqOOtV4H5qZWAhnrkAJitU7FIVZ1rDjEyRRtZHp4S6XEAb42fX8FHHDX/FIbNQczc0laKCUTDO3nopidWUDggIgIAANALAJ0BKjYAIwA+3WKmTiiloyItVmtpEBuJbACxH6T8mdBhOemV7zNXcVe6AQKge5BOX9XdbL5aYtI/87ed/5DRW0Wf3cDZmQejdEIpJxErwqfvO0VnrB4BiE/DF3JL1Qr6ksvQb9wA/ujQbBDEQLXdBSOwPSj2moCqbsgKmGrzx6U73bdqU8PcFtS+KQ+6b0d4JRpXM17ud9sKXGfyk+llrcwtW52TCMOzHOQVJ0xWMeh6XI/NpF8AABXROAj2wZ5xuqx/kRQagBlGPFfyESKrTSQ3g45/ehmLqZ6mVLGNBSDq/OqR3ARMWZmFasGeraqIUdu/sDysejP1O9Dmtc4Ls7EX0oYz2/fHPzB8YxFZIhpuX9OlLmKO/k1k1G9duTQC1O/ELm648VmttbiHvoRpvu3LOyP6xkDFM9VQt4X4ZQ56UBXbDltpywYYK48DefyiduJ4frI4CyA2grmvuWUjD02Yc6RoKAqQvSxvvFav1ivMPInAPqYFjrZPzSvt3h/yW9w0tX+C6Lnc+912T7npGhGfiLc1/lgvGfcPwDmzr5vEDYfk3XsmzmQqczS1Z+Of+jn3nnXnIn+Ud/62LSvJmsueBNI9MvVGTu/P821b6ceBF9ZLCsGnlLylsfE3aGYHzjs365OzZyzXEvOXPZsOA8ljuMmneecpLPaYHvTcxBC6xClFSsmM4fADMmtQsB1hiJpwFc9tNG+BBFm/1ZAAAA=="
+                src="images/truth-true-false.png"
                 alt="TRUE (FALSE)"><span>According to Archbishop Ussher, the
                 Earth was created October 23rd, 4004b.C.</span></li>
               <li class="step"><img class="pes-truth-icon"
-                src="data:image/webp;base64,UklGRr4CAABXRUJQVlA4WAoAAAAQAAAANQAAIgAAQUxQSMgAAAARR6CgbSM3djT2vvuPiACM3u9KgGtte9rmC84MI8OoZMrMWakws9Zw9vpI/33b/v9fpzcQ0f8JgLR9vNPvKgvNuae4zSl8UqrNij6IuZXsiV3g7Ym/5ZQ+SZpLm95IPE4oLW6kaGNzR7pZYEfaBRhSbyHSmxnSfz8FsFGApw/wb32AZxTAngJs2wHG+NMrou3UcoBxSk8AaB/vKrMYUJrfFApJQOngJRbciRM0WDCOZTM8GMfJQ2pc2gDy9i3hOYBmaXH3j3UViVZQOCDQAQAA8AsAnQEqNgAjAD7dWqRNKKUjIjAVXVEQG4lsALfq7FQDDVoHSr2/fmA83jz5vOA61X0AOlHBD37YbE0bGPM9viZzH+4OTwkRBP7dYEd0AWjNc8K55WJ8PKGqcsVGmhJJevxTiOIz71AA/vd4BGDkvAN7aM0CLsasqupQGq6/BAMjD4HPub12lXWNb4fH1c+TjF1JQLKVligrFin7Rf7n4hkQGFx1IruGg2HABH/Ksi59Z9CkOhbY5E5YX8/uB92iDNZIUK4YDpBFgcs9psDbz1n9xyhS4kjSmX11DuNkkff5sP0sVzvw/9aeVgrLUutOlS3w5FYU9mzxSIV1Ts8EYtq2Xw2TnsZqJz+nmcS64ZmWXYHmhP0thQvzW5Rz2UsK1fX9xBA6dXaix+Wcet66RJVmYe2DVmgRzf/8pY2n+iVgu0OfWNuu5f9XPDznJdiiX2XtOpWxIpx0ZoUvOgaQYgq1aYlskX58Qryy5Va6vu9D4ffXvWOS8lz8XO4Lpfn/nU7vtNUV/NxxFEITYnZD8+wnsIsqroRqNN/3+P75AbkgHI1Pl0/wYAGhBAVISd6KTIojdzGIiSj7aftKbdP4QUeVP0KOR/wPr/hfKCMAAAA="
+                src="images/truth-false-true.png"
                 alt="FALSE (TRUE)"><span>According to Giorgio Vasari, Picasso
                 painted the Guernica</span></li>
               <li class="step"><img class="pes-truth-icon"
-                src="data:image/webp;base64,UklGRrACAABXRUJQVlA4WAoAAAAQAAAANAAAIwAAQUxQSM0AAAARR6CgjSQ1dTYYnz8iAqhxfzMGVG3b1jZvOLK4WQbZulneJIMt145/X/i+807ywRlE9H8CoGxd/XF468Jy75er4dhgb8uNfVVrw80h0axZeq/4ZnkimrDyTLD/w9rQsP9CrE8re1Niy10AF8S298CA2HgJrNk8HrB9+umQrR1ycijYsXQhh2LjkK8csgeHtEV2EUZmSwA/VucAWlOjAtXhlCySGmB/qvuA8II0uxJckCzEIjzKTqEcS5aRBpOmkEL/TDWhB8vhjDjcxqgFAFZQOCC8AQAA0AoAnQEqNQAkAD7dXKdMqKUjoi1WbbEQG4lsJwASrxqyYMdOYKEB+s3rsdElvgHSg+UcCL7pi//CPTbAlmCCe+jfBxTyIFsbj5rKAEQD5Ne3AYzv4rhWkk00SJZIXgAA/vC31Hv/p0JvtvZJhIIpZRsspd9q+I7E2EC8pgn0Cw1LStDKFUgSKge4Q/9V+D0QLQj0EHJ8+pJ5Ub1/Slw8jYVH87RU58xXB3HnZ01hS9Y9AhV9XifadwTNdk4dNZj9o+RCI4alcijBaU/2/+/ca37m4Mcw2ok9aSoePBSb6VzaHtVFYovR8UiDn94OOLzgKKbH9+8YA8X6kRZApep7HfS58M6KRNZSgoq9kR8BqUqVqX/VeFrboA1v+SffKsHjTW+NkrAqscUEhYQPvbqVJilFXByoB0ZnlWaGnX6ZPodsfmQ9BEYN8jenCLLqG5RYO/3tHbtDxmjKKMfxWSRilS+XnqcJVsb/21WSVImzyLMT+G8lZ0+o9//IBr+//zG1ZkjL/9EGuVe6/76hm6WClFB7Anj3LLzZ9iLx+PssLjkaChxovqI/ecx0UUhEQzx/Kfh0qfyaZ+nrkCgA"
+                src="images/truth-false-false.png"
                 alt="FALSE (FALSE)"><span>According to Einstein, the Earth was
                 created October 23rd, 4004b.C.</span></li>
             </ol>
@@ -351,21 +100,21 @@
 
 
       <!-- ==================== SLIDE 3 ==================== -->
-      <content-page class="salvator-mundi example-slide example-navigation">
-        <h1>The problem (Salvator Mundi)</h1>
+      <content-page id="salvator-mundi">
+        <h1>The famous <i>Salvator Mundi</i></h1>
 
 
-        <div class="example-builds" aria-hidden="true">
+        <div class="builds" aria-hidden="true">
           <!-- PASSO A: scatter; B: outline; C: after cleaning; D: final painting. -->
           <span class="step sm-build-a"></span><span
-          class="step sm-build-b"></span><span
-          class="step sm-build-c"></span><span class="step sm-build-d"></span>
-          </div>
+            class="step sm-build-b"></span><span
+            class="step sm-build-c"></span><span class="step sm-build-d"></span>
+        </div>
 
 
-        <div class="example-layout">
-          <div class="example-column example-image">
-            <div class="example-image-stage sm-stage"> <img class="sm-outline"
+        <div class="columns">
+          <div class="column image-column">
+            <div class="image-stage sm-stage"><img class="sm-outline"
               src="images/outline.png" alt="Unidentified Salvator Mundi"> <img
               class="sm-card"
               src="images/1280px-Andrea_Previtali%2C_Salvator_Mundi_(1519)%2C_oil_on_poplar%2C_61.6_x_53_cm%2C_National_Gallery.jpg"
@@ -398,14 +147,10 @@
               alt="Salvator Mundi after cleaning, 2006–07"> <img
               class="sm-final"
               src="images/Leonardo_da_Vinci%2C_Salvator_Mundi%2C_c.1500%2C_oil_on_walnut%2C_45.4_%C3%97_65.6_cm.jpg"
-              alt="Salvator Mundi, final restored painting"> </div>
+              alt="Salvator Mundi, final restored painting"></div>
           </div>
-
-
           <!-- Historical sources: https://www.christies.com/en/lot/lot-6110563 ; https://www.theartnewspaper.com/2022/11/18/a-timeline-of-the-450m-salvator-mundi-centuries-of-deals-disputes-and-drama ; https://iconotheca.com/artworks/leonardo-da-vinci/salvator-mundi-attributed-to-leonardo/ ; https://www.theartnewspaper.com/2024/08/19/where-is-salvator-mundi-in-storage-in-geneva-apparently ; https://en.wikipedia.org/wiki/Salvator_Mundi_(painting) -->
-
-
-          <div class="example-column example-description">
+          <div class="column text-column">
             <ul>
               <li>Around 1500, Leonardo da Vinci painted a <i>Salvator
                 Mundi</i>, a classical subject.</li>
@@ -436,13 +181,11 @@
                 attributions proposed by scholars.</li>
             </ul>
           </div>
-
-
-          <div class="example-column example-code">
-            <div class="example-code-scroll">
+          <div class="column code-column">
+            <div class="code-scroll">
               <pre class="sm-draft-case"><code>:OriginalSalvatorMundi a :painting ;
     dc:subject :christKing, :orb, :christBlessing ;
-    dc:creator :leonardodavinci ;
+    dc:creator :Leonardo ;
     dc:date "1500"^^xsd:gYear .<span data-sm-reveal="c">
 
 :newSalvatorMundi a :painting ;
@@ -470,27 +213,24 @@
 
 
       <!-- ==================== SLIDE 4 ==================== -->
-      <content-page class="vermeer example-slide example-navigation">
-        <h1>The problem (Girl Reading a Letter at an Open Window)</h1>
+      <content-page id="vermeer">
+        <h1>Vermeer's <i>Girl Reading a Letter at an Open Window</i></h1>
 
 
-        <div class="example-builds" aria-hidden="true"> <span
+        <div class="builds" aria-hidden="true"><span
           class="step build-1"></span><span class="step build-2"></span><span
-          class="step build-3"></span><span class="step build-4"></span> </div>
+          class="step build-3"></span><span class="step build-4"></span></div>
 
 
-        <div class="example-layout">
-          <div class="example-column example-image">
-            <div class="example-image-stage"> <img class="original"
+        <div class="columns">
+          <div class="column image-column">
+            <div class="image-stage"><img class="original"
               src="images/vermeer-before.jpg"
               alt="Girl Reading a Letter at an Open Window, before restoration">
               <img class="restored" src="images/vermeer-after.jpg"
-              alt="Girl Reading a Letter at an Open Window, after restoration">
-              </div>
+              alt="Girl Reading a Letter at an Open Window, after restoration"></div>
           </div>
-
-
-          <div class="example-column example-description">
+          <div class="column text-column">
             <ul>
               <li><i>Girl Reading a Letter at an Open Window</i> is a painting
                 by Jan Vermeer dated ca. 1657.</li>
@@ -504,27 +244,23 @@
                 (symbol of love) trampling on theatre masks (symbols of
                 treachery and deception).</li>
             </ul>
-            <aside class="example-note example-question">???</aside>
+            <aside class="note note-question">???</aside>
           </div>
-
-
-          <div class="example-column example-code">
-            <div class="example-code-scroll">
+          <div class="column code-column">
+            <div class="code-scroll">
               <pre><code>:girlReading a :picture ;
     dc:title "Girl Reading a Letter at an Open Window"@en,
              "Brieflezend meisje bij het venster"@nl ;
-    foaf:depiction <span class="example-iri">&lt;https://upload.wikimedia.org/wikipedia/commons/e/ef/Johannes_Vermeer_-_Girl_Reading_a_Letter_by_an_Open_Window_-_Google_Art_Project.jpg&gt;</span> ;
+    foaf:depiction <span class="iri">&lt;https://upload.wikimedia.org/wikipedia/commons/e/ef/Johannes_Vermeer_-_Girl_Reading_a_Letter_by_an_Open_Window_-_Google_Art_Project.jpg&gt;</span> ;
     dc:creator :vermeer ;
     dc:date "1657"^^xsd:gYear<span class="punct-0"> .</span><span class="punct-cont cont-0"> ;</span><span data-reveal="1">
     dc:subject :girl, :window, :letter, :unhappyLove<span class="punct-1"> .</span><span class="punct-cont cont-1"> ;</span></span><span data-reveal="3">
-    foaf:depiction <span class="example-iri">&lt;https://upload.wikimedia.org/wikipedia/commons/c/c6/Jan_Vermeer_van_Delft_-_Brieflezend_meisje_bij_het_venster_(ca._1657-59).jpg&gt;</span> ;
+    foaf:depiction <span class="iri">&lt;https://upload.wikimedia.org/wikipedia/commons/c/c6/Jan_Vermeer_van_Delft_-_Brieflezend_meisje_bij_het_venster_(ca._1657-59).jpg&gt;</span> ;
     dc:date "2021"^^xsd:gYear ;
     dc:subject :cupid, :masks, :loveWinningOverTreachery .</span></code></pre>
             </div>
-
-
-            <aside class="example-note example-final-note">Two dates, two links,
-              too many subjects.</aside>
+            <aside class="note note-final">Two dates, two links, too many
+              subjects.</aside>
           </div>
         </div>
       </content-page>
@@ -532,59 +268,51 @@
 
 
       <!-- ==================== SLIDE 5 ==================== -->
-      <content-page class="swans example-slide example-navigation">
-        <h1>The problem (I cigni di Balaka)</h1>
+      <content-page id="swans">
+        <h1>Michael Jackson and Albano Carrisi</h1>
+
+
         <!-- Historical sources: https://blogs.law.gwu.edu/mcir/case/albano-carrisi-v-michael-jackson/ ; https://abcnews.com/Entertainment/story?id=108219&page=1 ; https://catalog.afi.com/Film/59531-FREE-WILLY -->
 
 
-        <div class="example-builds" aria-hidden="true"> <span
+        <div class="builds" aria-hidden="true"><span
           class="step build-1"></span><span class="step build-2"></span><span
           class="step build-3"></span><span class="step build-4"></span><span
-          class="step build-5"></span> </div>
+          class="step build-5"></span></div>
 
 
-        <div class="example-layout">
-          <div class="example-column example-image music-excerpts">
+        <div class="columns">
+          <div class="column image-column music-excerpts">
             <div class="music-excerpt">
               <div class="music-controls"><button type="button"
                 class="music-toggle">Play</button><a
                 href="https://www.youtube.com/watch?v=jQY_QL_wvQU&amp;t=69s"
                 target="_blank" rel="noopener noreferrer">Michael Jackson — Will
                 You Be There · 1:09–1:29</a></div>
-
-
               <iframe title="Michael Jackson — Will You Be There"
                 src="https://www.youtube.com/embed/jQY_QL_wvQU?start=69&amp;end=89&amp;playsinline=1&amp;enablejsapi=1&amp;disablekb=1"
                 tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen></iframe>
             </div>
-
-
             <div class="music-excerpt" data-reveal="1">
               <div class="music-controls"><button type="button"
                 class="music-toggle">Play</button><a
                 href="https://www.youtube.com/watch?v=_l9hk3m_CFc&amp;t=41s"
                 target="_blank" rel="noopener noreferrer">Al Bano &amp; Romina
                 Power — I cigni di Balakà · 0:41.5–1:01.5</a></div>
-
-
               <iframe title="Al Bano &amp; Romina Power — I cigni di Balakà"
                 src="https://www.youtube.com/embed/_l9hk3m_CFc?start=41.5&amp;end=61.5&amp;playsinline=1&amp;enablejsapi=1&amp;disablekb=1"
                 tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen></iframe>
             </div>
-
-
             <div class="music-excerpt" data-reveal="3">
               <div class="music-controls"><button type="button"
                 class="music-toggle">Play</button><a
                 href="https://www.youtube.com/watch?v=J506sb5KP0M&amp;t=9s"
                 target="_blank" rel="noopener noreferrer">The Ink Spots — Bless
                 You (for Being an Angel) · 0:09–0:29</a></div>
-
-
               <iframe title="The Ink Spots — Bless You (for Being an Angel)"
                 src="https://www.youtube.com/embed/J506sb5KP0M?start=9&amp;end=29&amp;playsinline=1&amp;enablejsapi=1&amp;disablekb=1"
                 tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"
@@ -592,9 +320,7 @@
                 allowfullscreen></iframe>
             </div>
           </div>
-
-
-          <div class="example-column example-description">
+          <div class="column text-column">
             <ul>
               <li>In 1991, Michael Jackson releases <i>Will You Be
                 There</i>.</li>
@@ -621,10 +347,8 @@
                 and lifted the ban on the song.</li>
             </ul>
           </div>
-
-
-          <div class="example-column example-code">
-            <div class="example-code-scroll">
+          <div class="column code-column">
+            <div class="code-scroll">
               <pre><code>:willyoubethere a :song ;
     dc:creator :michaeljackson ;
     dc:date "1991"^^xsd:gYear ;
@@ -653,133 +377,149 @@
 
 
       <!-- ==================== SLIDE 6 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Three stories">
-        <h1>Three stories, one problem</h1>
+      <content-page>
+        <h1>Disagreements, evolutions, truth-making</h1>
 
 
-        <div class="swj-body">
+        <div class="page-body">
           <div class="story-lines">
             <div>
               <h3>Salvator Mundi</h3>
-              <p>Several plausible accounts of the same object.</p>
+              <p>Several competing interpretations of the same object.</p>
             </div>
-
-
             <div>
-              <h3>Vermeer</h3>
-              <p>An interpretation changes as new evidence becomes
+              <h3>Girl reading a letter</h3>
+              <p>The interpretation changes as new evidence becomes
                 available.</p>
             </div>
-
-
             <div>
               <h3>I cigni di Balakà</h3>
-              <p>The same evidence can be understood in different ways.</p>
+              <p>One interpretation becomes accepted (i.e. true within a
+                context) and changes the perception of the others.</p>
             </div>
           </div>
 
 
-          <p class="story-question">What would it mean for a knowledge graph to
-            understand the difference?</p>
+          <p class="story-question step as2">Can knowledge graphs understand
+            these occurrences?</p>
         </div>
+
+
+        <aside class="sticky step as1 thenHide"
+          style="--note-right: 300px; --note-bottom: 60px">Verdict, from Latin
+          <i>vere dictum</i> = asserted as true</aside>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 7 ==================== -->
-      <content-page class="swj-slide swj-story" toc="A curator's dilemma">
-        <h1>Imagine building a digital catalogue</h1>
+      <content-page>
+        <h1>Should we give up on multiple competing interpretations?</h1>
 
 
-        <div class="swj-body">
-          <div class="swj-grid wide">
-            <div class="story-object"><span class="swj-kicker">Salvator
-              Mundi</span><div class="story-object-title">Creator?</div><div
-              class="story-object-meta">A painting · several attributions · many
-              sources</div></div>
-
-
+        <div class="page-body">
+          <div class="two-column-grid wide">
+            <div class="story-object">
+              <span class="kicker">Salvator Mundi</span>
+              <div class="story-object-title">Who painted it?</div>
+              <div class="story-object-meta">Even if we discovered the truth
+                (and for this <b>we will not</b>), should we hide and forget
+                about the debate?</div>
+            </div>
             <div class="story-stack">
-              <article class="swj-card ">
-                <h3>One accepted author</h3>
-                <p>Easy to search, but other scholarly accounts may
-                  disappear.</p>
+              <article class="card step">
+                <h3>Only one accepted author</h3>
+                <p>Easy to search, ultimately true, but unduly simplifying a
+                  complex reality.</p>
               </article>
-              <article class="swj-card red">
+              <article class="card accent step ">
                 <h3>A list of every proposed author</h3>
-                <p>Inclusive, but a reader may mistake alternatives for joint
-                  authorship.</p>
+                <p>Inclusive, but how do we distinguish alternative authorship
+                  from joint authorship?</p>
               </article>
             </div>
           </div>
 
 
-          <p class="swj-conclusion">A catalogue should be able to report the
-            debate as well as the position it currently endorses.</p>
+          <p class="conclusion step"><b>Our stance:</b> A catalogue should be
+            able to report the debate as well as the position it currently
+            endorses.</p>
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 8 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Data and capta">
-        <h1>The things we measure, the things we interpret</h1>
+      <content-page>
+        <h1>Data, capta</h1>
 
 
-        <div class="swj-body">
-          <div class="swj-grid ">
-            <article class="swj-card soft">
+        <div class="page-body">
+          <div class="two-column-grid">
+            <article class="card soft step">
               <h3>Data</h3>
-              <p class="swj-big">Dimensions, material, location</p>
-              <p>For the catalogue, these may be relatively stable
-                descriptions.</p>
+              <p class="big smaller">Objective, measurable, real</p>
+              <p class="kicker smaller">Dimensions, material, location</p>
+              <p>In a catalogue, these are stable descriptions.</p>
             </article>
-            <article class="swj-card red">
+            <article class="card accent step">
               <h3>Capta</h3>
-              <p class="swj-big">Authorship, date, style</p>
-              <p>These often depend on evidence, interpretation and scholarly
-                judgement.</p>
+              <p class="big smaller">Subjective, learned, debatable</p>
+              <p class="kicker smaller">Authorship, date, style</p>
+              <p>These depend on evidence, interpretation and scholarly judgement.</p>
             </article>
           </div>
 
 
-          <p>Even measurements depend on how they are made and recorded. But the
-            role of provenance becomes particularly visible when the information
-            is contested.</p>
-          <p class="swj-note">The data / capta distinction: Checkland &amp;
-            Holwell; Johanna Drucker.</p>
+          <p class="step"><b>Ok:</b> even data depend on how they are made and recorded. 
+            <br>For instance the current location of Salvator Mundi is unknown.</p>
+          <p class="step">But the role of provenance becomes particularly important for capta.</p>
+          <p class="footnote">Heckland &amp; Holwell [1998]; Johanna Drucker [2011].</p>
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 9 ==================== -->
-      <content-page class="swj-slide swj-story" toc="The missing distinction">
-        <h1>We already know who said what</h1>
+      <content-page>
+        <h1>Provenance-enhanced statements (PES)</h1>
 
 
-        <div class="swj-body">
-          <div class="story-quote"><p>According to Martin Kemp, the Salvator
-            Mundi was painted by Leonardo da Vinci.</p><span>A
-            provenance-enhanced statement</span></div>
-
-
-          <div class="story-lines">
-            <div><span class="story-number">01</span><p>Did Kemp actually make
-              that attribution?</p></div>
-
-
-            <div><span class="story-number">02</span><p>Is the attribution
-              accepted by the catalogue?</p></div>
-
-
-            <div><span class="story-number">03</span><p>What else follows from
-              Kemp's account?</p></div>
+        <div class="page-body">
+          <div class="story-quote">
+            <h3><i>According to Kemp, the Salvator Mundi was painted by Leonardo da Vinci.</i></h3>
+            <h3><i>According to Franck, the Salvator Mundi was painted by Boltraffio and Salaì.</i></h3>
+            <p>We can record provenance already, with reification, named graphs, RDF-star plus PROV-O.</p>
+            <p>But what is their stance with regard to the truth of the statements?</p>
           </div>
 
 
-          <p class="swj-conclusion">These questions have different answers, even
-            when they concern exactly the same statement.</p>
+          <div class="two-column-grid">
+            <article class="card step as1">
+              <h3>Treat the inner statements as facts.</h3>
+              <p>Risk: every attribution enters the catalogue, they are all authors of the same painting.</p>
+            </article>
+            <article class="card step as1">
+              <h3>Treat the inner statements as inert</h3>
+              <p>Risk: The painting has no established author.</p>
+            </article>
+            <article class="card step as2">
+              <h3>The provenance as an annotation</h3>
+              <p>Risk: Stored but inert: nothing can be inferred from it, not even within Kemp's own account.</p>
+            </article>
+            <article class="card wish step as3">
+              <h3>The provenance as a source of truth</h3>
+              <p>All PES are reported: one is asserted, the others are only reported.</p>
+            </article>
+          </div>
+
+
+          <div class="conclusion smaller step">Current solutions (e.g. Wikidata) include:
+            <ul>
+              <li>re-asserting the winning claim as its own triple,</li>
+              <li>adding ranking to represent favorable or unfavorable stance</li>
+            </ul> 
+          </div>
         </div>
       </content-page>
 
@@ -794,489 +534,1743 @@
 
 
       <!-- ==================== SLIDE 11 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Three kinds of commitment">
-        <h1>Three ways of saying “according to”</h1>
+      <content-page>
+        <h1>According to X, <span class="math">\varphi</span></h1>
 
 
-        <div class="swj-body"> <div class="story-lines"> <div><h3>D ·
-          Belief</h3><p>A scholar maintains an interpretation. We can examine it
-          on its own terms.</p></div> <div><h3>E · Knowledge</h3><p>A finding is
-          accepted as established by the dataset. Its consequences become
-          available as facts.</p></div> <div><h3>C · Conjecture</h3><p>A
-          researcher explores a possible explanation, keeping the established
-          facts and adding compatible assumptions.</p></div> </div> <p
-          class="swj-note">Doxastic, epistemic and conjectural worlds. DEC
-          records the stance; scholarly judgement determines which stance is
-          warranted.</p> <a class="swj-link secondary"
-          href="#modal-logic-details">Mathematical background</a> </div>
+        <div class="page-body">
+          <div class="story-lines">
+            <div>
+              <h3>D · Belief</h3>
+              <p>A simple interpretation. No relation with truth. We need to
+                examine it on its own terms.</p>
+            </div>
+            <div>
+              <h3>E · Knowledge</h3>
+              <p>A finding accepted as established by the dataset. It is
+                considered a fact and its consequences also become available as
+                facts.</p>
+            </div>
+            <div>
+              <h3>C · Conjecture</h3>
+              <p>An unknown is locally assumed as true, considering also all the
+                established facts and generating the consequences locally.</p>
+            </div>
+          </div>
+
+
+          <p class="footnote">We adopt cognitive modal logic, i.e., doxastic
+            logic (for beliefs), epistemic logic (for knowledge of facts) and
+            conjectural logics (for estensions of truths).</p>
+
+
+          <a class="more-link secondary"
+            href="#modal-logic-details">Mathematical background</a>
+        </div>
       </content-page>
 
+              <embedded-sequence id="modal-logic-details" hidden>
+                <!-- ==================== SUPPLEMENT 1.1 ==================== -->
+                <embedded-page class="secondary-background-ivory" hidden>
+                  <h1>Axioms of normal modal logics</h1>
+
+
+                  <div class="supp-row">
+                    <div>
+                      <h3>K · Distribution</h3>
+                      <p class="math">\Box(p\to q)\to(\Box p\to\Box q)</p>
+                      <p>Local entailment.</p>
+                    </div>
+
+
+                    <div>
+                      <h3>D · Consistency</h3>
+                      <p class="math">\Box p\to\neg\Box\neg p</p>
+                      <p>Rationality of commitment.</p>
+                    </div>
+
+
+                    <div>
+                      <h3>T · Factivity</h3>
+                      <p class="math">\Box p\to p</p>
+                      <p>Knowledge implies truth.</p>
+                    </div>
+
+
+                    <div>
+                      <h3>4 and 5 · Introspection</h3>
+                      <p class="math">\Box p\to\Box\Box p</p>
+                      <p class="math">\neg\Box p\to\Box\neg\Box p</p>
+                    </div>
+                  </div>
+
+
+                  <p>Classical reference systems: KD45 for belief; S5 for knowledge. The
+                    paper introduces KDC for conjectural reasoning over established
+                    facts.</p>
+                </embedded-page>
+
+
+
+                <!-- ==================== SUPPLEMENT 1.2 ==================== -->
+                <embedded-page class="secondary-background-rose" hidden>
+                  <h1>Axiom C and Settle</h1>
+                  <p class="math">p\to\Box p</p>
+                  <p>C preserves established determinations in hypothetical reasoning. A
+                    conjecture extends the factual core while remaining compatible with
+                    it.</p>
+                  <p class="math">r'=r\cup\{(q,\top)\}</p>
+                  <p>Settling an undetermined proposition changes reality. Previous
+                    conjectures that contradict the new fact can now conflict with
+                    reality; the original attribution records remain available.</p>
+                </embedded-page>
+
+
+
+                <!-- ==================== SUPPLEMENT 1.3 ==================== -->
+                <embedded-page class="secondary-background-ivory" hidden>
+                  <h1>Modal collapse</h1>
+                  <p class="math">(\Box p\to p)\land(p\to\Box p)</p>
+                  <p>Unrestricted factivity and its converse would identify modal truth
+                    with ordinary truth. For DEC, epistemic and conjectural modalities
+                    have distinct roles.</p>
+                  <p>A conjecture can extend a partial reality because some atomic
+                    determinations remain open. C is understood with respect to
+                    established determinations.</p>
+                </embedded-page>
+
+
+
+                <!-- ==================== SUPPLEMENT 1.4 ==================== -->
+                <embedded-page class="secondary-background-rose" hidden>
+                  <h1>Inclusion theorem</h1>
+
+
+                  <p>For a designated consistent reality r, a cognitive world w
+                    and the corresponding logic in the paper:</p>
+
+
+                  <p
+                    class="math">\begin{array}{rcl}\mathbf{KD}&\Longleftrightarrow&w\text{
+                    is consistent}\\ \mathbf{KT}&\Longleftrightarrow&w\subseteq
+                    r\\ \mathbf{KDC}&\Longleftrightarrow&r\subseteq w,\quad
+                    w\text{ consistent}\end{array}</p>
+
+
+                  <p>These are the structural relationships used to interpret
+                    the cognitive world types.</p>
+                </embedded-page>
+              </embedded-sequence>
 
 
       <!-- ==================== SLIDE 12 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Keep theories together">
-        <h1>A theory is more than a list of statements</h1>
+               <content-page>
+                  <h1>Cognitive Worlds</h1>
 
 
-        <div class="swj-body">
-          <svg class="swj-diagram" viewBox="0 0 1160 360" role="img"
-            aria-label="Separate scholarly accounts of the painting, each preserving its authors and whether it is sole or joint authorship"><rect
-            class="outline" x="350" y="5" width="460" height="69" rx="14"/><text
-            x="580" y="48" class="strong">Salvator Mundi</text><path
-            class="edge-muted"
-            d="M580 74 V114 H192 V145 M580 114 V145 M580 114 H968 V145"/><rect
-            class="fact" x="10" y="145" width="364" height="164" rx="14"/><text
-            x="192" y="180" class="strong">Account A</text><text x="192"
-            y="225">Leonardo</text><text x="192" y="268"
-            class="small">Sole authorship</text><rect class="claim" x="398"
-            y="145" width="364" height="164" rx="14"/><text x="580" y="180"
-            class="strong">Account B</text><text x="580"
-            y="223">Leonardo + Boltraffio</text><text x="580" y="268"
-            class="small">Joint authorship</text><rect class="claim" x="786"
-            y="145" width="364" height="164" rx="14"/><text x="968" y="180"
-            class="strong">Account C</text><text x="968"
-            y="225">Luini</text><text x="968" y="268"
-            class="small">Sole authorship</text><text x="580" y="346"
-            class="small">Each account retains its own provenance and internal structure.</text></svg>
-          <p>DEC calls each coherent account a <strong>cognitive world</strong>.
-            Several people can endorse the same world, and each world may
-            contain several statements.</p>
-          <p class="swj-note">The paper's complete example contains eight
-            attribution graphs.</p>
+                  <div class="page-body">
+                    <p>A cognitive world is a collection of assertions associated
+                      with a common provenance and cognitive stance according to their relationship with <i>r</i>,
+                      the consistent factual core of the dataset (aka <i>reality</i>).</p>
+                      <p>The three cognitive stances are not disjoint, but connected by a set-theoretical relationship. </p>
+                    <inclusion-diagram aria-label="Doxastic world may overlap reality; epistemic world is a subset of reality; conjectural world contains reality">
+                      <inclusion-panel heading="Doxastic" relation="overlap" note="No inclusion required"></inclusion-panel>
+                      <inclusion-panel heading="Epistemic" relation="inside" note="w ⊆ r"></inclusion-panel>
+                      <inclusion-panel heading="Conjectural" relation="contains" note="r ⊆ w"></inclusion-panel>
+                    </inclusion-diagram>
+                    <p class="footnote">Statements do not have to have a true/false value (open-world or non-bivalence): 
+                      unassigned statements remain undetermined. This allows conjectures to propose statements without 
+                      conflicting with reality</p>
+                  </div>
+                </content-page>
+
+      
+      <!-- ==================== SLIDE 13 ==================== -->
+      <content-page>
+        <h1>Worlds as aggregations (theories)</h1>
+
+
+        <div class="page-body">
+          <branch-diagram
+              aria-label="Separate scholarly accounts of the painting, each preserving its authors and whether it is sole or joint authorship"
+              caption="A theory is not composed of individual PES: they work together as an aggregate.">
+            <branch-root>Salvator Mundi</branch-root>
+            <branch-node kind="fact" heading="According to Kemp" note="Sole authorship">
+                <p>Only Leonardo</p>
+                <pre>GRAPH :OnlyLeonardo {
+  :SalvatorMundi a :SingleAuthorWork.
+  :SalvatorMundi dc:creator :Leonardo.
+}
+                </pre>
+            </branch-node>
+            <branch-node kind="claim" heading="According to Landrus"
+              note="Joint authorship">
+                <p>Leonardo + Boltraffio</p>
+                <pre>GRAPH :OnlyLeonardo {
+  :SalvatorMundi a :MultipleAuthorWork.
+  :SalvatorMundi dc:creator :Leonardo.
+  :SalvatorMundi dc:creator :Boltraffio.
+}</pre>
+              </branch-node>
+            <branch-node kind="claim" heading="According to Franck"
+              note="Joint authorship">                
+              <p>Boltraffio + Salaì</p>
+                <pre>GRAPH :OnlyLeonardo {
+  :SalvatorMundi a :MultipleAuthorWork.
+  :SalvatorMundi dc:creator :Boltraffio.
+  :SalvatorMundi dc:creator :Salai.
+}</pre>
+</branch-node>
+          </branch-diagram>
+          <a class="more-link" href="#rdf-details">RDF representation
+            and SPARQL query</a>
         </div>
       </content-page>
 
 
 
-      <!-- ==================== SLIDE 13 ==================== -->
-      <content-page class="swj-slide swj-story" toc="What a graph can answer">
-        <h1>Ask the catalogue three different questions</h1>
-
-
-        <div class="swj-body"> <div class="story-lines"> <div><span
-          class="story-number">01</span><div><h3>Who has attributed the painting
-          to Leonardo?</h3><p>Retrieve the scholars and the accounts that name
-          him, including joint attributions.</p></div></div> <div><span
-          class="story-number">02</span><div><h3>Who is the accepted
-          author?</h3><p>Initially, the dataset in our example has no
-          answer.</p></div></div> <div><span
-          class="story-number">03</span><div><h3>Which accounts are
-          incompatible?</h3><p>Distinguish competing theories from compatible
-          claims.</p></div></div> </div> <a class="swj-link secondary"
-          href="#rdf-details">RDF representation and SPARQL query</a> </div>
-      </content-page>
-
-
-
       <!-- ==================== SLIDE 14 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Reason within an account">
-        <h1>What follows if we take a scholar's account seriously?</h1>
+      <content-page id="rdf-details">
+        <h1>Modal axioms and cognitive worlds</h1>
 
 
-        <div class="swj-body">
-          <div class="swj-grid ">
-            <article class="swj-card soft">
-              <h3>Shared background</h3>
-              <p class="swj-big">The work is a painting.</p>
-              <p>The named artists are distinct individuals.</p>
+        <div class="page-body compact">
+          <div class="two-column-grid">
+            <article class="card">
+              <h3>K · Locality</h3>
+              <p>Apply inference within the world of the premises.</p>
+              <p class="formula"><span class="math">\Box(p\to q)\to(\Box p\to\Box q)</span></p>
             </article>
-            <article class="swj-card blue">
-              <h3>One scholar's account</h3>
-              <p class="swj-big">Leonardo alone painted it.</p>
-              <p>The account specifies exactly one author.</p>
+            <article class="card">
+              <h3>D · Rationality</h3>
+              <p>A coherent world cannot maintain incompatible
+                determinations.</p>
+              <p class="formula"><span class="math">\Box p\to\neg\Box\neg p</span></p>
+            </article>
+            <article class="card blue">
+              <h3>T · Factivity</h3>
+              <p>Epistemic content permeates into reality.</p>
+              <p class="formula"><span class="math">\Box p\to p</span></p>
+            </article>
+            <article class="card wish">
+              <h3>C · Established facts</h3>
+              <p>Determinations in reality permeate into a conjecture.</p>
+              <p class="formula"><span class="math">p\to\Box p</span></p>
             </article>
           </div>
 
 
-          <div class="story-result"><span class="swj-kicker">Consequence within
-            that account</span><p>Boltraffio cannot also be its
-            author.</p></div>
-
-
-          <p class="swj-note">This conclusion belongs to that account unless the
-            dataset has endorsed it. DEC uses ordinary reasoning inside the
-            relevant world.</p>
+          <p class="footnote">In the conjectural setting, C concerns
+            established determinations; undetermined statements remain
+            available for hypotheses (open world or non-bivalence).</p>
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 15 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Compare accounts">
-        <h1>When do two scholars actually disagree?</h1>
+      <content-page>
+        <h1>Permeations</h1>
 
 
-        <div class="swj-body">
-          <div class="swj-grid ">
-            <article class="swj-card blue">
-              <h3>Account A</h3>
-              <p class="swj-big">Leonardo alone</p>
+        <div class="page-body compact">
+          <div class="two-column-grid">
+            <article class="card">
+              <h3>Locality</h3>
+              <p>Cognitive worlds are independent and separate.</p>
             </article>
-            <article class="swj-card red">
-              <h3>Account B</h3>
-              <p class="swj-big">Leonardo and Boltraffio</p>
+            <article class="card accent">
+              <h3>Permeation</h3>
+              <p>A controlled mechanism through which cognitive worlds share
+                their statements:</p>
+              <ul>
+                <li><b>inside-out</b> (T): every epistemic world contributes to
+                  reality;</li>
+                <li><b>outside-in</b> (C): reality contributes to every
+                  conjectural world.</li>
+              </ul>
             </article>
           </div>
 
 
-          <div class="story-result"><span class="swj-kicker">A conflict the
-            graph can detect</span><p>Both accounts cannot hold together if
-            authorship is exclusive in A and the two artists are
-            distinct.</p></div>
+          <permeation-diagram class="step as1"
+            aria-label="Reality holds the facts and Aristotle's discovery, which feeds the facts; reality feeds Catherine's supposition; Bruce's belief stays apart.">
+            <permeation-reality heading="Reality" in="T" out="C"></permeation-reality>
+            <permeation-facts heading="Facts"
+              note="Moby Dick is a whale · Toothless is a dragon"></permeation-facts>
+            <permeation-world stance="doxastic" kind="claim" heading="Bruce believes"
+              note="Not accepted: isolated">Whales are fish</permeation-world>
+            <permeation-world stance="epistemic" kind="fact" heading="Aristotle discovers"
+              note="Accepted, hence true">Whales are mammals</permeation-world>
+            <permeation-world stance="conjectural" kind="claim" heading="Catherine supposes"
+              note="Includes all the facts">Dragons are reptiles</permeation-world>
+          </permeation-diagram>
 
-
-          <p>A curator can identify precisely which interpretations are
-            incompatible, while preserving them both.</p>
-          <p class="swj-note">Different values are not automatically
-            contradictions. The result depends on the modelling assumptions and
-            the available reasoner.</p>
+          <h3 class="step as2">After inferences...</h3>
+          <div class="three-column-grid">
+            <article class="card accent step as4">
+              <h3>Moby Dick is a fish</h3>
+              <p>Bruce's belief, unperturbed by reality.</p>
+            </article>
+            <article class="card blue step as3">
+              <h3>Moby Dick is a mammal</h3>
+              <p>A new fact.</p>
+            </article>
+            <article class="card accent step as5">
+              <h3>Toothless is a reptile</h3>
+              <p>Inferred inside Catherine's supposition: not real, but derived
+                from reality.</p>
+            </article>
+          </div>
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 16 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Explore a hypothesis">
-        <h1>What if the hidden figure was part of Vermeer's composition?</h1>
+      <content-page>
+        <h1>Other forms of cognitive worlds</h1>
 
 
-        <div class="swj-body">
-          <div class="swj-grid ">
-            <article class="swj-card soft">
-              <h3>What we have</h3>
-              <p>An X-ray reveals a hidden figure.</p>
-              <p>The visible surface differs from the earlier composition.</p>
+        <div class="page-body">
+          <div class="two-column-grid">
+            <article class="card step">
+              <h3>Verbatim</h3>
+              <p><i>David wrote that Lassie is a dog.</i></p>
+              <p class="kicker smaller">Preserves the exact content of a source; no inference, no permeation.</p>
+              <p><i>David did not write that Lassie is a mammal.</i></p>
             </article>
-            <article class="swj-card red">
-              <h3>A hypothetical account</h3>
-              <p>Assume Cupid was part of the original composition.</p>
-              <p>Explore what that would imply for the painting's
-                iconography.</p>
+            <article class="card step">
+              <h3>Delusional</h3>
+              <p><i>Bruce thinks that whales are fish.</i></p>
+              <p class="kicker smaller">Contradicts the established reality. </p>
             </article>
+            <article class="card step">
+              <h3>Personal opinion</h3>
+              <p><i>Ann thinks that pizza is better than hot dogs.</i></p>
+              <p class="kicker smaller">Preferences and evaluations outside the factual commitments
+                of the dataset.</p>
+            </article>
+            <article class="card wish step">
+              <h3>Narrative</h3>
+              <p><i>In Harry Potter, King's Cross station is just like the real one,
+                except that it has a platform 9¾.</i></p>
+              <p class="kicker smaller">Everything is exactly as in reality, except where they are explicitly different.</p>
+            </article>
+            
           </div>
+          <aside class="sticky step" style="--note-right: 50px; --note-bottom: 120px">
+            Future works.
+          </aside>
 
 
-          <p class="swj-conclusion">A conjectural world lets a researcher
-            explore the consequences of a hypothesis alongside established
-            information, without promoting the hypothesis to fact.</p>
-          <p class="swj-note">An illustrative reconstruction of a research
-            question, not a reconstruction of every historical stage of the
-            restoration.</p>
+          <p class="footnote"></p>
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 17 ==================== -->
-      <content-page class="swj-slide swj-story" toc="When evidence changes">
-        <h1>When a finding becomes established</h1>
+      <content-page>
+        <h1>Cognitive worlds in RDF</h1>
 
 
-        <div class="swj-body">
-          <div class="swj-flow">
-            <article class="swj-card ">
-              <h3>Earlier catalogue</h3>
-              <p>Description and interpretation before restoration.</p>
+        <div class="page-body">
+          <div class="story-quote">
+            <h3><i>"Aristotle discovers that whales are mammals."</i></h3>
+          </div>
+
+
+          <div class="two-column-grid">
+            <article class="card step as1">
+              <h3>As a direct assessment</h3>
+              <p>The world itself has a declared cognitive stance.</p>
+              <pre class="listing small">:Aristotle :discovers :d1 .
+GRAPH :d1 { :Whale rdfs:subClassOf :Mammal . }
+:d1 rdf:type dec:epistemicWorld .</pre>
             </article>
-
-
-            <div class="swj-arrow">→</div>
-
-
-            <article class="swj-card red">
-              <h3>New evidence</h3>
-              <p>Technical examination and restoration.</p>
-            </article>
-
-
-            <div class="swj-arrow">→</div>
-
-
-            <article class="swj-card blue">
-              <h3>Revised catalogue</h3>
-              <p>A newly accepted description and its implications.</p>
+            <article class="card step as2">
+              <h3>As a consequence of a governing predicate</h3>
+              <p>The world obtains a cognitive stance because the pronenance predicate has a cognitve stance.</p>
+              <pre class="listing small">:Aristotle :discovers :d1 .
+GRAPH :d1 { :Whale rdfs:subClassOf :Mammal . }
+:discovers rdf:type dec:epistemicPredicate .</pre>
+              <p class="step as3">or:</p>
+              <pre class="listing small step as3">:d1 :discoveredBy :Aristotle .
+GRAPH :d1 { :Whale rdfs:subClassOf :Mammal . }
+:discoveredBy rdf:type dec:epistemicReversePredicate .</pre>
             </article>
           </div>
 
 
-          <p class="swj-conclusion">The new account can become part of the
-            catalogue's factual core. The earlier account, its author and its
-            date remain available for the history of the interpretation.</p>
-          <p class="swj-note">DEC calls the promotion of an established
-            determination settlement. Recording dates and justification requires
-            the relevant provenance metadata.</p>
+          <div class="two-column-grid">
+            <pre class="listing small plain step">dec:doxasticWorld
+dec:epistemicWorld
+dec:conjecturalWorld
+dec:delusionalWorld
+dec:verbatimWorld</pre>
+            <pre class="listing small plain step">:believes a dec:doxasticPredicate .
+:knows a dec:epistemicPredicate .
+:supposes a dec:conjecturalPredicate .
+:denies a dec:delusionalPredicate .
+:writes a dec:verbatimPredicate .</pre>
+          </div>
+
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 18 ==================== -->
-      <content-page class="swj-slide swj-story" toc="An explicit endorsement">
-        <h1>Return to Salvator Mundi</h1>
+      <content-page>
+        <h1>Reification, Named Graphs, Quoted Triples</h1>
+
+        <div class="page-body">
+          <p>Cognitive worlds are independent of RDF syntax used.</p>
+          <div class="three-column-grid">
+            <article class="card">
+              <h3>Reification</h3>
+              <pre class="listing small">:s a rdf:Statement;
+   rdf:subject :Whale ;
+   rdf:predicate rdfs:subClassOf ;
+   rdf:object :Mammal .
+:Alice :believes :s .
+:believes a dec:doxasticPredicate.</pre>
+              <p>RDF 1.0</p>
+            </article>
+
+            <article class="card">
+              <h3>Named graph</h3>
+              <pre class="listing small">GRAPH :g {
+  :Whale rdfs:subClassOf :Mammal .
+}
+:Alice :believes :g .
+:believes a dec:doxasticPredicate.</pre>
+              <p>RDF 1.1.</p>
+            </article>
+            <article class="card">
+              <h3>Quoted triple</h3>
+              <pre class="listing small">:Alice :believes
+  &lt;&lt; :Whale rdfs:subClassOf :Mammal &gt;&gt;.
+:believes a dec:doxasticPredicate.</pre>
+              <p>RDF 1.2.</p>
+            </article>
+          </div>
 
 
-        <div class="swj-body">
-          <p>Imagine a catalogue curator decides to endorse the account of
-            Leonardo as sole author.</p>
-          <svg class="swj-diagram" viewBox="0 0 1160 340" role="img"
-            aria-label="The curator endorses one of three accounts; that account contributes to accepted authorship, and the other accounts remain recorded."><defs><marker
-            id="story-endorse" viewBox="0 0 10 10" refX="9" refY="5"
-            markerWidth="7" markerHeight="7" orient="auto"><path
-            d="M0 0L10 5L0 10Z" fill="#9c2020"/></marker></defs><rect
-            class="fact" x="12" y="12" width="350" height="95" rx="14"/><text
-            x="187" y="49" class="strong">Leonardo alone</text><text x="187"
-            y="80" class="small">Account A</text><rect class="claim" x="405"
-            y="12" width="350" height="95" rx="14"/><text x="580" y="49"
-            class="strong">Joint authorship</text><text x="580" y="80"
-            class="small">Account B</text><rect class="claim" x="798" y="12"
-            width="350" height="95" rx="14"/><text x="973" y="49"
-            class="strong">Luini alone</text><text x="973" y="80"
-            class="small">Account C</text><path class="edge" d="M187 107 V197"
-            marker-end="url(#story-endorse)"/><text x="305" y="153"
-            class="label">Endorsed</text><rect class="fact" x="12" y="198"
-            width="350" height="110" rx="14"/><text x="187" y="239"
-            class="strong">Accepted author</text><text x="187"
-            y="280">Leonardo</text><rect class="outline" x="405" y="198"
-            width="743" height="110" rx="14"/><text x="776" y="239"
-            class="strong">Other accounts remain in the catalogue</text><text
-            x="776" y="280"
-            class="small">Available for research and comparison</text></svg>
-          <p class="swj-conclusion">DEC makes the curator's choice explicit. The
-            endorsement changes what the dataset treats as fact without erasing
-            the controversy.</p>
-          <p class="swj-note">Hypothetical endorsement, not a judgement on the
-            actual attribution.</p>
+          <p class="conclusion">Only named graphs may contain more than one statement. </p>
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 19 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Limits of a conclusion">
-        <h1>A disagreement with established knowledge</h1>
+      <content-page>
+        <h1>DEC and RDF semantics</h1>
 
 
-        <div class="swj-body">
-          <div class="swj-grid ">
-            <article class="swj-card ">
-              <h3>A disputed view</h3>
-              <p>A rival interpretation may be coherent on its own terms, even
-                though it conflicts with another.</p>
+        <div class="page-body compact">
+          <p>DEC does not change what RDF triples mean: it only decides which
+            graphs must be true.</p>
+
+
+          <div class="two-column-grid">
+            <article class="card">
+              <h3>RDF stays RDF</h3>
+              <p>Terms and triples keep their RDF 1.2 interpretation. No new
+                constructs; graph names outside cognitive worlds get no special
+                meaning.</p>
             </article>
-            <article class="swj-card red">
-              <h3>A rejected view</h3>
-              <p>Once the dataset establishes an incompatible fact, a previously
-                plausible world may conflict with the factual core.</p>
+            <article class="card step as1">
+              <h3>Each world has a type and a content</h3>
+              <p><b>type of</b>(w): its cognitive stance (doxastic, epistemic,
+                conjectural…).</p>
+              <p><b>content of</b>(w): its triples, whatever the RDF syntax.</p>
             </article>
           </div>
 
 
-          <p>These are useful distinctions for an archive: a controversy still
-            open, an account superseded by later evidence, or a preference for
-            which no factual test is appropriate.</p>
-          <p class="swj-note">DEC uses “delusional” as a technical label for a
-            world inconsistent with a consistent factual core. It does not
-            diagnose the agent or establish the absolute truth of the
-            dataset.</p>
+          <article class="card blue step as1">
+            <h3>Reality</h3>
+            <p class="formula"><span
+              class="math">\displaystyle r=\bigcup_{\text{type of}(w)=\mathrm{Epistemic}}\text{content of}(w)</span></p>
+            <p>N.B.: The default graph and the shared worlds are epistemic.</p>
+          </article>
+
+
+          <div class="story-result step as2">
+            <span class="kicker">Only reality has truth conditions</span>
+            <p>A dataset is satisfied in DEC exactly when its reality graph is
+              satisfied in RDF.</p>
+            <p class="formula"><span class="math">(\forall g\in\mathcal{G},\
+              J\models_{\mathrm{DEC}}g)\ \Longleftrightarrow\
+              I\models_{\mathrm{RDF}}r</span></p>
+          </div>
+
+
+          <p class="conclusion step as2">All other worlds may contradict one
+            another, contradict reality, or even be inconsistent, yet they do not make
+            the dataset inconsistent. DEC is conservative over RDF 1.2.</p>
+
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 20 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Beyond cultural heritage">
-        <h1>The same ideas apply outside a museum</h1>
+      <content-page>
+        <h1>Limits</h1>
 
 
-        <div class="swj-body">
-          <div class="story-lines">
-            <div>
-              <h3>Historical research</h3>
-              <p>Keep rival accounts of an event and the evidence supporting
-                each; follow changes in interpretation.</p>
-            </div>
-
-
-            <div>
-              <h3>Scientific research</h3>
-              <p>Explore the consequences of competing hypotheses against an
-                agreed body of observations.</p>
-            </div>
-
-
-            <div>
-              <h3>Legal knowledge</h3>
-              <p>Separate the parties' allegations, the accepted findings and
-                alternative reconstructions. Compare their consequences without
-                treating them all as established.</p>
-            </div>
+        <div class="page-body">
+          <div class="two-column-grid">
+            <article class="card">
+              <h3>Named graph</h3>
+              <p>They have identifiers, so the worlds themselves can be typed explicitly.</p>
+              <p>It is the only syntax that groups several statements explicitly.</p>
+              <pre class="listing small smaller">GRAPH :BoltraffioSalai {
+  :SalvatorMundi a :MultipleAuthorWork .
+  :SalvatorMundi dc:creator :Boltraffio .
+  :SalvatorMundi dc:creator :Salai .
+}
+:BoltraffioSalai a dec:doxasticWorld .</pre>
+            </article>
+            <article class="card step as1">
+              <h3>Quoted triples and reification</h3>
+              <p>They do not share identifiers: the worlds must take their type from the governing predicate.</p>
+              <p>Only one statement: cognitive worlds containing multplie statements are aggregated according to the same governing actor
+                and the same governing predicate.</p>
+              <pre class="listing small smaller">:Franck :thinks &lt;&lt; :SalvatorMundi a :MultipleAuthorWork &gt;&gt; .
+:Franck :thinks &lt;&lt; :SalvatorMundi dc:creator :Boltraffio &gt;&gt; .
+:Franck :thinks &lt;&lt; :SalvatorMundi dc:creator :Salai &gt;&gt; .
+:thinks a dec:doxasticPredicate .</pre>
+            </article>
           </div>
 
 
-          <p class="swj-note">These are prospective application patterns. The
-            journal evaluates the prototype on cultural-heritage data, not these
-            other domains.</p>
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 21 ==================== -->
-      <content-page class="swj-slide swj-story" toc="What remains human">
-        <h1>What DEC does, and what it leaves to us</h1>
+      <content-page>
+        <h1>Intensionality and the Superman paradox</h1>
 
 
-        <div class="swj-body">
-          <div class="swj-grid ">
-            <article class="swj-card blue">
-              <h3>What DEC can do</h3>
-              <p>Keep accounts separate.</p>
-              <p>Derive consequences and identify logical conflicts.</p>
-              <p>Propagate explicit endorsements.</p>
+        <div class="page-body">
+          <p class="smaller">DEC inherits an intensional stance from modal logics: the identity
+            of individuals does not propagate from one world to another.</p>
+
+          <div class="two-column-grid">
+            <article class="card blue">
+              <h3>Superman's paradox</h3>
+              <pre class="listing small">:Superman owl:sameAs :ClarkKent .
+    :Lois :believes &lt;&lt; :Superman :can :fly &gt;&gt; .</pre>
             </article>
-            <article class="swj-card ">
-              <h3>What scholars still decide</h3>
-              <p>Which evidence is reliable.</p>
-              <p>Whether two descriptions concern the same thing.</p>
-              <p>When an interpretation deserves acceptance.</p>
+            <article class="card accent">
+              <h3>Does this imply that</h3>
+              <pre class="listing small">:Lois :believes &lt;&lt; :ClarkKent :can :fly &gt;&gt; .</pre>??
             </article>
           </div>
 
+          <p class="smaller step as1">In DEC worlds are isolated (locality), and
+            <code>owl:sameAs</code> gets no special treatment: it applies inside
+            a world only when it is explicitly permeated into it.</p>
 
-          <p class="swj-conclusion">The point is to make the reasoning behind an
-            account visible and usable in a knowledge graph.</p>
+          <div class="two-column-grid">
+            <article class="card step as2">
+              <h3>Doxastic: no permeation</h3>
+              <pre class="listing small">:believes a dec:doxasticPredicate .
+:Superman owl:sameAs :ClarkKent .
+:Lois :believes &lt;&lt; :Superman :can :fly &gt;&gt; .</pre>
+              <p>No inference about <code>:ClarkKent</code>.</p>
+            </article>
+            <article class="card step as3">
+              <h3>Conjectural: permeation</h3>
+              <pre class="listing small">:supposes a dec:conjecturalPredicate .
+:Superman owl:sameAs :ClarkKent .
+:Lois :supposes &lt;&lt; :Superman :can :fly &gt;&gt; .</pre>
+              <p>Inferred:</p>
+              <pre class="listing small">:Lois :supposes &lt;&lt; :ClarkKent :can :fly &gt;&gt; .</pre>
+            </article>
+          </div>
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 22 ==================== -->
-      <content-page class="swj-slide swj-story"
-        toc="Using today's knowledge graphs">
-        <h1>Can we use the infrastructure we already have?</h1>
+      <content-page>
+        <h1>Using SPARQL with DEC</h1>
 
+          <p class="conclusion">Provenance and commitment can be queried with ordinary SPARQL.</p>
 
-        <div class="swj-body"> <div class="story-lines">
-          <div><h3>Wikidata</h3><p>Retain its sources and qualifiers, and make
-          the boundaries between rival accounts explicit.</p></div>
-          <div><h3>CIDOC CRM / CRMinf</h3><p>Retain the rich description of
-          attribution and argumentation, and express what acceptance means for
-          reasoning.</p></div> <div><h3>eSPARQL</h3><p>Retain the ability to ask
-          about beliefs, and distinguish further kinds of cognitive
-          commitment.</p></div> </div> <p class="swj-conclusion">DEC builds on
-          existing RDF representations and reasoning technologies.</p> <a
-          class="swj-link secondary" href="#rdf-details">Technical comparison
-          and representation details</a> </div>
+        <div class="page-body">
+          <div class="two-column-grid wide">
+            <article class="card">
+              <h3>Searching all attributions</h3>
+            <pre class="listing small">SELECT ?scholar ?author ?commitment
+WHERE {
+  ?scholar ?selects ?world .
+  ?world a ?commitment .
+  GRAPH ?world {
+    :SalvatorMundi dc:creator ?author .
+  }
+}</pre>
+            </article>
+            <article class="card">
+              <h3>Searching asserted attributions</h3>
+            <pre class="listing small">SELECT ?author 
+WHERE {
+  ?scholar ?selects ?world .
+  ?world a dec:epistemicWorld .
+  GRAPH ?world {
+    :SalvatorMundi dc:creator ?author .
+  }
+}</pre>
+            </article>
+          </div>
+<p class="conclusions">Only epistemic worlds assert statements.</p>
+
+        </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 23 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Does it work?">
-        <h1>From a conceptual framework to a working reasoner</h1>
+      <content-page>
+        <h1>Disagreements via OWL</h1>
+
+        <div class="page-body compact">
+        <p class>In DEC, two worlds disagree if they cannot be true at the same time.</p>
+        <p class="step as1">In DEC, two worlds disagree if their union is inconsistent.</p>
+
+          <p class="step as2">Tne first type of consistency checking uses the underlying reasoner (OWL, in Fuseki), creates the union of the two worlds and checks whether
+they can be satisfied together.</p>
 
 
-        <div class="swj-body"> <div class="swj-grid "><article
-          class="swj-card soft"><h3>Real data</h3><p class="swj-big">388
-          paintings</p><p>Largest Wikidata-derived dataset: about 10,000 nominal
-          triples.</p></article><article class="swj-card blue"><h3>Known
-          outcomes</h3><p class="swj-big">80 test cases</p><p>Check whether
-          expected consequences and conflicts are found.</p></article></div>
-          <div class="story-result"><span class="swj-kicker">DEC 1.0,
-          experimental results</span><p>80/80 with RDFS and OWL Micro; 78/80
-          with OWL Mini and 76/80 with OWL Full.</p></div> <p
-          class="swj-note">Largest sliced dataset, full checking configuration.
-          No unexpected positive outcomes were reported in these tests.</p> <a
-          class="swj-link secondary" href="#evaluation-details">Experimental
-          setup, reasoner architecture and detailed measurements</a> </div>
+          <div class="two-column-grid">
+            <article class="card step as3">
+              <h3>Input</h3>
+              <pre class="listing small">
+:alice :believes :aliceBelieves .
+GRAPH :aliceBelieves { :Whale rdfs:subClassOf :Mammal . }
+:bruce :believes :bruceBelieves .
+GRAPH :bruceBelieves { :Whale rdfs:subClassOf :Fish . }
+
+:Mammal owl:disjointWith :Fish .
+:believes rdf:type dec:doxasticPredicate .
+<b>[] dec:checkInconsistencies true .</b></pre>
+            </article>
+            <article class="card step as4">
+              <h3>Inferred</h3>
+              <pre class="listing small">:bruceBelieves dec:disagreesWith :aliceBelieves .</pre>
+              <p>Worlds that cannot be satisfied together disagree.</p>
+            </article>
+          </div>
+
+
+          <p class="conclusion step as3">The conflict must be expressible as an
+            inconsistency in the ontology: mammals and fish must be
+            declared disjoint.</p>
+        </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 24 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Scaling up">
-        <h1>Finding the relevant controversies</h1>
+      <content-page>
+        <h1>Disagreements via <code>dec:closedFor</code></h1>
 
 
-        <div class="swj-body"> <div class="swj-grid "><article
-          class="swj-card "><h3>Every world against every world</h3><p
-          class="swj-big">275 seconds</p><p>OWL Micro, naïve full checking on
-          the largest dataset.</p></article><article
-          class="swj-card blue"><h3>Compare related worlds</h3><p
-          class="swj-big">7.7 seconds</p><p>The same nominal dataset,
-          partitioned into relevant components.</p></article></div> <p>A graph
-          containing many independent paintings should not need to compare every
-          account of one painting with every account of all the others.</p> <p
-          class="swj-note">Measured DEC 1.0 times; slices prepared by hand,
-          preparation time excluded. More expressive reasoning remains more
-          costly.</p> <a class="swj-link secondary"
-          href="#evaluation-details">Detailed performance results</a> </div>
+        <div class="page-body compact">
+          <p>Under the open world assumption, two different creators are not a
+            contradiction: they may be co-authors, or the same person.</p>
+          <p class="step as1">Tne second type of consistency checking uses the 
+            DEC reasoner for local closed-world specifications.</p>
+          <p class="step as2">Statement <code>dec:closedFor</code> declares that, for a given predicate,
+            worlds assigning different objects to the same subject are
+            incompatible.</p>
+
+
+          <div class="two-column-grid">
+            <article class="card step as3">
+              <h3>Input</h3>
+              <pre class="listing small">:Kemp :believes :OnlyLeonardo .
+GRAPH :OnlyLeonardo {
+  :SalvatorMundi dc:creator :Leonardo .
+}
+
+:Franck :believes :BoltraffioSalai .
+GRAPH :BoltraffioSalai {
+  :SalvatorMundi dc:creator :Boltraffio .
+  :SalvatorMundi dc:creator :Salai .
+}
+
+:believes rdf:type dec:doxasticPredicate .
+<b>rdf:subject dec:closedFor dc:creator .</b></pre>
+            </article>
+            <article class="card step as4">
+              <h3>Inferred</h3>
+              <pre class="listing small">:BoltraffioSalai dec:disagreesWith :OnlyLeonardo .</pre>
+              <p>Computed by the DEC reasoner itself, without the OWL reasoner.</p>
+            </article>
+          </div>
+
+
+          <p class="conclusion step as3">The closure is local to the predicate:
+            it does not change the semantics of <code>dc:creator</code>, nor does
+            it make RDF closed-world.</p>
+        </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 25 ==================== -->
-      <content-page class="swj-slide swj-story" toc="The next question">
-        <h1>And what if scholars talk about one another?</h1>
+      <content-page>
+        <h1>Delusional worlds</h1>
 
 
-        <div class="swj-body">
-          <div class="story-quote"><p>Alice suspects that Bruce believes that
-            the painting was made by Leonardo.</p><span>An attribution about
-            another attribution</span></div>
+        <div class="page-body compact">
+          <p>A world is delusional when adding its content to reality yields an
+            inconsistency: it contains something that contradicts what is established.</p>
+
+          <div class="two-column-grid">
+            <article class="card">
+              <h3>Input</h3>
+              <pre class="listing small smaller">:Mammal owl:disjointWith :Fish .
+
+:aristotle :discovers :aristotleDiscovers .
+GRAPH :aristotleDiscovers { :Whale rdfs:subClassOf :Mammal . }
+
+:bruce :believes :bruceBelieves .
+GRAPH :bruceBelieves { :Whale rdfs:subClassOf :Fish . }
+
+<b>:discovers rdf:type dec:epistemicPredicate .</b>
+:believes rdf:type dec:doxasticPredicate .
+[] dec:checkInconsistencies true .</pre>
+            </article>
+            <article class="card step as2">
+              <h3>Inferred</h3>
+              <p>Bruce's belief contradicts reality, which includes Aristotle's
+                discovery. Since Aristotle's view is considered epistemic, and 
+                therefore true, Bruce's world is considered delusional.</p>
+              <pre class="listing small smaller">:bruceBelieves dec:disagreesWith :aristotleDiscovers .
+:bruceBelieves dec:disagreesWith dec:reality .
+:bruceBelieves rdf:type dec:doxasticWorld, dec:delusionalWorld .</pre>
+            </article>
+          </div>
 
 
-          <p>A historian may report a scholar's interpretation, contest another
-            scholar's report, or endorse only a part of it.</p>
-          <p class="story-question">Which conclusions can travel through those
-            layers of provenance?</p>
-          <p class="swj-note">Nested cognitive worlds, more general
-            relationships between theories and the evolution of knowledge are
-            the next research directions identified in the paper.</p>
+          <p class="conclusion step as3">Delusion is relative to the current
+            reality: if what is accepted changes, the worlds are reclassified.
+            Personal opinions can disagree without being delusional, because
+            reality contains no fact against them.</p>
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 26 ==================== -->
-      <content-page class="swj-slide swj-story" toc="Conclusion">
-        <h1>A knowledge graph that remembers the debate</h1>
+      <content-page>
+        <h1>Settling a hypothesis</h1>
 
 
-        <div class="swj-body">
-          <div class="story-lines">
-            <div>
-              <h3>Preserve</h3>
-              <p>The alternative accounts and the people who proposed them.</p>
-            </div>
+        <div class="page-body compact">
+          <p>Suppose that the dataset curator decides for the Leonardo
+            hypothesis.</p>
 
 
-            <div>
-              <h3>Understand</h3>
-              <p>What each account implies and where the accounts are
-                incompatible.</p>
-            </div>
-
-
-            <div>
-              <h3>Change</h3>
-              <p>What the dataset currently accepts, without losing the previous
-                interpretations.</p>
-            </div>
+          <div class="two-column-grid">
+            <article class="card">
+              <h3>The dataset</h3>
+              <pre class="listing small">:Kemp :believes :OnlyLeonardo .
+  # dc:creator :Leonardo
+:Franck :believes :BoltraffioSalai .
+  # dc:creator :Boltraffio, :Salai
+rdf:subject dec:closedFor dc:creator .</pre>
+            </article>
+            <article class="card accent step as1">
+              <h3>One epistemic statement settles it</h3>
+              <pre class="listing small">:curator :endorses :OnlyLeonardo .
+:endorses rdf:type dec:epistemicPredicate .</pre>
+            </article>
           </div>
 
 
-          <p class="story-question">The history of knowledge is itself
-            knowledge.</p>
-          <p class="swj-note">DEC prototype: <a class="swj-link"
-            href="https://w3id.org/conjectures/dec" target="_blank"
-            rel="noopener">interactive demonstrator</a>.</p>
+          <article class="card step as2">
+            <h3>Inferred</h3>
+            <pre class="listing small">GRAPH dec:reality { :SalvatorMundi dc:creator :Leonardo . }
+:OnlyLeonardo rdf:type dec:epistemicWorld .
+:BoltraffioSalai dec:disagreesWith dec:reality .
+:BoltraffioSalai rdf:type dec:delusionalWorld .</pre>
+            <p>Leonardo is now asserted; every attribution to someone else
+              becomes delusional.</p>
+          </article>
+
+
+          <p class="conclusion step as3">With <code>dec:closedFor</code> there is
+            no need to state that Boltraffio and Salaì are not the creators: the
+            alternatives become delusional by themselves.</p>
         </div>
       </content-page>
 
 
 
       <!-- ==================== SLIDE 27 ==================== -->
+      <content-page>
+        <h1>How does DEC relate to existing models?</h1>
+
+
+        <div class="page-body compact">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>What it represents particularly well</th>
+                <th>What DEC adds</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Wikidata</strong></td>
+                <td>Statement-level sources, qualifiers and
+                  ranks.</td>
+                <td>Explicit grouping of compatible claims into rival
+                  hypotheses.</td>
+              </tr>
+              <tr>
+                <td><strong>CIDOC CRM / CRMinf</strong></td>
+                <td>Attribution acts, propositions, beliefs and their
+                  justification.</td>
+                <td>Dataset-level factual commitment and controlled
+                  permeation; ordinary OWL checks.</td>
+              </tr>
+              <tr>
+                <td><strong>eSPARQL</strong></td>
+                <td>Queries over agent beliefs, including explicit
+                  negative beliefs.</td>
+                <td>Differentiated cognitive stances and inference
+                  from epistemic endorsement.</td>
+              </tr>
+            </tbody>
+          </table>
+
+
+          <p class="conclusion">DEC can complement these
+            representations by associating existing provenance
+            vocabulary and proposition sets with cognitive
+            semantics.</p>
+        </div>
+      </content-page>
+
+
+
+      <!-- ==================== SLIDE 28 ==================== -->
+      <content-page>
+        <h1>Can we use the infrastructure we already have?</h1>
+
+
+        <div class="page-body compact">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>What we retain</th>
+                <th>What DEC makes explicit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Wikidata</strong></td>
+                <td>Its sources and qualifiers.</td>
+                <td>The boundaries between rival accounts.</td>
+              </tr>
+              <tr>
+                <td><strong>CIDOC CRM / CRMinf</strong></td>
+                <td>The rich description of attribution and
+                  argumentation.</td>
+                <td>What acceptance means for reasoning.</td>
+              </tr>
+              <tr>
+                <td><strong>eSPARQL</strong></td>
+                <td>The ability to ask about beliefs.</td>
+                <td>Further kinds of cognitive commitment.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="conclusion">DEC builds on existing RDF representations and
+            reasoning technologies.</p>
+
+
+          <a class="more-link" href="#rdf-details">Technical
+            comparison and representation details</a>
+        </div>
+      </content-page>
+
+
+
+      <!-- ==================== SLIDE 29 ==================== -->
+      <content-page>
+        <h1>Conclusions</h1>
+
+
+        <div class="page-body">
+          <div class="story-lines">
+            <div>
+              <h3>Provenance as stance</h3>
+              <p>Provenance relations tell how a claim is held; claims with the
+                same provenance form cognitive worlds.</p>
+            </div>
+            <div>
+              <h3>Locality and permeation</h3>
+              <p>Competing accounts coexist without inconsistency; inference
+                applies where commitment is warranted.</p>
+            </div>
+            <div>
+              <h3>Still RDF</h3>
+              <p>Only reality has truth conditions, whatever the syntax: DEC is
+                conservative over RDF 1.2.</p>
+            </div>
+            <div>
+              <h3>Debates, not just data</h3>
+              <p>Disagreement, delusion and settlement are derived by the
+                reasoner.</p>
+            </div>
+          </div>
+
+
+          <p class="story-question step as1">The history of knowledge is itself
+            knowledge.</p>
+
+
+          <p class="footnote">Further paths: <a class="more-link secondary" href="#queries">Querying cognitive worlds</a> ·
+            <a class="more-link secondary" href="#case-studies">The case studies revisited</a> ·
+            <a class="more-link secondary" href="#implementation">Implementation and evaluation</a> ·
+            <a class="more-link secondary" href="#outlook">Outlook</a>.</p>
+
+
+          <p class="footnote">DEC prototype: <a class="more-link"
+            href="https://w3id.org/conjectures/dec" target="_blank"
+            rel="noopener">interactive demonstrator</a>.</p>
+        </div>
+      </content-page>
+
+              <embedded-sequence id="queries" hidden>
+              <!-- ==================== SUB-SLIDE Querying cognitive worlds ==================== -->
+              <embedded-page class="secondary-background-ivory" hidden> 
+                <h1>Ask the catalogue three different questions</h1>
+
+
+                <div class="page-body">
+                  <div class="story-lines">
+                    <div>
+                      <span class="story-number">01</span>
+                      <div>
+                        <h3>Who has attributed the painting to Leonardo?</h3>
+                        <p>Retrieve the scholars and the accounts that name him,
+                          including joint attributions.</p>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="story-number">02</span>
+                      <div>
+                        <h3>Who is the accepted author?</h3>
+                        <p>Initially, the dataset in our example has no answer.</p>
+                      </div>
+                    </div>
+                    <div>
+                      <span class="story-number">03</span>
+                      <div>
+                        <h3>Which accounts are incompatible?</h3>
+                        <p>Distinguish competing theories from compatible claims.</p>
+                      </div>
+                    </div>
+                  </div>
+
+
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Querying cognitive worlds ==================== -->
+              <embedded-page class="secondary-background-rose" hidden>
+                <h1>What follows if we take a scholar's account seriously?</h1>
+
+
+                <div class="page-body">
+                  <div class="two-column-grid">
+                    <article class="card soft">
+                      <h3>Shared background</h3>
+                      <p class="big">The work is a painting.</p>
+                      <p>The named artists are distinct individuals.</p>
+                    </article>
+                    <article class="card blue">
+                      <h3>One scholar's account</h3>
+                      <p class="big">Leonardo alone painted it.</p>
+                      <p>The account specifies exactly one author.</p>
+                    </article>
+                  </div>
+
+
+                  <div class="story-result"><span class="kicker">Consequence within
+                    that account</span><p>Boltraffio cannot also be its
+                    author.</p></div>
+
+
+                  <p class="footnote">This conclusion belongs to that account unless the
+                    dataset has endorsed it. DEC uses ordinary reasoning inside the
+                    relevant world.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Querying cognitive worlds ==================== -->
+              <embedded-page class="secondary-background-ivory" hidden>
+                <h1>When do two scholars actually disagree?</h1>
+
+
+                <div class="page-body">
+                  <div class="two-column-grid">
+                    <article class="card blue">
+                      <h3>Account A</h3>
+                      <p class="big">Leonardo alone</p>
+                    </article>
+                    <article class="card accent">
+                      <h3>Account B</h3>
+                      <p class="big">Leonardo and Boltraffio</p>
+                    </article>
+                  </div>
+
+
+                  <div class="story-result"><span class="kicker">A conflict the
+                    graph can detect</span><p>Both accounts cannot hold together if
+                    authorship is exclusive in A and the two artists are
+                    distinct.</p></div>
+
+
+                  <p>A curator can identify precisely which interpretations are
+                    incompatible, while preserving them both.</p>
+                  <p class="footnote">Different values are not automatically
+                    contradictions. The result depends on the modelling assumptions and
+                    the available reasoner.</p>
+                </div>
+              </embedded-page>
+              </embedded-sequence>
+
+
+
+              <embedded-sequence id="case-studies" hidden>
+              <!-- ==================== SUB-SLIDE The case studies revisited ==================== -->
+              <embedded-page class="secondary-background-ivory" hidden>
+                <h1>What if the hidden figure was part of Vermeer's composition?</h1>
+
+
+                <div class="page-body">
+                  <div class="two-column-grid">
+                    <article class="card soft">
+                      <h3>What we have</h3>
+                      <p>An X-ray reveals a hidden figure.</p>
+                      <p>The visible surface differs from the earlier composition.</p>
+                    </article>
+                    <article class="card accent">
+                      <h3>A hypothetical account</h3>
+                      <p>Assume Cupid was part of the original composition.</p>
+                      <p>Explore what that would imply for the painting's
+                        iconography.</p>
+                    </article>
+                  </div>
+
+
+                  <p class="conclusion">A conjectural world lets a researcher
+                    explore the consequences of a hypothesis alongside established
+                    information, without promoting the hypothesis to fact.</p>
+                  <p class="footnote">An illustrative reconstruction of a research
+                    question, not a reconstruction of every historical stage of the
+                    restoration.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE The case studies revisited ==================== -->
+              <embedded-page class="secondary-background-rose" hidden>
+                <h1>When a finding becomes established</h1>
+
+
+                <div class="page-body">
+                  <div class="flow">
+                    <article class="card">
+                      <h3>Earlier catalogue</h3>
+                      <p>Description and interpretation before restoration.</p>
+                    </article>
+
+
+                    <div class="arrow">→</div>
+
+
+                    <article class="card accent">
+                      <h3>New evidence</h3>
+                      <p>Technical examination and restoration.</p>
+                    </article>
+
+
+                    <div class="arrow">→</div>
+
+
+                    <article class="card blue">
+                      <h3>Revised catalogue</h3>
+                      <p>A newly accepted description and its implications.</p>
+                    </article>
+                  </div>
+
+
+                  <p class="conclusion">The new account can become part of the
+                    catalogue's factual core. The earlier account, its author and its
+                    date remain available for the history of the interpretation.</p>
+                  <p class="footnote">DEC calls the promotion of an established
+                    determination settlement. Recording dates and justification requires
+                    the relevant provenance metadata.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE The case studies revisited ==================== -->
+              <embedded-page class="secondary-background-ivory" hidden>
+                <h1>Return to Salvator Mundi</h1>
+
+
+                <div class="page-body">
+                  <p>Imagine a catalogue curator decides to endorse the account of
+                    Leonardo as sole author.</p>
+                  <endorsement-diagram aria-label="The curator endorses one of three accounts; that account contributes to accepted authorship, and the other accounts remain recorded.">
+                    <endorsement-account kind="fact" note="Account A" endorsed="Endorsed">Leonardo alone</endorsement-account>
+                    <endorsement-account kind="claim" note="Account B">Joint authorship</endorsement-account>
+                    <endorsement-account kind="claim" note="Account C">Luini alone</endorsement-account>
+                    <endorsement-result heading="Accepted author">Leonardo</endorsement-result>
+                    <endorsement-rest note="Available for research and comparison">Other accounts remain in the catalogue</endorsement-rest>
+                  </endorsement-diagram>
+                  <p class="conclusion">DEC makes the curator's choice explicit. The
+                    endorsement changes what the dataset treats as fact without erasing
+                    the controversy.</p>
+                  <p class="footnote">Hypothetical endorsement, not a judgement on the
+                    actual attribution.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE The case studies revisited ==================== -->
+              <embedded-page class="secondary-background-rose" hidden>
+                <h1>A disagreement with established knowledge</h1>
+
+
+                <div class="page-body">
+                  <div class="two-column-grid">
+                    <article class="card">
+                      <h3>A disputed view</h3>
+                      <p>A rival interpretation may be coherent on its own terms, even
+                        though it conflicts with another.</p>
+                    </article>
+                    <article class="card accent">
+                      <h3>A rejected view</h3>
+                      <p>Once the dataset establishes an incompatible fact, a previously
+                        plausible world may conflict with the factual core.</p>
+                    </article>
+                  </div>
+
+
+                  <p>These are useful distinctions for an archive: a controversy still
+                    open, an account superseded by later evidence, or a preference for
+                    which no factual test is appropriate.</p>
+                  <p class="footnote">DEC uses “delusional” as a technical label for a
+                    world inconsistent with a consistent factual core. It does not
+                    diagnose the agent or establish the absolute truth of the
+                    dataset.</p>
+                </div>
+              </embedded-page>
+              </embedded-sequence>
+
+
+
+              <embedded-sequence id="implementation" hidden>
+              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
+              <embedded-page class="secondary-background-ivory" hidden>
+                <h1>From a conceptual framework to a working reasoner</h1>
+
+
+                <div class="page-body">
+                  <div class="two-column-grid">
+                    <article class="card soft">
+                      <h3>Real data</h3>
+                      <p class="big">388 paintings</p>
+                      <p>Largest Wikidata-derived dataset: about 10,000 nominal
+                        triples.</p>
+                    </article>
+                    <article class="card blue">
+                      <h3>Known outcomes</h3>
+                      <p class="big">80 test cases</p>
+                      <p>Check whether expected consequences and conflicts are
+                        found.</p>
+                    </article>
+                  </div>
+
+
+                  <div class="story-result">
+                    <span class="kicker">DEC 1.0, experimental results</span>
+                    <p>80/80 with RDFS and OWL Micro; 78/80 with OWL Mini and 76/80 with
+                      OWL Full.</p>
+                  </div>
+
+
+                  <p class="footnote">Largest sliced dataset, full checking
+                    configuration. No unexpected positive outcomes were reported in
+                    these tests.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
+              <embedded-page class="secondary-background-rose" hidden>
+                <h1>Finding the relevant controversies</h1>
+
+
+                <div class="page-body">
+                  <div class="two-column-grid">
+                    <article class="card">
+                      <h3>Every world against every world</h3>
+                      <p class="big">275 seconds</p>
+                      <p>OWL Micro, naïve full checking on the largest dataset.</p>
+                    </article>
+                    <article class="card blue">
+                      <h3>Compare related worlds</h3>
+                      <p class="big">7.7 seconds</p>
+                      <p>The same nominal dataset, partitioned into relevant
+                        components.</p>
+                    </article>
+                  </div>
+
+
+                  <p>A graph containing many independent paintings should not need to
+                    compare every account of one painting with every account of all the
+                    others.</p>
+
+
+                  <p class="footnote">Measured DEC 1.0 times; slices prepared by hand,
+                    preparation time excluded. More expressive reasoning remains more
+                    costly.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
+              <embedded-page class="secondary-background-ivory" hidden>
+                <h1>Reasoning over a dataset of worlds</h1>
+
+
+                <div class="page-body">
+                  <div class="flow">
+                    <article class="card">
+                      <h3>RDF dataset</h3>
+                      <p>Graphs, reification, quoted triples</p>
+                    </article>
+                    <div class="arrow">→</div>
+                    <article class="card accent">
+                      <h3>DEC layer</h3>
+                      <p>World recognition, typing, permeation</p>
+                    </article>
+                    <div class="arrow">→</div>
+                    <article class="card blue">
+                      <h3>Base reasoner</h3>
+                      <p>Local RDFS or OWL inference</p>
+                    </article>
+                  </div>
+
+
+                  <div class="two-column-grid">
+                    <article class="card soft">
+                      <h3>Conflict checks (optional)</h3>
+                      <p><code>dec:checkInconsistencies</code> and
+                        <code>dec:closedFor</code></p>
+                    </article>
+                    <article class="card soft">
+                      <h3>Query answering</h3>
+                      <p>World content, <code>dec:reality</code>, disagreement
+                        and delusional-world annotations.</p>
+                    </article>
+                  </div>
+
+
+                  <p class="footnote">DEC 1.0, Apache Jena / Fuseki. <a
+                    class="more-link" href="https://w3id.org/conjectures/dec"
+                    target="_blank" rel="noopener">Interactive
+                    demonstrator</a></p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
+              <embedded-page class="secondary-background-rose" hidden>
+                <h1>Can this work on real cultural-heritage data?</h1>
+
+
+                <div class="page-body">
+                  <div class="two-column-grid wide">
+                    <article class="card">
+                      <h3>Wikidata paintings, 1400–1599</h3>
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Nominal triples</th>
+                            <th class="num">Paintings</th>
+                            <th class="num">Disputed</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>2,500</td>
+                            <td class="num">63</td>
+                            <td class="num">7</td>
+                          </tr>
+                          <tr>
+                            <td>5,000</td>
+                            <td class="num">159</td>
+                            <td class="num">17</td>
+                          </tr>
+                          <tr>
+                            <td>10,000</td>
+                            <td class="num">388</td>
+                            <td class="num">40</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <p class="footnote">Synthetic additions: 20, 40 and 80
+                        tests; six additional identity situations as
+                        background controls.</p>
+                    </article>
+                    <article class="card blue">
+                      <h3>Four kinds of expected outcome</h3>
+                      <p>T1 · Local / permeated inference</p>
+                      <p>T2 · Closure disagreement</p>
+                      <p>T3 · OWL disagreement</p>
+                      <p>T4 · Delusional worlds</p>
+                      <p class="footnote">Expected outcomes specified before
+                        the trials, by entailment regime.</p>
+                    </article>
+                  </div>
+
+
+                  <p class="footnote">Jena 4.8.0 · RDFS, OWL Micro, Mini and
+                    Full · 14 cores, 24 GB RAM. Augmented datasets: 2,840 /
+                    5,722 / 11,457 triples.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
+              <embedded-page class="secondary-background-ivory" hidden>
+                <h1>Where does the computational cost arise?</h1>
+
+
+                <div class="page-body">
+                  <div class="three-column-grid">
+                    <article class="card">
+                      <h3>A · Inference</h3>
+                      <p>World recognition, permeation and local
+                        entailment.</p>
+                    </article>
+                    <article class="card">
+                      <h3>B · A + Closure</h3>
+                      <p>Disagreements based on declared closed
+                        predicates.</p>
+                    </article>
+                    <article class="card accent">
+                      <h3>C · B + OWL checks</h3>
+                      <p>Consistency of pairs of worlds.</p>
+                    </article>
+                  </div>
+
+
+                  <p class="formula"><span
+                    class="math">\frac{n(n-1)}{2}</span></p>
+
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>10,000 nominal triples · seconds</th>
+                        <th class="num">A</th>
+                        <th class="num">B</th>
+                        <th class="num">C</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>RDFS</td>
+                        <td class="num">1.8</td>
+                        <td class="num">5.6</td>
+                        <td class="num">8.7</td>
+                      </tr>
+                      <tr>
+                        <td>OWL Micro</td>
+                        <td class="num">2.8</td>
+                        <td class="num">8.4</td>
+                        <td class="num">275</td>
+                      </tr>
+                      <tr>
+                        <td>OWL Mini</td>
+                        <td class="num">74.6</td>
+                        <td class="num">&gt;120</td>
+                        <td class="num">&gt;600</td>
+                      </tr>
+                      <tr>
+                        <td>OWL Full</td>
+                        <td class="num">&gt;120</td>
+                        <td class="num">&gt;120</td>
+                        <td class="num">&gt;600</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+
+                  <p class="footnote">Number of pairwise checks in the naïve
+                    procedure: n(n−1)/2. DEC 1.0 as published; wall-clock
+                    seconds; > indicates a timeout.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
+              <embedded-page class="secondary-background-rose"
+                hidden>
+                <h1>Compare only the relevant worlds</h1>
+
+
+                <div class="page-body">
+                  <slicing-diagram aria-label="All-pairs checks versus checks restricted to independent components">
+                    <slicing-side heading="Whole dataset" note="15 pair checks in this illustration"></slicing-side>
+                    <slicing-side heading="Sliced dataset" note="6 within-component checks"></slicing-side>
+                  </slicing-diagram>
+
+
+                  <div class="two-column-grid">
+                    <article class="card">
+                      <h3>Infrastructure</h3>
+                      <p>More memory, parallel independent trials.</p>
+                    </article>
+                    <article class="card accent">
+                      <h3>Slicing</h3>
+                      <p>Connected components of works, with relevant shared schema.
+                        Fewer comparisons, eight parallel processes.</p>
+                    </article>
+                  </div>
+
+
+                  <p class="footnote">The experiment used hand-prepared slices outside
+                    DEC 1.0; automatic dependency-driven slicing is future work in
+                    this paper.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
+              <embedded-page class="secondary-background-ivory" hidden>
+                <h1>Execution times: the effect of slicing</h1>
+
+
+                <div class="page-body">
+                  <p>Configuration C · 10,000 nominal triples · all conflict
+                    checks enabled</p>
+
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Engine</th>
+                        <th class="num">Naïve (s)</th>
+                        <th class="num">Infrastructure (s)</th>
+                        <th class="num">Sliced (s)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>RDFS</td>
+                        <td class="num">8.7</td>
+                        <td class="num">15.9</td>
+                        <td class="num"><strong>2.7</strong></td>
+                      </tr>
+                      <tr>
+                        <td>OWL Micro</td>
+                        <td class="num">275</td>
+                        <td class="num">&gt;300</td>
+                        <td class="num"><strong>7.7</strong></td>
+                      </tr>
+                      <tr>
+                        <td>OWL Mini</td>
+                        <td class="num">&gt;600</td>
+                        <td class="num">&gt;300</td>
+                        <td class="num"><strong>69.0</strong></td>
+                      </tr>
+                      <tr>
+                        <td>OWL Full</td>
+                        <td class="num">&gt;600</td>
+                        <td class="num">&gt;300</td>
+                        <td class="num"><strong>77.6</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+
+                  <div class="two-column-grid">
+                    <article class="card blue">
+                      <h3>OWL Micro</h3>
+                      <p class="big">275 s → 7.7 s</p>
+                      <p>About 36× faster in this experiment.</p>
+                    </article>
+                    <article class="card">
+                      <h3>Peak memory</h3>
+                      <p class="big">≈ 2 GB</p>
+                      <p>Per sliced process at most, with eight processes in
+                        parallel.</p>
+                    </article>
+                  </div>
+
+
+                  <p class="footnote">Wall-clock seconds; > denotes timeout.
+                    Slicing preparation time is excluded. No claim of
+                    automatic slicing or total memory reduction is
+                    implied.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Implementation and evaluation ==================== -->
+              <embedded-page class="secondary-background-rose" hidden>
+                <h1>How many expected outcomes were recovered?</h1>
+
+
+                <div class="page-body">
+                  <p>Largest sliced dataset · Configuration C · 80 expected
+                    outcomes per engine</p>
+
+
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Engine</th>
+                        <th>Agreement with expectations</th>
+                        <th class="num">Cases</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>RDFS</td>
+                        <td>
+                          <div class="meter"><span
+                            style="width:100%"></span></div>
+                        </td>
+                        <td class="num">80 / 80</td>
+                      </tr>
+                      <tr>
+                        <td>OWL Micro</td>
+                        <td>
+                          <div class="meter"><span
+                            style="width:100%"></span></div>
+                        </td>
+                        <td class="num">80 / 80</td>
+                      </tr>
+                      <tr>
+                        <td>OWL Mini</td>
+                        <td>
+                          <div class="meter low"><span
+                            style="width:97.5%"></span></div>
+                        </td>
+                        <td class="num">78 / 80</td>
+                      </tr>
+                      <tr>
+                        <td>OWL Full</td>
+                        <td>
+                          <div class="meter low"><span
+                            style="width:95%"></span></div>
+                        </td>
+                        <td class="num">76 / 80</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+
+                  <div class="two-column-grid">
+                    <article class="card blue">
+                      <h3>What worked</h3>
+                      <p>No unexpected positive outcome in the benchmark;
+                        local and epistemic inference behaved as expected.</p>
+                    </article>
+                    <article class="card">
+                      <h3>What was missed</h3>
+                      <p>Two closure cases depend on scanning order. OWL Full
+                        also misses two conflicts because of its rule
+                        implementation.</p>
+                    </article>
+                  </div>
+
+
+                  <p class="footnote">DEC 1.0 results reported in the SWJ
+                    manuscript, not measurements of DEC 2.0.</p>
+                </div>
+              </embedded-page>
+              </embedded-sequence>
+
+
+
+              <embedded-sequence id="outlook" hidden>
+              <!-- ==================== SUB-SLIDE Outlook ==================== -->
+              <embedded-page class="secondary-background-ivory" hidden>
+                <h1>The same ideas apply outside a museum</h1>
+
+
+                <div class="page-body">
+                  <div class="story-lines">
+                    <div>
+                      <h3>Historical research</h3>
+                      <p>Keep rival accounts of an event and the evidence supporting
+                        each; follow changes in interpretation.</p>
+                    </div>
+
+
+                    <div>
+                      <h3>Scientific research</h3>
+                      <p>Explore the consequences of competing hypotheses against an
+                        agreed body of observations.</p>
+                    </div>
+
+
+                    <div>
+                      <h3>Legal knowledge</h3>
+                      <p>Separate the parties' allegations, the accepted findings and
+                        alternative reconstructions. Compare their consequences without
+                        treating them all as established.</p>
+                    </div>
+                  </div>
+
+
+                  <p class="footnote">These are prospective application patterns. The
+                    journal evaluates the prototype on cultural-heritage data, not these
+                    other domains.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Outlook ==================== -->
+              <embedded-page class="secondary-background-rose" hidden>
+                <h1>And what if scholars talk about one another?</h1>
+
+
+                <div class="page-body">
+                  <div class="story-quote">
+                    <p>Alice suspects that Bruce believes that the painting was made by
+                      Leonardo.</p>
+                    <span class="footnote">An attribution about another
+                      attribution</span>
+                  </div>
+
+
+                  <p>A historian may report a scholar's interpretation, contest another
+                    scholar's report, or endorse only a part of it.</p>
+
+
+                  <p class="story-question">Which conclusions can travel through those
+                    layers of provenance?</p>
+
+
+                  <p class="footnote">Nested cognitive worlds, more general
+                    relationships between theories and the evolution of knowledge are
+                    the next research directions identified in the paper.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Outlook ==================== -->
+              <embedded-page class="secondary-background-ivory" hidden>
+                <h1>What DEC does, and what it leaves to us</h1>
+
+
+                <div class="page-body">
+                  <div class="two-column-grid">
+                    <article class="card blue">
+                      <h3>What DEC can do</h3>
+                      <p>Keep accounts separate.</p>
+                      <p>Derive consequences and identify logical conflicts.</p>
+                      <p>Propagate explicit endorsements.</p>
+                    </article>
+                    <article class="card">
+                      <h3>What scholars still decide</h3>
+                      <p>Which evidence is reliable.</p>
+                      <p>Whether two descriptions concern the same thing.</p>
+                      <p>When an interpretation deserves acceptance.</p>
+                    </article>
+                  </div>
+
+
+                  <p class="conclusion">The point is to make the reasoning behind an
+                    account visible and usable in a knowledge graph.</p>
+                </div>
+              </embedded-page>
+
+
+
+              <!-- ==================== SUB-SLIDE Outlook ==================== -->
+              <embedded-page class="secondary-background-rose" hidden>
+                <h1>A knowledge graph that remembers the debate</h1>
+
+
+                <div class="page-body">
+                  <div class="story-lines">
+                    <div>
+                      <h3>Preserve</h3>
+                      <p>The alternative accounts and the people who proposed them.</p>
+                    </div>
+
+
+                    <div>
+                      <h3>Understand</h3>
+                      <p>What each account implies and where the accounts are
+                        incompatible.</p>
+                    </div>
+
+
+                    <div>
+                      <h3>Change</h3>
+                      <p>What the dataset currently accepts, without losing the previous
+                        interpretations.</p>
+                    </div>
+                  </div>
+
+
+                  <p class="story-question">The history of knowledge is itself
+                    knowledge.</p>
+                  <p class="footnote">DEC prototype: <a class="more-link"
+                    href="https://w3id.org/conjectures/dec" target="_blank"
+                    rel="noopener">interactive demonstrator</a>.</p>
+                </div>
+              </embedded-page>
+              </embedded-sequence>
+
+
+
+      <!-- ==================== SLIDE 30 ==================== -->
       <title-page closing>
         <h1>Thank you. Questions?</h1>
         <p class="lead"></p>
@@ -1284,1015 +2278,9 @@
 
 
 
-      <embedded-sequence id="modal-logic-details" hidden>
-        <!-- ==================== SUPPLEMENT 1.1 ==================== -->
-        <embedded-page class="secondary-background-ivory swj-supplement" hidden>
-          <h1>Axioms of normal modal logics</h1>
-
-
-          <div class="supp-row">
-            <div>
-              <h3>K · Distribution</h3>
-              <p class="math">\Box(p\to q)\to(\Box p\to\Box q)</p>
-              <p>Local entailment.</p>
-            </div>
-
-
-            <div>
-              <h3>D · Consistency</h3>
-              <p class="math">\Box p\to\neg\Box\neg p</p>
-              <p>Rationality of commitment.</p>
-            </div>
-
-
-            <div>
-              <h3>T · Factivity</h3>
-              <p class="math">\Box p\to p</p>
-              <p>Knowledge implies truth.</p>
-            </div>
-
-
-            <div>
-              <h3>4 and 5 · Introspection</h3>
-              <p class="math">\Box p\to\Box\Box p</p>
-              <p class="math">\neg\Box p\to\Box\neg\Box p</p>
-            </div>
-          </div>
-
-
-          <p>Classical reference systems: KD45 for belief; S5 for knowledge. The
-            paper introduces KDC for conjectural reasoning over established
-            facts.</p>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 1.2 ==================== -->
-        <embedded-page class="secondary-background-rose swj-supplement" hidden>
-          <h1>Axiom C and Settle</h1>
-          <p class="math">p\to\Box p</p>
-          <p>C preserves established determinations in hypothetical reasoning. A
-            conjecture extends the factual core while remaining compatible with
-            it.</p>
-          <p class="math">r'=r\cup\{(q,\top)\}</p>
-          <p>Settling an undetermined proposition changes reality. Previous
-            conjectures that contradict the new fact can now conflict with
-            reality; the original attribution records remain available.</p>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 1.3 ==================== -->
-        <embedded-page class="secondary-background-ivory swj-supplement" hidden>
-          <h1>Modal collapse</h1>
-          <p class="math">(\Box p\to p)\land(p\to\Box p)</p>
-          <p>Unrestricted factivity and its converse would identify modal truth
-            with ordinary truth. For DEC, epistemic and conjectural modalities
-            have distinct roles.</p>
-          <p>A conjecture can extend a partial reality because some atomic
-            determinations remain open. C is understood with respect to
-            established determinations.</p>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 1.4 ==================== -->
-        <embedded-page class="secondary-background-rose swj-supplement" hidden>
-          <h1>Inclusion theorem</h1>
-          <p>For a designated consistent reality r, a cognitive world w and the
-            corresponding logic in the paper:</p>
-          <p class="math">\begin{array}{rcl}\mathbf{KD}&\Longleftrightarrow&w\text{ is consistent}\\ \mathbf{KT}&\Longleftrightarrow&w\subseteq r\\ \mathbf{KDC}&\Longleftrightarrow&r\subseteq w,\quad w\text{ consistent}\end{array}</p>
-          <p>These are the structural relationships used to interpret the
-            cognitive world types.</p>
-        </embedded-page>
-      </embedded-sequence>
-
-
-
-      <embedded-sequence id="rdf-details" hidden>
-        <!-- ==================== SUPPLEMENT 2.1 ==================== -->
-        <embedded-page class="secondary-background-ivory swj-slide swj-tech"
-          hidden>
-          <h1>Cognitive Worlds</h1>
-
-
-          <div class="swj-body">
-            <p>A cognitive world is a collection of determinations associated
-              with a common provenance and cognitive stance. Unassigned
-              statements remain undetermined.</p>
-            <svg class="swj-diagram" viewBox="0 0 1160 350" role="img"
-              aria-label="Doxastic world may overlap reality; epistemic world is a subset of reality; conjectural world contains reality"><rect
-              class="outline" x="12" y="12" width="360" height="320"
-              rx="12"/><rect class="outline" x="400" y="12" width="360"
-              height="320" rx="12"/><rect class="outline" x="788" y="12"
-              width="360" height="320" rx="12"/><text x="192" y="51"
-              class="strong">Doxastic</text><text x="580" y="51"
-              class="strong">Epistemic</text><text x="968" y="51"
-              class="strong">Conjectural</text><ellipse class="fact" cx="148"
-              cy="170" rx="94" ry="76"/><ellipse class="claim" cx="243" cy="170"
-              rx="97" ry="76" fill-opacity=".72"/><text x="114"
-              y="178">r</text><text x="268" y="178">w</text><ellipse
-              class="fact" cx="580" cy="170" rx="142" ry="94"/><ellipse
-              class="claim" cx="580" cy="170" rx="71" ry="50"/><text x="479"
-              y="177">r</text><text x="580" y="178">w</text><ellipse
-              class="claim" cx="968" cy="170" rx="142" ry="94"/><ellipse
-              class="fact" cx="968" cy="170" rx="71" ry="50"/><text x="1067"
-              y="177">w</text><text x="968" y="178">r</text><text x="192"
-              y="302" class="small">No inclusion required</text><text x="580"
-              y="302" class="small">w ⊆ r</text><text x="968" y="302"
-              class="small">r ⊆ w</text></svg>
-            <p class="swj-note">r is the consistent factual core of the dataset.
-              The three cognitive classes are not disjoint; rational worlds must
-              also satisfy internal consistency.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 2.2 ==================== -->
-        <embedded-page class="secondary-background-rose swj-slide swj-tech"
-          hidden>
-          <h1>Modal axioms and cognitive worlds</h1>
-
-
-          <div class="swj-body">
-            <div class="swj-grid ">
-              <article class="swj-card ">
-                <h3>K · Locality</h3>
-                <p>Apply inference within the world of the premises.</p>
-                <p class="swj-math"><span
-                  class="math">\Box(p\to q)\to(\Box p\to\Box q)</span></p>
-              </article>
-              <article class="swj-card ">
-                <h3>D · Rationality</h3>
-                <p>A coherent world cannot maintain incompatible
-                  determinations.</p>
-                <p class="swj-math"><span
-                  class="math">\Box p\to\neg\Box\neg p</span></p>
-              </article>
-              <article class="swj-card blue">
-                <h3>T · Factivity</h3>
-                <p>Epistemic content permeates into reality.</p>
-                <p class="swj-math"><span class="math">\Box p\to p</span></p>
-              </article>
-              <article class="swj-card red">
-                <h3>C · Established facts</h3>
-                <p>Determinations in reality permeate into a conjecture.</p>
-                <p class="swj-math"><span class="math">p\to\Box p</span></p>
-              </article>
-            </div>
-
-
-            <p class="swj-note">In the conjectural setting, C concerns
-              established determinations; undetermined statements remain
-              available for hypotheses.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 2.3 ==================== -->
-        <embedded-page class="secondary-background-ivory swj-slide swj-tech"
-          hidden>
-          <h1>A small zoological universe</h1>
-
-
-          <div class="swj-body">
-            <svg class="swj-diagram" viewBox="0 0 1160 440" role="img"
-              aria-label="Shared statements reach all reasoning worlds; knowledge reaches reality and reality enters the conjecture. Bruce's belief stays local."><defs><marker
-              id="swj-zoo-arrow" viewBox="0 0 10 10" refX="9" refY="5"
-              markerWidth="7" markerHeight="7" orient="auto"><path
-              d="M0 0L10 5L0 10Z" fill="#9c2020"/></marker><marker
-              id="swj-zoo-muted" viewBox="0 0 10 10" refX="9" refY="5"
-              markerWidth="7" markerHeight="7" orient="auto"><path
-              d="M0 0L10 5L0 10Z" fill="#777"/></marker></defs><rect
-              class="outline" x="200" y="5" width="760" height="72"
-              rx="12"/><text x="580" y="33"
-              class="strong">Shared world</text><text x="580" y="61"
-              class="small">Moby Dick is a whale · Toothless is a dragon</text><path
-              class="edge-muted" d="M320 77 V118 H174 V151"
-              marker-end="url(#swj-zoo-muted)"/><path class="edge-muted"
-              d="M580 77 V151" marker-end="url(#swj-zoo-muted)"/><path
-              class="edge-muted" d="M840 77 V118 H986 V151"
-              marker-end="url(#swj-zoo-muted)"/><rect class="claim" x="4"
-              y="151" width="340" height="135" rx="12"/><text x="174" y="185"
-              class="strong">Bruce believes</text><text x="174"
-              y="221">Whales are fish</text><text x="174" y="261"
-              class="small">Moby Dick is a fish</text><rect class="fact" x="410"
-              y="151" width="340" height="135" rx="12"/><text x="580" y="185"
-              class="strong">Aristotle discovers</text><text x="580"
-              y="221">Whales are mammals</text><text x="580" y="261"
-              class="small">Moby Dick is a mammal</text><rect class="claim"
-              x="816" y="151" width="340" height="135" rx="12"/><text x="986"
-              y="185" class="strong">Catherine conjectures</text><text x="986"
-              y="221">Dragons are reptiles</text><text x="986" y="261"
-              class="small">Toothless is a reptile</text><rect class="fact"
-              x="410" y="346" width="340" height="90" rx="12"/><text x="580"
-              y="379" class="strong">Reality</text><text x="580" y="413"
-              class="small">Moby Dick is a mammal</text><path class="edge"
-              d="M580 286 V344" marker-end="url(#swj-zoo-arrow)"/><path
-              class="edge" d="M750 391 H986 V288"
-              marker-end="url(#swj-zoo-arrow)"/><text x="604" y="322"
-              class="label">T</text><text x="873" y="380"
-              class="label">C</text></svg>
-            <p class="swj-conclusion">Consequences are derived locally.
-              Epistemic content contributes to factuality; a conjecture uses
-              facts without asserting its hypotheses as facts.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 2.4 ==================== -->
-        <embedded-page class="secondary-background-rose swj-slide swj-tech"
-          hidden>
-          <h1>Other forms of cognitive commitment</h1>
-
-
-          <div class="swj-body">
-            <div class="swj-grid ">
-              <article class="swj-card ">
-                <h3>Verbatim</h3>
-                <p>Preserve the exact content of a source; neither local
-                  inference nor permeation.</p>
-              </article>
-              <article class="swj-card ">
-                <h3>Shared</h3>
-                <p>Background ontology and facts adopted in every non-verbatim
-                  world.</p>
-              </article>
-              <article class="swj-card red">
-                <h3>Delusional</h3>
-                <p>A world contradicts the established factual core. This is a
-                  technical, dataset-relative classification.</p>
-              </article>
-              <article class="swj-card ">
-                <h3>Personal opinion</h3>
-                <p>Preferences and evaluations outside the factual commitments
-                  of the dataset.</p>
-              </article>
-            </div>
-
-
-            <p class="swj-note">The first two are operational world types.
-              Delusional status can be inferred; personal opinions are a
-              conceptual distinction in the framework.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 2.5 ==================== -->
-        <embedded-page class="secondary-background-ivory swj-slide swj-tech"
-          hidden>
-          <h1>From cognitive stance to RDF vocabulary</h1>
-
-
-          <div class="swj-body">
-            <div class="swj-flow">
-              <article class="swj-card ">
-                <h3>Kemp</h3>
-                <p class="swj-note">Agent</p>
-              </article>
-
-
-              <div class="swj-arrow">→</div>
-
-
-              <article class="swj-card red">
-                <h3>believes</h3>
-                <p class="swj-note">Governing predicate</p>
-              </article>
-
-
-              <div class="swj-arrow">→</div>
-
-
-              <article class="swj-card ">
-                <h3>Only Leonardo</h3>
-                <p class="swj-note">Cognitive world</p>
-              </article>
-            </div>
-
-
-            <pre class="swj-code">:Kemp :believes :OnlyLeonardo .
-:believes a dec:doxasticPredicate .</pre>
-            <p>A declaration gives the predicate its cognitive interpretation.
-              Alternatively, a world can be typed directly, for example
-              <code>dec:doxasticWorld</code>.</p>
-            <p class="swj-note">The domain vocabulary remains the dataset
-              author's choice. DEC also recognises reverse governing predicates,
-              such as a specialised attribution relation.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 2.6 ==================== -->
-        <embedded-page class="secondary-background-rose swj-slide swj-tech"
-          hidden>
-          <h1>Three syntaxes, the same cognitive semantics</h1>
-
-
-          <div class="swj-body">
-            <div class="swj-grid three">
-              <article class="swj-card ">
-                <h3>Named graph</h3>
-                <pre class="swj-code small">GRAPH :g {
-  :mobyDick a :Whale .
-}
-:Alice :believes :g .</pre>
-                <p>A named aggregate of claims.</p>
-              </article>
-              <article class="swj-card ">
-                <h3>Quoted triple</h3>
-                <pre class="swj-code small">:Alice :believes
-  &lt;&lt; :mobyDick
-       a :Whale &gt;&gt; .</pre>
-                <p>A claim referred to directly.</p>
-              </article>
-              <article class="swj-card ">
-                <h3>Reification</h3>
-                <pre class="swj-code small">:s rdf:subject :mobyDick ;
-   rdf:predicate rdf:type ;
-   rdf:object :Whale .
-:Alice :believes :s .</pre>
-                <p>A resource describing a claim.</p>
-              </article>
-            </div>
-
-
-            <p class="swj-conclusion">Without an explicit world identifier, DEC
-              groups statements sharing the governing actor and predicate. Their
-              epistemic behaviour is independent of the RDF syntax.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 2.7 ==================== -->
-        <embedded-page class="secondary-background-ivory swj-slide swj-tech"
-          hidden>
-          <h1>Which graph must be true?</h1>
-
-
-          <div class="swj-body">
-            <div class="swj-grid wide">
-              <article class="swj-card blue">
-                <h3>Reality graph</h3>
-                <p class="swj-math"><span
-                  class="math">r=\bigcup_{\tau(w)=\mathrm{Epistemic}}\gamma(w)</span></p>
-                <p>Only epistemic content contributes to RDF truth
-                  conditions.</p>
-              </article>
-              <article class="swj-card ">
-                <h3>Other cognitive worlds</h3>
-                <p>They can be incompatible with one another or with
-                  reality.</p>
-                <p>They remain available for local reasoning and comparison.</p>
-              </article>
-            </div>
-
-
-            <p class="swj-math"><span
-              class="math">(\forall g,\ J\models_{\mathrm{DEC}}g)\ \Longleftrightarrow\ I\models_{\mathrm{RDF}}r</span></p>
-            <p class="swj-conclusion">DEC adds a semantics for the organisation
-              of graphs. The RDF interpretation of individual terms and triples
-              is unchanged.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 2.8 ==================== -->
-        <embedded-page class="secondary-background-rose swj-slide swj-tech"
-          hidden>
-          <h1>Identity and the Superman paradox</h1>
-
-
-          <div class="swj-body">
-            <div class="swj-grid ">
-              <article class="swj-card blue">
-                <h3>Reality</h3>
-                <p class="swj-big">Superman = Clark Kent</p>
-                <pre class="swj-code small">:Superman owl:sameAs :ClarkKent .</pre>
-              </article>
-              <article class="swj-card red">
-                <h3>Lois Lane's beliefs</h3>
-                <p class="swj-big">Superman can fly</p>
-                <pre class="swj-code small">:Lois :believes
-  &lt;&lt; :Superman :can :fly &gt;&gt; .</pre>
-              </article>
-            </div>
-
-
-            <p class="swj-big swj-center">Does Lois believe that Clark Kent can
-              fly?</p>
-            <p class="swj-conclusion">Identity substitution remains available
-              within a world. An identity asserted only in reality does not
-              automatically enter a doxastic world.</p>
-            <p class="swj-note">The same issue arises with RDFS subclass
-              inference. Which premises are available locally?</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 2.9 ==================== -->
-        <embedded-page class="secondary-background-ivory swj-slide swj-tech"
-          hidden>
-          <h1>One query, two levels of commitment</h1>
-
-
-          <div class="swj-body">
-            <div class="swj-grid wide">
-              <pre class="swj-code small">SELECT ?scholar ?author ?commitment
-WHERE {
-  {
-    ?scholar ?selects ?world .
-    ?world a ?commitment .
-    GRAPH ?world {
-      :SalvatorMundi :author ?author .
-    }
-  } UNION {
-    :SalvatorMundi :author ?author .
-  }
-}</pre>
-              <article class="swj-card ">
-                <h3>Before</h3>
-                <p>Attributions by scholars and their cognitive types.</p>
-                <h3>After</h3>
-                <p>The same attributions, plus an accepted author returned by
-                  the factual branch.</p>
-                <p class="swj-note">A second, incompatible epistemic endorsement
-                  would violate the requirement of consistent reality.</p>
-              </article>
-            </div>
-
-
-            <p class="swj-conclusion">The controversy and the dataset's current
-              commitment can be queried with ordinary SPARQL.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 2.10 ==================== -->
-        <embedded-page class="secondary-background-rose swj-slide swj-tech"
-          hidden>
-          <h1>How does DEC relate to existing models?</h1>
-
-
-          <div class="swj-body">
-            <table class="swj-table">
-              <thead>
-                <tr><th>Model</th><th>What it represents particularly
-                  well</th><th>What DEC adds</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Wikidata</strong></td><td>Statement-level
-                  sources, qualifiers and ranks.</td><td>Explicit grouping of
-                  compatible claims into rival hypotheses.</td></tr>
-                <tr><td><strong>CIDOC CRM / CRMinf</strong></td><td>Attribution
-                  acts, propositions, beliefs and their
-                  justification.</td><td>Dataset-level factual commitment and
-                  controlled permeation; ordinary OWL checks.</td></tr>
-                <tr><td><strong>eSPARQL</strong></td><td>Queries over agent
-                  beliefs, including explicit negative
-                  beliefs.</td><td>Differentiated cognitive stances and
-                  inference from epistemic endorsement.</td></tr>
-              </tbody>
-            </table>
-            <p class="swj-conclusion">DEC can complement these representations
-              by associating existing provenance vocabulary and proposition sets
-              with cognitive semantics.</p>
-          </div>
-        </embedded-page>
-      </embedded-sequence>
-
-
-
-      <embedded-sequence id="evaluation-details" hidden>
-        <!-- ==================== SUPPLEMENT 3.1 ==================== -->
-        <embedded-page class="secondary-background-ivory swj-slide swj-tech"
-          hidden>
-          <h1>Reasoning over a dataset of worlds</h1>
-
-
-          <div class="swj-body">
-            <div class="swj-flow">
-              <article class="swj-card ">
-                <h3>RDF dataset</h3>
-                <p>Graphs, reification, quoted triples</p>
-              </article>
-
-
-              <div class="swj-arrow">→</div>
-
-
-              <article class="swj-card red">
-                <h3>DEC layer</h3>
-                <p>World recognition, typing, permeation</p>
-              </article>
-
-
-              <div class="swj-arrow">→</div>
-
-
-              <article class="swj-card blue">
-                <h3>Base reasoner</h3>
-                <p>Local RDFS or OWL inference</p>
-              </article>
-            </div>
-
-
-            <div class="swj-grid ">
-              <article class="swj-card soft">
-                <h3>Conflict checks (optional)</h3>
-                <p><code>dec:checkInconsistencies</code> and
-                  <code>dec:closedFor</code></p>
-              </article>
-              <article class="swj-card soft">
-                <h3>Query answering</h3>
-                <p>World content, <code>dec:reality</code>, disagreement and
-                  delusional-world annotations.</p>
-              </article>
-            </div>
-
-
-            <p class="swj-note">DEC 1.0, Apache Jena / Fuseki. <a
-              class="swj-link" href="https://w3id.org/conjectures/dec"
-              target="_blank" rel="noopener">Interactive demonstrator</a></p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 3.2 ==================== -->
-        <embedded-page class="secondary-background-rose swj-slide swj-tech"
-          hidden>
-          <h1>Can this work on real cultural-heritage data?</h1>
-
-
-          <div class="swj-body">
-            <div class="swj-grid wide">
-              <article class="swj-card ">
-                <h3>Wikidata paintings, 1400–1599</h3>
-                <table class="swj-table">
-                  <thead>
-                    <tr><th>Nominal triples</th><th
-                      class="num">Paintings</th><th
-                      class="num">Disputed</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>2,500</td><td class="num">63</td><td
-                      class="num">7</td></tr>
-                    <tr><td>5,000</td><td class="num">159</td><td
-                      class="num">17</td></tr>
-                    <tr><td>10,000</td><td class="num">388</td><td
-                      class="num">40</td></tr>
-                  </tbody>
-                </table>
-                <p class="swj-note">Synthetic additions: 20, 40 and 80 tests;
-                  six additional identity situations as background controls.</p>
-              </article>
-              <article class="swj-card blue">
-                <h3>Four kinds of expected outcome</h3>
-                <p>T1 · Local / permeated inference</p>
-                <p>T2 · Closure disagreement</p>
-                <p>T3 · OWL disagreement</p>
-                <p>T4 · Delusional worlds</p>
-                <p class="swj-note">Expected outcomes specified before the
-                  trials, by entailment regime.</p>
-              </article>
-            </div>
-
-
-            <p class="swj-note">Jena 4.8.0 · RDFS, OWL Micro, Mini and Full · 14
-              cores, 24 GB RAM. Augmented datasets: 2,840 / 5,722 / 11,457
-              triples.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 3.3 ==================== -->
-        <embedded-page class="secondary-background-ivory swj-slide swj-tech"
-          hidden>
-          <h1>Where does the computational cost arise?</h1>
-
-
-          <div class="swj-body">
-            <div class="swj-grid three">
-              <article class="swj-card ">
-                <h3>A · Inference</h3>
-                <p>World recognition, permeation and local entailment.</p>
-              </article>
-              <article class="swj-card ">
-                <h3>B · A + Closure</h3>
-                <p>Disagreements based on declared closed predicates.</p>
-              </article>
-              <article class="swj-card red">
-                <h3>C · B + OWL checks</h3>
-                <p>Consistency of pairs of worlds.</p>
-              </article>
-            </div>
-
-
-            <p class="swj-math"><span class="math">\frac{n(n-1)}{2}</span></p>
-            <table class="swj-table">
-              <thead>
-                <tr><th>10,000 nominal triples · seconds</th><th
-                  class="num">A</th><th class="num">B</th><th
-                  class="num">C</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>RDFS</td><td class="num">1.8</td><td
-                  class="num">5.6</td><td class="num">8.7</td></tr>
-                <tr><td>OWL Micro</td><td class="num">2.8</td><td
-                  class="num">8.4</td><td class="num">275</td></tr>
-                <tr><td>OWL Mini</td><td class="num">74.6</td><td
-                  class="num">&gt;120</td><td class="num">&gt;600</td></tr>
-                <tr><td>OWL Full</td><td class="num">&gt;120</td><td
-                  class="num">&gt;120</td><td class="num">&gt;600</td></tr>
-              </tbody>
-            </table>
-            <p class="swj-note">Number of pairwise checks in the naïve
-              procedure: n(n−1)/2. DEC 1.0 as published; wall-clock seconds; >
-              indicates a timeout.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 3.4 ==================== -->
-        <embedded-page class="secondary-background-rose swj-slide swj-tech"
-          hidden>
-          <h1>Compare only the relevant worlds</h1>
-
-
-          <div class="swj-body">
-            <svg class="swj-diagram" viewBox="0 0 1160 320" role="img"
-              aria-label="All-pairs checks versus checks restricted to independent components"><text
-              x="260" y="35" class="strong">Whole dataset</text><text x="900"
-              y="35" class="strong">Sliced dataset</text><g stroke="#aaa"
-              stroke-width="2"><line x1="100" y1="100" x2="250" y2="80"/><line
-              x1="100" y1="100" x2="400" y2="100"/><line x1="100" y1="100"
-              x2="105" y2="225"/><line x1="100" y1="100" x2="250"
-              y2="255"/><line x1="100" y1="100" x2="395" y2="225"/><line
-              x1="250" y1="80" x2="400" y2="100"/><line x1="250" y1="80"
-              x2="105" y2="225"/><line x1="250" y1="80" x2="250" y2="255"/><line
-              x1="250" y1="80" x2="395" y2="225"/><line x1="400" y1="100"
-              x2="105" y2="225"/><line x1="400" y1="100" x2="250"
-              y2="255"/><line x1="400" y1="100" x2="395" y2="225"/><line
-              x1="105" y1="225" x2="250" y2="255"/><line x1="105" y1="225"
-              x2="395" y2="225"/><line x1="250" y1="255" x2="395"
-              y2="225"/></g><circle class="claim" cx="100" cy="100"
-              r="27"/><circle class="claim" cx="250" cy="80" r="27"/><circle
-              class="claim" cx="400" cy="100" r="27"/><circle class="claim"
-              cx="105" cy="225" r="27"/><circle class="claim" cx="250" cy="255"
-              r="27"/><circle class="claim" cx="395" cy="225" r="27"/><text
-              x="570" y="178" style="font-size:54px;fill:#9c2020">→</text><rect
-              class="outline" x="670" y="63" width="226" height="220"
-              rx="12"/><rect class="outline" x="921" y="63" width="226"
-              height="220" rx="12"/><g stroke="#777" stroke-width="3"><path
-              d="M724 110 L848 110 L786 233 Z" fill="none"/><path
-              d="M975 110 L1099 110 L1037 233 Z" fill="none"/></g><circle
-              class="fact" cx="724" cy="110" r="27"/><circle class="fact"
-              cx="848" cy="110" r="27"/><circle class="fact" cx="786" cy="233"
-              r="27"/><circle class="fact" cx="975" cy="110" r="27"/><circle
-              class="fact" cx="1099" cy="110" r="27"/><circle class="fact"
-              cx="1037" cy="233" r="27"/><text x="260" y="310"
-              class="small">15 pair checks in this illustration</text><text
-              x="909" y="310"
-              class="small">6 within-component checks</text></svg>
-
-
-            <div class="swj-grid ">
-              <article class="swj-card ">
-                <h3>Infrastructure</h3>
-                <p>More memory, parallel independent trials.</p>
-              </article>
-              <article class="swj-card red">
-                <h3>Slicing</h3>
-                <p>Connected components of works, with relevant shared schema.
-                  Fewer comparisons, eight parallel processes.</p>
-              </article>
-            </div>
-
-
-            <p class="swj-note">The experiment used hand-prepared slices outside
-              DEC 1.0; automatic dependency-driven slicing is future work in
-              this paper.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 3.5 ==================== -->
-        <embedded-page class="secondary-background-ivory swj-slide swj-tech"
-          hidden>
-          <h1>Execution times: the effect of slicing</h1>
-
-
-          <div class="swj-body">
-            <p>Configuration C · 10,000 nominal triples · all conflict checks
-              enabled</p>
-            <table class="swj-table">
-              <thead>
-                <tr><th>Engine</th><th class="num">Naïve (s)</th><th
-                  class="num">Infrastructure (s)</th><th class="num">Sliced
-                  (s)</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>RDFS</td><td class="num">8.7</td><td
-                  class="num">15.9</td><td
-                  class="num"><strong>2.7</strong></td></tr>
-                <tr><td>OWL Micro</td><td class="num">275</td><td
-                  class="num">&gt;300</td><td
-                  class="num"><strong>7.7</strong></td></tr>
-                <tr><td>OWL Mini</td><td class="num">&gt;600</td><td
-                  class="num">&gt;300</td><td
-                  class="num"><strong>69.0</strong></td></tr>
-                <tr><td>OWL Full</td><td class="num">&gt;600</td><td
-                  class="num">&gt;300</td><td
-                  class="num"><strong>77.6</strong></td></tr>
-              </tbody>
-            </table>
-
-
-            <div class="swj-grid ">
-              <article class="swj-card blue">
-                <h3>OWL Micro</h3>
-                <p class="swj-big">275 s → 7.7 s</p>
-                <p>About 36× faster in this experiment.</p>
-              </article>
-              <article class="swj-card ">
-                <h3>Peak memory</h3>
-                <p class="swj-big">≈ 2 GB</p>
-                <p>Per sliced process at most, with eight processes in
-                  parallel.</p>
-              </article>
-            </div>
-
-
-            <p class="swj-note">Wall-clock seconds; > denotes timeout. Slicing
-              preparation time is excluded. No claim of automatic slicing or
-              total memory reduction is implied.</p>
-          </div>
-        </embedded-page>
-
-
-
-        <!-- ==================== SUPPLEMENT 3.6 ==================== -->
-        <embedded-page class="secondary-background-rose swj-slide swj-tech"
-          hidden>
-          <h1>How many expected outcomes were recovered?</h1>
-
-
-          <div class="swj-body">
-            <p>Largest sliced dataset · Configuration C · 80 expected outcomes
-              per engine</p>
-            <table class="swj-table">
-              <thead>
-                <tr><th>Engine</th><th>Agreement with expectations</th><th
-                  class="num">Cases</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>RDFS</td><td><div class="swj-meter"><span
-                  style="width:100%"></span></div></td><td class="num">80 /
-                  80</td></tr>
-                <tr><td>OWL Micro</td><td><div class="swj-meter"><span
-                  style="width:100%"></span></div></td><td class="num">80 /
-                  80</td></tr>
-                <tr><td>OWL Mini</td><td><div class="swj-meter low"><span
-                  style="width:97.5%"></span></div></td><td class="num">78 /
-                  80</td></tr>
-                <tr><td>OWL Full</td><td><div class="swj-meter low"><span
-                  style="width:95%"></span></div></td><td class="num">76 /
-                  80</td></tr>
-              </tbody>
-            </table>
-
-
-            <div class="swj-grid ">
-              <article class="swj-card blue">
-                <h3>What worked</h3>
-                <p>No unexpected positive outcome in the benchmark; local and
-                  epistemic inference behaved as expected.</p>
-              </article>
-              <article class="swj-card ">
-                <h3>What was missed</h3>
-                <p>Two closure cases depend on scanning order. OWL Full also
-                  misses two conflicts because of its rule implementation.</p>
-              </article>
-            </div>
-
-
-            <p class="swj-note">DEC 1.0 results reported in the SWJ manuscript,
-              not measurements of DEC 2.0.</p>
-          </div>
-        </embedded-page>
-      </embedded-sequence>
-      <embedded-sequence id="abstract-details" hidden>
-        <!-- ==================== SUPPLEMENT 4.1 ==================== -->
-        <embedded-page class="secondary-background-ivory abstract" hidden>
-          <h1>Abstract</h1>
-          <p>Provenance-enhanced statements of the form "according to 𝑋, 𝜑" are
-            pervasive in knowledge graphs, especially in domains where graph
-            content primarily represents claims, interpretations, and hypotheses
-            (capta) rather than observer-independent facts (data). Current
-            provenance models can record who asserted what, but they typically
-            treat provenance as semantically neutral, leaving underspecified how
-            attributed claims relate to factual commitment, to one another, and to
-            reasoning.</p>
-          <p>In this talk I introduce DEC, a framework that interprets provenance
-            predicates as indicators of epistemic stance and groups homogeneous
-            sets of statements into independent cognitive worlds. Drawing on
-            cognitive modal logics (doxastic, epistemic, and conjectural), DEC
-            characterizes locality, rationality, and controlled permeation between
-            cognitive worlds and a distinguished factual core (“reality”), thereby
-            enabling reasoning over provenance-enhanced content without
-            representing disagreements as inconsistencies.</p>
-          <p>A DEC interpretation for RDF datasets exists that is conservative
-            over RDF 1.2 semantics, clarifies the role of intensionality and
-            identity (including the Superman paradox), and is illustrated by
-            common Semantic Web representations (named graphs, quoted
-            triples/RDF-star, and reification).</p>
-          <p>Finally, I describe our prototype DEC reasoner (a Fuseki dataset
-            module) supporting controlled factualisation and explicit detection of
-            disagreements and delusions.</p>
-        </embedded-page>
-      </embedded-sequence>
     </presentation-deck>
-    <script src="../template/page-components.js?v=20261209-03"></script>
-    <script src="../template/deck.js?v=20261217-01"></script>
-    <script>
-      // In the example slides, arrows navigate build steps.
-      (() => {
-        const activeExample = () => document.querySelector('.example-navigation.is-active');
-        // The introduction advances one reveal at a time on mouse clicks.
-        const intro = document.querySelector('.pes-intro');
-        intro.addEventListener('click', event => {
-          if (!intro.classList.contains('is-active') || intro.inert) return;
-          if (event.target.closest('a,button,input,textarea,select,' +
-              '.sticky,[contenteditable=true]')) return;
-          if (window.getSelection()?.toString()) return;
-          document.getElementById('next').click();
-        });
-        window.addEventListener('keydown', event => {
-          if (!activeExample() || !['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(event.key)) return;
-          if (event.target.closest?.('input,textarea,select,[contenteditable=true]')) return;
-          event.preventDefault();
-          event.stopImmediatePropagation();
-          document.getElementById(['ArrowLeft','ArrowUp'].includes(event.key) ? 'prev' : 'next').click();
-        }, true);
-      })();
-    </script>
-    <script>
-      // Align the earlier reproduction to the restored one using the unchanged
-      // central/lower area of the painting. Only the earlier image is transformed.
-      (() => {
-        const panel = document.querySelector('.vermeer .example-image-stage');
-        const before = panel.querySelector('.original');
-        const after = panel.querySelector('.restored');
-        const W = 220, H = 280;
-        function gradients(img) {
-          const canvas = document.createElement('canvas');
-          canvas.width = W; canvas.height = H;
-          const ctx = canvas.getContext('2d', {willReadFrequently:true});
-          ctx.drawImage(img, 0, 0, W, H);
-          const pixels = ctx.getImageData(0,0,W,H).data;
-          const lum = new Float32Array(W*H);
-          for (let i=0;i<lum.length;i++) lum[i]=.299*pixels[4*i]+.587*pixels[4*i+1]+.114*pixels[4*i+2];
-          const gx = new Float32Array(W*H), gy = new Float32Array(W*H);
-          for(let y=2;y<H-2;y++) for(let x=2;x<W-2;x++){
-            const p=y*W+x;
-            const dx=lum[p+2]-lum[p-2], dy=lum[p+2*W]-lum[p-2*W];
-            const norm=Math.sqrt(64+dx*dx+dy*dy);
-            gx[p]=dx/norm; gy[p]=dy/norm;
-          }
-          return {gx,gy};
-        }
-        let alignment;
-        function apply() {
-          if (!alignment || !panel.clientWidth || !panel.clientHeight) return;
-          const [sx,sy,tx,ty]=alignment;
-          const pw=panel.clientWidth, ph=panel.clientHeight;
-          const k=Math.min(pw/after.naturalWidth,ph/after.naturalHeight);
-          const aw=after.naturalWidth*k, ah=after.naturalHeight*k;
-          const bw=aw/sx, bh=ah/sy;
-          Object.assign(before.style,{
-            inset:'auto', objectFit:'fill',
-            width:(100*bw/pw)+'%', height:(100*bh/ph)+'%',
-            left:(100*((pw-aw)/2-tx*bw)/pw)+'%',
-            top:(100*(-ty*bh)/ph)+'%'
-          });
-        }
-        function register(){
-          const a=gradients(after), b=gradients(before), points=[];
-          // Exclude the changed upper-right background and the outer borders.
-          for(let y=92;y<238;y+=4) for(let x=33;x<148;x+=4) {
-            const p=y*W+x;
-            if(a.gx[p]**2+a.gy[p]**2>.30) points.push([x/W,y/H,a.gx[p],a.gy[p]]);
-          }
-          if(points.length<100) return;
-          function score(sx,sy,tx,ty) {
-            let dot=0,aa=0,bb=0,n=0;
-            for(const [x,y,gx,gy] of points){
-              const ix=Math.round((sx*x+tx)*W), iy=Math.round((sy*y+ty)*H);
-              if(ix<2||ix>=W-2||iy<2||iy>=H-2) continue;
-              const p=iy*W+ix, u=b.gx[p], v=b.gy[p];
-              dot+=gx*u+gy*v; aa+=gx*gx+gy*gy; bb+=u*u+v*v; n++;
-            }
-            return n<points.length*.90 ? -1 : dot/Math.sqrt(aa*bb+1e-9);
-          }
-          let best=[1,1,0,0], value=score(...best);
-          function consider(p){const v=score(...p);if(v>value){best=p;value=v;}}
-          for(let s=.65;s<=1.21;s+=.04)
-            for(let tx=-.17;tx<=.30;tx+=.035)
-              for(let ty=-.17;ty<=.30;ty+=.035) consider([s,s,tx,ty]);
-          // Refine scale and translation jointly around the strongest match.
-          for(const d of [.02,.01,.005,.0025,.00125]){
-            const c=best.slice();
-            for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++)
-              for(let u=-2;u<=2;u++) for(let v=-2;v<=2;v++)
-                consider([c[0]+i*d,c[1]+j*d,c[2]+u*d,c[3]+v*d]);
-          }
-          if(value>.20){alignment=best;apply();}
-          panel.dataset.registrationScore=value.toFixed(3);
-          if(alignment) panel.dataset.registrationTransform=alignment.map(x=>x.toFixed(5)).join(',');
-        }
-        Promise.all([before.decode(),after.decode()]).then(register).catch(console.warn);
-        new ResizeObserver(apply).observe(panel);
-      })();
-    </script>
-    <script>
-      // The embedded players cannot capture the presentation's keyboard.
-      (() => {
-        const slide = document.querySelector('.swans');
-        const entries = [...slide.querySelectorAll('.music-excerpt')].map(el => {
-          const frame = el.querySelector('iframe');
-          return {el, frame, base:frame.getAttribute('src'), visible:false,
-            button:el.querySelector('.music-toggle'), player:null, ready:false, pending:false};
-        });
-        function label(e, text) { e.button.textContent=text; }
-        function stop(e) {
-          e.pending=false;
-          if(e.ready) e.player.stopVideo();
-          else if(e.frame.getAttribute('src')!==e.base) e.frame.src=e.base;
-          label(e,'Play');
-        }
-        function start(e) {
-          for(const other of entries) if(other!==e) stop(other);
-          e.pending=true;
-          if(e.ready) {
-            e.pending=false;
-            const url=new URL(e.base);
-            e.player.loadVideoById({videoId:url.pathname.split('/').pop(),
-              startSeconds:Number(url.searchParams.get('start')),
-              endSeconds:Number(url.searchParams.get('end'))});
-          }
-          label(e,'Stop');
-        }
-        for(const e of entries) e.button.addEventListener('click', () => {
-          e.button.focus({preventScroll:true});
-          if(e.button.textContent==='Stop') stop(e);
-          else start(e);
-        });
-        let finalStop = false;
-        function sync() {
-          const active=slide.classList.contains('is-active');
-          const atFinalStop=active && slide.querySelector('.build-5').classList.contains('is-revealed');
-          for(const e of entries) {
-            const step=e.el.dataset.reveal;
-            const visible=active && (!step || slide.querySelector('.build-'+step)?.classList.contains('is-revealed'));
-            if(!visible && e.visible) stop(e);
-            if(visible && !e.visible && step && !atFinalStop) start(e);
-            e.visible=visible;
-          }
-          if(atFinalStop && !finalStop) for(const e of entries) stop(e);
-          finalStop=atFinalStop;
-        }
-        new MutationObserver(sync).observe(slide,{attributes:true,attributeFilter:['class'],subtree:true});
-        sync();
-        function init() {
-          for(const e of entries) e.player=new YT.Player(e.frame,{events:{
-            onReady:()=>{e.ready=true;if(e.pending && e.visible)start(e);},
-            onStateChange:ev=>{if(ev.data===1||ev.data===3)label(e,'Stop');else if(ev.data===0||ev.data===2||ev.data===5)label(e,'Play');},
-            onAutoplayBlocked:()=>label(e,'Play'),
-            onError:()=>label(e,'Play')
-          }});
-        }
-        if(window.YT?.Player) init();
-        else {
-          const previous=window.onYouTubeIframeAPIReady;
-          window.onYouTubeIframeAPIReady=()=>{if(typeof previous==='function')previous();init();};
-          const api=document.createElement('script');
-          api.src='https://www.youtube.com/iframe_api';
-          document.head.append(api);
-        }
-      })();
-    </script>
+    <script src="../template/page-components.js"></script>
+    <script src="../template/deck.js"></script>
+    <script src="presentation.js"></script>
   </body>
 </html>

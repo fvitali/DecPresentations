@@ -21,6 +21,7 @@ slide-deck — Superficie 1600×900 ridimensionabile.
 slide — Diapositiva base.
 title-slide — Frontespizio con logo dedicato.
 is-active — Slide corrente, gestita da JS.
+hide — Su title-page, content-page o embedded-page: la pagina resta nel sorgente ma esce dalla presentazione (sequenza, clic, indice a destra, numerazione delle pagine).
 h2 (figlio diretto della pagina) — Etichetta introduttiva della sezione.
 lead — Paragrafo introduttivo grande.
 presentation-subtitle — Sottotitolo o informazioni secondarie.
@@ -34,6 +35,10 @@ diagram-arrow — Freccia fra nodi.
 navigation-controls — Pulsanti di navigazione e schermo intero.
 step — Elemento a comparsa progressiva.
 is-revealed — Stato visibile di step, gestito da JS.
+as1 … as10 — Ordine di comparsa di uno step: a ogni clic compare il gruppo successivo (as1, poi as2, …); step con la stessa classe compaiono insieme. Gli step senza numero seguono, uno per clic, nell'ordine del documento.
+thenHide — Lo step scompare al clic successivo a quello che lo ha mostrato, insieme alla comparsa seguente. Su un elemento che non è uno step: visibile all'apertura, scompare al primo clic. Su un post-it (sticky) evita il clic di sola chiusura.
+is-hidden — Stato nascosto di un thenHide non step, gestito da JS.
+smaller — Riduce del 10% la dimensione del testo dell'elemento e di tutto il suo contenuto, qualunque regola la imposti; classi smaller annidate si moltiplicano (0,9 × 0,9). Applicata da JS all'apertura; indice e piè di pagina generati restano invariati.
 navigation-counter — Contatore nella barra comandi.
 quote — Citazione o frase conclusiva grande.
 unibo-red — Classe di utilità per testo rosso.
@@ -45,6 +50,8 @@ footer-page-number — Numero della slide allineato a destra.
 Elementi HTML stilizzati direttamente: h1 (titolo della pagina), h2 (etichetta di sezione), h3 (titolo riquadro), p/li (testo), em (enfasi), pre (listato), footer (metadati), button (comandi).
 Regola: tutti i nuovi HTML, CSS e JavaScript devono essere indentati con due spazi, non minificati; usare classi descrittive e mantenere questo inventario aggiornato.
 
+Link interni: href="#12" porta alla slide 12; href="#un-id" porta alla slide che contiene l'elemento con quell'id (anche come indirizzo iniziale). I link con classe secondary aprono invece una sottosequenza.
+
 Navigazione in ogni modalità (anche a schermo intero): freccia sinistra/su = slide precedente; destra/giù = slide successiva, senza passare per le comparizioni progressive (slide di destinazione interamente visibile). Spazio e pulsanti conservano la navigazione progressiva; il marchio UniBo nelle slide interne è un link all'indice generale, ricavato dalla posizione del template.
 
 SOTTOSEQUENZE SECONDARIE
@@ -54,6 +61,7 @@ secondary-slide — pagina secondaria (non aggiungere la classe slide), inizialm
 secondary-background-ivory / secondary-background-rose — avorio caldo e rosa tenue; altre classi possono impostare --secondary-background. Azzurro escluso dagli sfondi e dai listati.
 secondary-close — pulsante × generato automaticamente.
 secondary-page-number — numero generato dalla pagina primaria e dalla lettera progressiva (03a, 03b, …).
+Le pagine secondarie non compaiono nell'indice a destra; con il pannello aperto l'indice resta visibile e indica la slide primaria che lo ha aperto.
 Le frecce e i pulsanti navigano soltanto la sottosequenza quando è aperta; non si passa automaticamente al flusso primario ai suoi estremi. X o il pulsante × chiudono il pannello e ripristinano esattamente la slide primaria; Escape è un ulteriore comando. Nessun logo o footer istituzionale nelle slide secondarie. Stampa ordinaria esclusivamente del flusso primario.
 Demo: First Event, slide 3, link "A closer look at the imaginary archive".
 

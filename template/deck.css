@@ -241,6 +241,16 @@ button:focus-visible {
   transform:none;
 }
 
+/* thenHide outside .step: visible at first, gone after the first click. */
+.thenHide:not(.step) {
+  transition:opacity .45s,visibility .45s;
+}
+
+.thenHide.is-hidden {
+  opacity:0;
+  visibility:hidden;
+}
+
 .navigation-counter {
   font-variant-numeric:tabular-nums;
   min-width:8ch;
@@ -701,9 +711,6 @@ p-diagram > p-row {
 .title-slide { padding-bottom: 108px; }
 
 /* The outline remains accessible beside an open supplementary panel. */
-.slide-outline li.outline-secondary {
-  font-style: italic;
-}
 .secondary-sequence > .slide-outline {
   z-index: 6;
   background: white;
